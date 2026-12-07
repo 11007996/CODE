@@ -1,6 +1,33 @@
 [
   {
     "ContainingType": "POMS_API.Controllers.BaseController",
+    "Method": "ChangePassword",
+    "RelativePath": "api/Base/ChangePassword",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "changePwd",
+        "Type": "POMS_API.Models.RequestClass\u002BChangePwd",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ChangePassword"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BaseController",
     "Method": "CheckToken",
     "RelativePath": "api/Base/CheckToken",
     "HttpMethod": "GET",
@@ -43,6 +70,92 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BaseController",
+    "Method": "GetEmpId",
+    "RelativePath": "api/Base/GetEmpId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empno",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetEmpId"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BaseController",
+    "Method": "GetMenu",
+    "RelativePath": "api/Base/GetMenu",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetMenu"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BaseController",
+    "Method": "GetMenuAuthority",
+    "RelativePath": "api/Base/GetMenuAuthority",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "funPage",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetMenuAuthority"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BaseController",
     "Method": "Login",
     "RelativePath": "api/Base/Login",
     "HttpMethod": "POST",
@@ -67,6 +180,38 @@
       }
     ],
     "EndpointName": "Login"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BaseController",
+    "Method": "ResetPwd",
+    "RelativePath": "api/Base/ResetPwd",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "empno",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ResetPwd"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -97,6 +242,48 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "AddEmpRole",
+    "RelativePath": "api/BasicData/AddEmpRole",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roleid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "updateempid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "empno",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "empname",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "AddEmpRole"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "AddLine",
     "RelativePath": "api/BasicData/AddLine",
     "HttpMethod": "POST",
@@ -121,6 +308,60 @@
       }
     ],
     "EndpointName": "AddLine"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "AddRole",
+    "RelativePath": "api/BasicData/AddRole",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "addroles",
+        "Type": "POMS_API.Models.RequestClass\u002BRole_C_List",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "AddRole"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "AddUser",
+    "RelativePath": "api/BasicData/AddUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "POMS_API.Models.BasicData\u002BUser",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "AddUser"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -151,6 +392,33 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "DeleteEmpRole",
+    "RelativePath": "api/BasicData/DeleteEmpRole",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "deleteEmpRoles",
+        "Type": "System.Collections.Generic.List\u00601[[POMS_API.Models.RequestClass\u002BdeleteEmpRole, POMS_API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DeleteEmpRole"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "DeleteLine",
     "RelativePath": "api/BasicData/DeleteLine",
     "HttpMethod": "DELETE",
@@ -178,6 +446,60 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "DeleteUser",
+    "RelativePath": "api/BasicData/DeleteUser",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DeleteUser"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "DeteleRole",
+    "RelativePath": "api/BasicData/DeteleRole",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roleid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DeteleRole"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "GetDepartAll",
     "RelativePath": "api/BasicData/GetDepartAll",
     "HttpMethod": "GET",
@@ -202,6 +524,70 @@
       }
     ],
     "EndpointName": "GetDepartAll"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetEmpNoRole",
+    "RelativePath": "api/BasicData/GetEmpNoRole",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empno",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "empname",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetEmpNoRole"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetEmpRole",
+    "RelativePath": "api/BasicData/GetEmpRole",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empno",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "empname",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetEmpRole"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -264,6 +650,81 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetRoleAll",
+    "RelativePath": "api/BasicData/GetRoleAll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetRoleAll"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetRoleNullProgram",
+    "RelativePath": "api/BasicData/GetRoleNullProgram",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roleid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetRoleNullProgram"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetRoleProgram",
+    "RelativePath": "api/BasicData/GetRoleProgram",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roleid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetRoleProgram"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "GetShiftOverview",
     "RelativePath": "api/BasicData/GetShiftOverview",
     "HttpMethod": "GET",
@@ -282,6 +743,75 @@
       }
     ],
     "EndpointName": "GetShiftOverview"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetUserById",
+    "RelativePath": "api/BasicData/GetUserById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetUserById"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetUsersAll",
+    "RelativePath": "api/BasicData/GetUsersAll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "empno",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "empname",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "enabled",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetUsersAll"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -336,5 +866,59 @@
       }
     ],
     "EndpointName": "ModifyLine"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "UpdateEmp",
+    "RelativePath": "api/BasicData/UpdateEmp",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "POMS_API.Models.BasicData\u002BUser",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "UpdateEmp"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "UpdateRole",
+    "RelativePath": "api/BasicData/UpdateRole",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "addroles",
+        "Type": "POMS_API.Models.RequestClass\u002BRole_C_List",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "UpdateRole"
   }
 ]

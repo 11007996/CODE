@@ -1,0 +1,96 @@
+2026-12-04 08:00:17,860 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 08:00:17,947 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 08:00:17,949 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 08:00:17,950 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 10:03:40,345 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 10:03:40,420 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 10:03:40,422 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 10:03:40,423 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 10:57:00,005 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 10:57:00,092 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 10:57:00,093 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 10:57:00,095 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 13:53:05,870 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 13:53:05,970 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 13:53:05,971 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 13:53:05,973 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 14:03:21,915 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 14:03:22,010 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 14:03:22,014 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 14:03:22,016 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 14:52:47,659 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 14:52:47,776 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 14:52:47,777 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 14:52:47,778 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 14:59:43,782 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 14:59:43,879 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 14:59:43,881 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 14:59:43,882 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 15:00:53,593 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 15:00:53,745 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 15:00:53,746 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 15:00:53,747 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 15:11:07,843 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 15:11:07,963 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 15:11:07,966 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 15:11:07,967 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 17:38:25,692 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 17:38:25,782 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 17:38:25,784 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 17:38:25,786 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:00:33,580 [.NET TP Worker] ERROR Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware - An unhandled exception has occurred while executing the request.
+System.FormatException: The input string '' was not in a correct format.
+   at System.Number.ThrowFormatException[TChar](ReadOnlySpan`1 value)
+   at System.Int32.Parse(String s)
+   at POMS_API.Models.BasicData.EmpRole.GetRoleByEmp(String& res, String empno, String empname) in D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\Models\BasicData.cs:line 1004
+   at POMS_API.Controllers.BasicDataController.GetEmpRole(String empno, String empname) in D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\Controllers\BasicDataController.cs:line 722
+   at lambda_method21(Closure, Object, Object[])
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-04 18:04:10,563 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:04:10,917 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:04:10,919 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:04:10,921 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:07:17,230 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:07:17,498 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:07:17,501 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:07:17,503 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:09:52,739 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:09:52,836 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:09:52,838 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:09:52,839 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:10:53,134 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:10:53,238 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:10:53,240 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:10:53,241 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:30:40,093 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:30:40,190 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:30:40,192 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:30:40,194 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:31:24,805 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:31:25,010 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:31:25,013 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:31:25,014 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:52:46,983 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:52:47,113 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:52:47,115 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:52:47,116 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-04 18:57:17,019 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-04 18:57:17,185 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-04 18:57:17,187 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-04 18:57:17,189 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API

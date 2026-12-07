@@ -1,4 +1,5 @@
 
+using log4net.Config;
 using Microsoft.OpenApi.Models;
 using System.Reflection;
 
@@ -31,6 +32,13 @@ namespace POMS_API
                 c.IncludeXmlComments(xmlPath);
             });
 
+
+            // 配置log4net
+            XmlConfigurator.Configure(new FileInfo("log4net.config"));
+            // 添加log4net作为日志提供程序
+            builder.Logging.AddLog4Net();
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -52,7 +60,6 @@ namespace POMS_API
                        .AllowAnyMethod()
                        .AllowAnyHeader();
             });
-
 
             app.MapControllers();
 

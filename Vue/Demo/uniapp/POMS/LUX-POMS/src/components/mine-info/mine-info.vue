@@ -8,10 +8,12 @@
 
 <script setup>
     function toPwd(){
-        console.log("safe");
         uni.navigateTo({
-            "url":"../../pages/mine-change-pwd/mine-change-pwd"
-        })
+		  	url:"../../pages/mine-change-pwd/mine-change-pwd",
+		  	success: (res) => {
+      			res.eventChannel.emit('sendData', {empno: uni.getStorageSync('userNo') })
+  	  		}
+		  })
     }
 </script>
 

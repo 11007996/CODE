@@ -40,7 +40,8 @@
 
 <script setup>
     import {ref,reactive} from 'vue'
-    import {GetDepartAll,ModifyDepartById,AddDepart,DateleDepart} from '../../api/basedata'
+    import {GetMenuAuthority,GetDepartAll,ModifyDepartById,AddDepart,DateleDepart} from '../../api/basedata'
+    import {CheckToken} from '../../api/base'
     import { onLoad } from '@dcloudio/uni-app';
     const departPopup = ref(null)
     const addOrModify = ref("");
@@ -55,10 +56,20 @@
         "departName":"",
         "departEnabled":""
     })
-    const authority = ref(4);  //权限大小
+    const authority = ref(1);  //权限大小
     const modifyDepartIndex=ref(null)
 
     onLoad(async ()=>{
+        await CheckToken()
+        const resAuthority = await GetMenuAuthority(uni.getStorageSync('userId'),'department')
+		if(resAuthority.data.status===0)
+		{
+			authority.value = resAuthority.data.data[0];
+		}
+		else
+		{
+			return;
+		}
         const res = await GetDepartAll("Y");
         if(res.data.status===0)
         {

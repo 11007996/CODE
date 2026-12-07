@@ -1,10 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http.Connections;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using POMS_API.Helper;
 using POMS_API.Helper.Services;
+using POMS_API.Models;
+using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using static POMS_API.Models.BaseClass;
+using static POMS_API.Models.RequestClass;
 
 namespace POMS_API.Controllers
 {
@@ -48,11 +54,28 @@ namespace POMS_API.Controllers
             }
             else
             {
-                apiReturn.status = 0;
-                apiReturn.msg = "登陆成功";
-                apiReturn.data.Add(tokens);
-                apiReturn.data.Add(new Dictionary<string, int> { { "userId", user.UserId } });
-                return apiReturn;
+                string res = _userService.CheckPwdExpire(loginInput.UserNo);
+                if(res.StartsWith("OK"))
+                {
+                    apiReturn.status = 0;
+                    apiReturn.msg = "登陆成功";
+                    apiReturn.data.Add(tokens);
+                    apiReturn.data.Add(new Dictionary<string, int> { { "userId", user.UserId } });
+                }
+                else if(res.StartsWith("1"))
+                {
+                    apiReturn.status = 0;
+                    apiReturn.msg = res;
+                    apiReturn.data.Add(tokens);
+                    apiReturn.data.Add(new Dictionary<string, int> { { "userId", user.UserId } });
+                }
+                else if(res.StartsWith("2"))
+                {
+                    apiReturn.status = 106;
+                    apiReturn.msg = res;
+                }
+
+                    return apiReturn;
             }
         }
         #endregion
@@ -104,7 +127,169 @@ namespace POMS_API.Controllers
             apiReturn.msg = returninfo.msg;
             return apiReturn;
         }
-        
+
+        #endregion
+
+        #region 获取操作菜单
+        /// <summary>
+        /// 获取操作菜单
+        /// </summary>
+        /// <param name="userid">员工ID</param>
+        /// <returns></returns>
+        [HttpGet("GetMenu",Name = "GetMenu")]
+        public APIReturn GetMenu(int empid)
+        {
+            APIReturn apiReturn = new APIReturn();
+            List<string[]> menus = new List<string[]>();
+            string sSql = "select distinct B.PROGRAM_CODE,C.FUN_CN,C.FUN_PAGE from POMS.sys_role_emp A,POMS.SYS_ROLE B,poms.sys_program C WHERE A.ROLE_ID=B.ROLE_ID(+) AND B.PROGRAM_CODE=C.PROGRAM_CODE(+) AND B.ENABLED='Y' AND C.ENABLED='Y' AND A.EMP_ID=:emp ORDER BY B.PROGRAM_CODE";
+            var paras = new Dictionary<string, Object>();
+            paras.Add("emp", empid);
+            DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+            if(dt.Rows.Count>0)
+            {
+                for(int i =0;i<dt.Rows.Count;i++)
+                {
+                    menus.Add(new string[] { dt.Rows[i][0].ToString(), dt.Rows[i][1].ToString(), dt.Rows[i][2].ToString() });
+                }
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(menus);
+            }
+            else
+            {
+                apiReturn.status = 203;
+                apiReturn.msg = "无菜单权限";
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 获取菜单权限等级
+        /// <summary>
+        /// 获取菜单权限等级
+        /// </summary>
+        /// <param name="userid"></param>
+        /// <param name="funPage">页面英文名称</param>
+        /// <returns></returns>
+        [HttpGet("GetMenuAuthority", Name = "GetMenuAuthority")]
+        public APIReturn GetMenuAuthority(int empid, string funPage)
+        {
+            APIReturn apiReturn = new APIReturn();
+            string sSql = "select nvl(max(AUTHORITY_LEVEL),1) from POMS.sys_role_emp a,POMS.SYS_ROLE b,poms.sys_program c where a.role_id=b.role_id(+) and b.PROGRAM_CODE=c.PROGRAM_CODE and b.enabled='Y' and c.enabled='Y' and a.EMP_ID=:emp and c.FUN_PAGE=:page";
+            var paras = new Dictionary<string, Object>();
+            paras.Add("emp", empid);
+            paras.Add("page", funPage);
+            DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+            if (dt.Rows.Count > 0)
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(dt.Rows[0][0].ToString());
+            }
+            return apiReturn;
+        }
+        #endregion
+
+
+        #region 修改密码
+        /// <summary>
+        /// 修改密码
+        /// </summary>
+        /// <param name="changePwd"></param>
+        /// <returns></returns>
+        [HttpPut("ChangePassword",Name = "ChangePassword")]
+        public APIReturn ChangePassword(ChangePwd changePwd)
+        {
+            APIReturn apiReturn = new APIReturn();
+            var user = _userService.Authenticate(changePwd.empno, changePwd.oldPwd);
+            if (user == null)
+            {
+                apiReturn.status = 105;
+                apiReturn.msg = "用户名或密码错误";
+                return apiReturn;
+            }
+            if(changePwd.newPwd_a!=changePwd.newPwd_b)
+            {
+                apiReturn.status = 105;
+                apiReturn.msg = "两次密码不一致";
+                return apiReturn;
+            }
+            if(changePwd.newPwd_a == changePwd.oldPwd)
+            {
+                apiReturn.status = 105;
+                apiReturn.msg = "新密码与旧密码相同";
+                return apiReturn;
+            }
+
+            string hashpwd = _userService.GetHashPassword(changePwd.newPwd_a);
+            BasicData.User userinfo = new BasicData.User();
+            string res = userinfo.changePwd(changePwd.empid, changePwd.empno, hashpwd);
+            if(res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "修改完成";
+                return apiReturn;
+            }
+            else
+            {
+                apiReturn.status = 105;
+                apiReturn.msg = res;
+                return apiReturn;
+            }
+        }
+        #endregion
+
+        #region 获取员工ID
+        /// <summary>
+        /// 获取员工ID
+        /// </summary>
+        /// <param name="empno"></param>
+        /// <returns></returns>
+        [HttpGet("GetEmpId",Name = "GetEmpId")]
+        public APIReturn GetEmpId(string empno)
+        {
+            
+            BasicData.User user = new BasicData.User();
+            user.emp_no = empno;
+            int empid =user.GetEmpId();
+            APIReturn apiReturn = new APIReturn();
+            if(empid==0)
+            {
+                apiReturn.status = 204;
+                apiReturn.msg = "工号输入错误";
+            }
+            else
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(empid);
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 重置密码
+        [HttpPut("ResetPwd",Name = "ResetPwd")]
+        public APIReturn ResetPwd(int empid,string empno)
+        {
+            APIReturn apiReturn = new APIReturn();
+
+            BasicData.User userinfo = new BasicData.User();
+            string res = userinfo.ResetPwd(empid, empno);
+            if (res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "修改完成";
+                return apiReturn;
+            }
+            else
+            {
+                apiReturn.status = 105;
+                apiReturn.msg = res;
+                return apiReturn;
+            }
+        }
+
         #endregion
     }
 }

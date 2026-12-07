@@ -40,7 +40,16 @@
 			"path": "pages/user/user",
 			"style": {
 				"navigationBarTitleText": "用户管理",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationStyle":"custom"
+			}
+		},
+		{
+			"path": "pages/user-details/user-details",
+			"style": {
+				"navigationBarTitleText": "用户设置",
+				"enablePullDownRefresh": false,
+				"navigationStyle":"custom"
 			}
 		},
 		{
@@ -65,6 +74,36 @@
 				"navigationBarTitleText": "线别设置",
 				"enablePullDownRefresh": false,
 				"navigationStyle":"custom"
+			}
+		},
+		{
+			"path": "pages/role/role",
+			"style": {
+				"navigationBarTitleText": "角色管理",
+				"enablePullDownRefresh": false,
+				"navigationStyle":"custom"
+			}
+		},
+		{
+			"path": "pages/role-setting/role-setting",
+			"style": {
+				"navigationBarTitleText": "角色设置",
+				"enablePullDownRefresh": false,
+				"navigationStyle":"custom"
+			}
+		},
+		{
+			"path": "pages/emp-role/emp-role",
+			"style": {
+				"navigationBarTitleText": "员工角色",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/emp-role-details/emp-role-details",
+			"style": {
+				"navigationBarTitleText": "角色详情",
+				"enablePullDownRefresh": false
 			}
 		},
 		{

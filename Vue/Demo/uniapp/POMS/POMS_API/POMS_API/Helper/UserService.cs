@@ -73,6 +73,10 @@ namespace POMS_API.Helper.Services
                 Role= "user"
             }
         };
+        public string GetHashPassword(string password)
+        {
+            return HashPassword(password);
+        }
 
         private User GetUserByName(string userno)
         {
@@ -92,6 +96,24 @@ namespace POMS_API.Helper.Services
             {
                 return user;
             }
+        }
+
+        public string CheckPwdExpire(string userno)
+        {
+            string res = "OK";
+            string sSql = "select round( sysdate-CHANGE_PW_TIME) from sys_emp where EMP_NO=:emp";
+            var paras = new Dictionary<string, Object>();
+            paras.Add("emp", userno);
+            DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+            if (int.Parse(dt.Rows[0][0].ToString()) > 30)
+            {
+                res = "2.密码已过期";
+            }
+            else if (int.Parse(dt.Rows[0][0].ToString()) > 25)
+            {
+                res = "1.密码将过期，请修改密码";
+            }
+            return res;
         }
 
         /// <summary>

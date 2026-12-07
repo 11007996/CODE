@@ -16,8 +16,8 @@ const props = defineProps({
                 required:true
     },
     annex:{
-            type:String,
-            default:"",
+            type:Number,
+            default:0,
             required:true
     }
 })

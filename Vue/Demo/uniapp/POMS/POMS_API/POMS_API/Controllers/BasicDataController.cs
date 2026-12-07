@@ -2,9 +2,12 @@
 using POMS_API.Helper.Services;
 using POMS_API.Models;
 using System.Data;
+using System.Security.Cryptography.Xml;
 using System.Text;
 using static POMS_API.Models.BaseClass;
 using static POMS_API.Models.BasicData;
+using static POMS_API.Models.BasicData.Role;
+using static POMS_API.Models.RequestClass;
 
 namespace POMS_API.Controllers
 {
@@ -12,10 +15,16 @@ namespace POMS_API.Controllers
     [Route("api/[controller]")]
     public class BasicDataController : Controller
     {
-        public BasicDataController()
+        private readonly ILogger<BasicDataController> _logger;
+        public BasicDataController(ILogger<BasicDataController> logger)
         {
             IConfiguration configuration = new ConfigurationBuilder().SetBasePath(Environment.CurrentDirectory).AddJsonFile("appsettings.json").Build();
             DBhelper.mesdbhelper.connString = configuration.GetConnectionString("DefaultConnection");
+            _logger = logger;
+            //_logger.LogInformation("提示");
+            //_logger.LogWarning("警告");
+            //_logger.LogError("错误");
+            //_logger.LogCritical("最高级");
         }
 
 
@@ -376,6 +385,442 @@ namespace POMS_API.Controllers
                 apiReturn.msg = ex.Message;
                 return apiReturn;
             }
+        }
+        #endregion
+
+        #region 查询员工数据
+        /// <summary>
+        /// 查询员工信息
+        /// </summary>
+        /// <param name="empid"></param>
+        /// <param name="empno"></param>
+        /// <param name="empname"></param>
+        /// <param name="enabled"></param>
+        /// <returns></returns>
+        [HttpGet("GetUsersAll",Name = "GetUsersAll")]
+        public APIReturn GetUsersAll(int empid = 0, string empno = "", string empname = "", string enabled = "")
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.User user = new BasicData.User();
+            user.emp_id = empid;
+            user.emp_no = empno;
+            user.emp_name = empname;
+            user.enabled = enabled;
+            
+            List<BasicData.User> userList = user.GetUsersAll();
+            if (userList.Count > 0)
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(userList);
+            }
+            else
+            {
+                apiReturn.status = 204;
+                apiReturn.msg = "未查询到员工数据";
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 删除员工数据
+        /// <summary>
+        /// 删除员工数据
+        /// </summary>
+        /// <param name="userid"></param>
+        /// <returns></returns>
+        [HttpDelete("DeleteUser",Name = "DeleteUser")]
+        public APIReturn DeleteUser(int userid)
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.User user = new BasicData.User();
+            user.emp_id = userid;
+            string res = user.DeleteUser();
+            if(res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+            }
+            else
+            {
+                apiReturn.status = 303;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 查询单个员工详情
+        /// <summary>
+        /// 查询单个员工详情
+        /// </summary>
+        /// <param name="empid"></param>
+        /// <returns></returns>
+        [HttpGet("GetUserById",Name = "GetUserById")]
+        public APIReturn GetUserById(int empid)
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.User user = new BasicData.User();
+            user.emp_id = empid;
+            user=user.GetUserById();
+            if(!string.IsNullOrEmpty(user.emp_no))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(user);
+            }
+            else
+            {
+                apiReturn.status = 204;
+                apiReturn.msg = "未查询到员工数据";
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 修改员工资料
+        /// <summary>
+        /// 修改员工资料
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        [HttpPut("UpdateEmp",Name = "UpdateEmp")]
+        public APIReturn UpdateEmp(BasicData.User user)
+        {
+            APIReturn apiReturn = new APIReturn();
+            string res = user.UpdateEmp();
+            if(res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+            }
+            else
+            {
+                apiReturn.status = 303;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 增加员工资料
+        /// <summary>
+        /// 增加员工资料
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        [HttpPost("AddUser",Name = "AddUser")]
+        public APIReturn AddUser(BasicData.User user)
+        {
+            APIReturn apiReturn = new APIReturn();
+            string res = user.AddUser();
+            if (res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = res;
+            }
+            else
+            {
+                apiReturn.status =303;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 删除角色
+        /// <summary>
+        /// 删除角色
+        /// </summary>
+        /// <param name="roleid"></param>
+        /// <returns></returns>
+        [HttpDelete("DeteleRole",Name = "DeteleRole")]
+        public APIReturn DeteleRole(int roleid)
+        {
+            APIReturn apiReturn = new APIReturn();
+            Role role = new Role();
+            role.role_id = roleid;
+            string res = role.DeleteRole();
+            if (res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = res;
+            }
+            else
+            {
+                apiReturn.status = 304;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 获取所有角色
+        /// <summary>
+        /// 获取所有角色
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("GetRoleAll",Name = "GetRoleAll")]
+        public APIReturn GetRoleAll()
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.Role role = new BasicData.Role();
+            List<Role> roles = role.GetRoleAll();
+            if(roles.Count > 0)
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(roles);
+            }
+            else
+            {
+                apiReturn.status = 205;
+                apiReturn.msg = "无角色数据";
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 获取角色权限模块
+        /// <summary>
+        /// 获取角色权限模块
+        /// </summary>
+        /// <param name="empid"></param>
+        /// <returns></returns>
+        [HttpGet("GetRoleProgram",Name = "GetRoleProgram")]
+        public APIReturn GetRoleProgram(int roleid)
+        {
+            APIReturn apiReturn = new APIReturn();
+            Role role = new Role();
+            role.role_id = roleid;
+            try
+            {
+                List<RoleProgram> programs = role.GetRoleProgram();
+                if (programs.Count > 0)
+                {
+                    apiReturn.status = 0;
+                    apiReturn.msg = "OK";
+                    apiReturn.data.Add(programs);
+                }
+                return apiReturn;
+            }
+            catch(Exception ex)
+            {
+                apiReturn.status = 2;
+                apiReturn.msg = ex.Message;
+                return apiReturn;
+            }
+            
+
+        }
+        #endregion
+
+        #region 获取角色未赋予的权限模块
+        /// <summary>
+        /// 获取角色未赋予的权限模块
+        /// </summary>
+        /// <param name="empid"></param>
+        /// <returns></returns>
+        [HttpGet("GetRoleNullProgram", Name = "GetRoleNullProgram")]
+        public APIReturn GetRoleNullProgram(int roleid)
+        {
+            APIReturn apiReturn = new APIReturn();
+            Role role = new Role();
+            role.role_id = roleid;
+            try
+            {
+                List<RoleProgram> programs = role.GetRoleNullProgram();
+                if (programs.Count > 0)
+                {
+                    apiReturn.status = 0;
+                    apiReturn.msg = "OK";
+                    apiReturn.data.Add(programs);
+                }
+                else
+                {
+                    apiReturn.status = 0;
+                    apiReturn.msg = "此角色没有权限";
+                }
+                    return apiReturn;
+            }
+            catch (Exception ex)
+            {
+                apiReturn.status = 2;
+                apiReturn.msg = ex.Message;
+                return apiReturn;
+            }
+
+
+        }
+        #endregion
+
+        #region 新建角色
+        /// <summary>
+        ///新建角色
+        /// </summary>
+        /// <param name="addrole"></param>
+        /// <returns></returns>
+        [HttpPost("AddRole",Name = "AddRole")]
+        public APIReturn AddRole(Role_C_List addroles)
+        {
+            APIReturn apiReturn = new APIReturn();
+            Role role = new Role();
+            string res = role.AddRole(addroles);
+            if(res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+            }
+            else
+            {
+                apiReturn.status = 304;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 修改角色
+        /// <summary>
+        /// 修改角色
+        /// </summary>
+        /// <param name="addroles"></param>
+        /// <returns></returns>
+        [HttpPut("UpdateRole",Name = "UpdateRole")]
+        public APIReturn UpdateRole(Role_C_List addroles)
+        {
+            APIReturn apiReturn = new APIReturn();
+            Role role = new Role();
+            string res = role.UpdateRole(addroles);
+            if (res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+            }
+            else
+            {
+                apiReturn.status = 304;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 查询员工角色
+        /// <summary>
+        /// 查询员工角色
+        /// </summary>
+        /// <param name="empno"></param>
+        /// <param name="empname"></param>
+        /// <returns></returns>
+        [HttpGet("GetEmpRole",Name = "GetEmpRole")]
+        public APIReturn GetEmpRole(string empno="",string empname="")
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.EmpRole emprole = new BasicData.EmpRole();
+            string res = string.Empty;
+            List<RequestClass.EmpRole> emproles = emprole.GetRoleByEmp(out res,empno, empname);
+            if(emproles.Count>0 && res=="OK")
+            {
+                apiReturn.status =0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(emproles);
+            }
+            else
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "此员工未维护角色";
+            }
+
+                return apiReturn;
+        }
+        #endregion
+
+        #region 删除员工角色
+        /// <summary>
+        /// 删除员工角色
+        /// </summary>
+        /// <param name="deleteEmpRoles"></param>
+        /// <returns></returns>
+        [HttpDelete("DeleteEmpRole",Name = "DeleteEmpRole")]
+        public APIReturn DeleteEmpRole(List<RequestClass.deleteEmpRole> deleteEmpRoles)
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.EmpRole empRole = new BasicData.EmpRole();
+            string res = empRole.DeleteEmpRole(deleteEmpRoles);
+            if(res.StartsWith("OK"))
+            {
+                apiReturn.status=0;
+                apiReturn.msg = res;
+            }
+            else
+            {
+                apiReturn.status = 305;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 查询员工未包含的角色
+        /// <summary>
+        /// 查询员工未包含的角色
+        /// </summary>
+        /// <param name="empid"></param>
+        /// <returns></returns>
+        [HttpGet("GetEmpNoRole",Name = "GetEmpNoRole")]
+        public APIReturn GetEmpNoRole(string empno = "", string empname = "")
+        {
+            APIReturn apiRetuen = new APIReturn();
+            BasicData.EmpRole emprole = new BasicData.EmpRole();
+            string res = string.Empty;
+            List<RequestClass.EmpRole> empRoles = new List<RequestClass.EmpRole>();
+            empRoles=emprole.GetEmpNoRole(out res,empno, empname);
+            if(res.StartsWith("OK"))
+            {
+                if(empRoles.Count>0)
+                {
+                    apiRetuen.status = 0;
+                    apiRetuen.msg = res;
+                    apiRetuen.data.Add(empRoles);
+                }
+                else
+                {
+                    apiRetuen.status = 0;
+                    apiRetuen.msg = res;
+                }
+            }
+            else
+            {
+                apiRetuen.status = 207;
+                apiRetuen.msg = res;
+            }
+            return apiRetuen;
+        }
+        #endregion
+
+        #region 新增员工角色
+        /// <summary>
+        /// 新增员工角色
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost("AddEmpRole",Name = "AddEmpRole")]
+        public APIReturn AddEmpRole(int roleid,int updateempid,string empno="",string empname="")
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.EmpRole empRole = new BasicData.EmpRole();
+            string res = empRole.AddEmpRole(roleid, updateempid, empno, empname);
+            if(res.StartsWith("OK"))
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = res;
+            }
+            else
+            {
+                apiReturn.status = 305;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
         }
         #endregion
     }

@@ -23,6 +23,35 @@
             </summary>
             <returns></returns>
         </member>
+        <member name="M:POMS_API.Controllers.BaseController.GetMenu(System.Int32)">
+            <summary>
+            获取操作菜单
+            </summary>
+            <param name="userid">员工ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BaseController.GetMenuAuthority(System.Int32,System.String)">
+            <summary>
+            获取菜单权限等级
+            </summary>
+            <param name="userid"></param>
+            <param name="funPage">页面英文名称</param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BaseController.ChangePassword(POMS_API.Models.RequestClass.ChangePwd)">
+            <summary>
+            修改密码
+            </summary>
+            <param name="changePwd"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BaseController.GetEmpId(System.String)">
+            <summary>
+            获取员工ID
+            </summary>
+            <param name="empno"></param>
+            <returns></returns>
+        </member>
         <member name="M:POMS_API.Controllers.BasicDataController.AddLine(POMS_API.Models.BasicData.Line)">
             <summary>
             新增线别
@@ -91,6 +120,113 @@
             删除部门资料
             </summary>
             <param name="departid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetUsersAll(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            查询员工信息
+            </summary>
+            <param name="empid"></param>
+            <param name="empno"></param>
+            <param name="empname"></param>
+            <param name="enabled"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.DeleteUser(System.Int32)">
+            <summary>
+            删除员工数据
+            </summary>
+            <param name="userid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetUserById(System.Int32)">
+            <summary>
+            查询单个员工详情
+            </summary>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.UpdateEmp(POMS_API.Models.BasicData.User)">
+            <summary>
+            修改员工资料
+            </summary>
+            <param name="user"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.AddUser(POMS_API.Models.BasicData.User)">
+            <summary>
+            增加员工资料
+            </summary>
+            <param name="user"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.DeteleRole(System.Int32)">
+            <summary>
+            删除角色
+            </summary>
+            <param name="roleid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetRoleAll">
+            <summary>
+            获取所有角色
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetRoleProgram(System.Int32)">
+            <summary>
+            获取角色权限模块
+            </summary>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetRoleNullProgram(System.Int32)">
+            <summary>
+            获取角色未赋予的权限模块
+            </summary>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.AddRole(POMS_API.Models.RequestClass.Role_C_List)">
+             <summary>
+            新建角色
+             </summary>
+             <param name="addrole"></param>
+             <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.UpdateRole(POMS_API.Models.RequestClass.Role_C_List)">
+            <summary>
+            修改角色
+            </summary>
+            <param name="addroles"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetEmpRole(System.String,System.String)">
+            <summary>
+            查询员工角色
+            </summary>
+            <param name="empno"></param>
+            <param name="empname"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.DeleteEmpRole(System.Collections.Generic.List{POMS_API.Models.RequestClass.deleteEmpRole})">
+            <summary>
+            删除员工角色
+            </summary>
+            <param name="deleteEmpRoles"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetEmpNoRole(System.String,System.String)">
+            <summary>
+            查询员工未包含的角色
+            </summary>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.AddEmpRole(System.Int32,System.Int32,System.String,System.String)">
+            <summary>
+            新增员工角色
+            </summary>
             <returns></returns>
         </member>
         <member name="M:POMS_API.Helper.CacheHelper.IsInCache(System.String)">
@@ -272,6 +408,21 @@
         <member name="T:POMS_API.Models.BasicData.Departmant">
             <summary>
             部门资料
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.User">
+            <summary>
+            用户资料
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.Role">
+            <summary>
+            角色资料
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.EmpRole">
+            <summary>
+            员工角色资料
             </summary>
         </member>
     </members>

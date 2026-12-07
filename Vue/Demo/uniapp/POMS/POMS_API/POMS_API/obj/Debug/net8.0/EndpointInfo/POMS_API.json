@@ -119,6 +119,235 @@
         }
       }
     },
+    "/api/Base/GetMenu": {
+      "get": {
+        "tags": [
+          "Base"
+        ],
+        "summary": "获取操作菜单",
+        "operationId": "GetMenu",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Base/GetMenuAuthority": {
+      "get": {
+        "tags": [
+          "Base"
+        ],
+        "summary": "获取菜单权限等级",
+        "operationId": "GetMenuAuthority",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "funPage",
+            "in": "query",
+            "description": "页面英文名称",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Base/ChangePassword": {
+      "put": {
+        "tags": [
+          "Base"
+        ],
+        "summary": "修改密码",
+        "operationId": "ChangePassword",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePwd"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePwd"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePwd"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Base/GetEmpId": {
+      "get": {
+        "tags": [
+          "Base"
+        ],
+        "summary": "获取员工ID",
+        "operationId": "GetEmpId",
+        "parameters": [
+          {
+            "name": "empno",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Base/ResetPwd": {
+      "put": {
+        "tags": [
+          "Base"
+        ],
+        "operationId": "ResetPwd",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "empno",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/BasicData/AddLine": {
       "post": {
         "tags": [
@@ -570,6 +799,743 @@
           }
         }
       }
+    },
+    "/api/BasicData/GetUsersAll": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "查询员工信息",
+        "operationId": "GetUsersAll",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "empno",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "empname",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "enabled",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/DeleteUser": {
+      "delete": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "删除员工数据",
+        "operationId": "DeleteUser",
+        "parameters": [
+          {
+            "name": "userid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetUserById": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "查询单个员工详情",
+        "operationId": "GetUserById",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/UpdateEmp": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "修改员工资料",
+        "operationId": "UpdateEmp",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/AddUser": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "增加员工资料",
+        "operationId": "AddUser",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/DeteleRole": {
+      "delete": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "删除角色",
+        "operationId": "DeteleRole",
+        "parameters": [
+          {
+            "name": "roleid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetRoleAll": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取所有角色",
+        "operationId": "GetRoleAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetRoleProgram": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取角色权限模块",
+        "operationId": "GetRoleProgram",
+        "parameters": [
+          {
+            "name": "roleid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetRoleNullProgram": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取角色未赋予的权限模块",
+        "operationId": "GetRoleNullProgram",
+        "parameters": [
+          {
+            "name": "roleid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/AddRole": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "新建角色",
+        "operationId": "AddRole",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Role_C_List"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Role_C_List"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Role_C_List"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/UpdateRole": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "修改角色",
+        "operationId": "UpdateRole",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Role_C_List"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Role_C_List"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Role_C_List"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetEmpRole": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "查询员工角色",
+        "operationId": "GetEmpRole",
+        "parameters": [
+          {
+            "name": "empno",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "empname",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/DeleteEmpRole": {
+      "delete": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "删除员工角色",
+        "operationId": "DeleteEmpRole",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/deleteEmpRole"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/deleteEmpRole"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/deleteEmpRole"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetEmpNoRole": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "查询员工未包含的角色",
+        "operationId": "GetEmpNoRole",
+        "parameters": [
+          {
+            "name": "empno",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "empname",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/AddEmpRole": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "新增员工角色",
+        "operationId": "AddEmpRole",
+        "parameters": [
+          {
+            "name": "roleid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "updateempid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "empno",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "empname",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -593,6 +1559,32 @@
         },
         "additionalProperties": false,
         "description": "接口的返回信息"
+      },
+      "ChangePwd": {
+        "type": "object",
+        "properties": {
+          "empid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "empno": {
+            "type": "string",
+            "nullable": true
+          },
+          "oldPwd": {
+            "type": "string",
+            "nullable": true
+          },
+          "newPwd_a": {
+            "type": "string",
+            "nullable": true
+          },
+          "newPwd_b": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "Departmant": {
         "type": "object",
@@ -687,6 +1679,117 @@
         },
         "additionalProperties": false,
         "description": "登陆账号密码"
+      },
+      "Role_C": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "useed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Role_C_List": {
+        "type": "object",
+        "properties": {
+          "roleid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rolename": {
+            "type": "string",
+            "nullable": true
+          },
+          "updateemp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "addroles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Role_C"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "emp_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "emp_no": {
+            "type": "string",
+            "nullable": true
+          },
+          "emp_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "enabled": {
+            "type": "string",
+            "nullable": true
+          },
+          "update_empid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "shift_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "depart_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "depart_code": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "remark": {
+            "type": "string",
+            "nullable": true
+          },
+          "line_id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "用户资料"
+      },
+      "deleteEmpRole": {
+        "type": "object",
+        "properties": {
+          "emp_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "role_id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
       }
     }
   }

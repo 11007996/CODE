@@ -25,15 +25,25 @@
 
 <script setup>
 import {ref,reactive} from 'vue'
-import {DeleteLine,GetLineAll} from '../../api/basedata'
+import {DeleteLine,GetLineAll,GetMenuAuthority} from '../../api/basedata'
+import {CheckToken} from '../../api/base'
 import { onLoad } from '@dcloudio/uni-app';
-    const authority = ref(4)
+    const authority = ref(1)   //权限等级
 	const lineData = reactive([])
 	onLoad(async ()=>{
+		await CheckToken()
+		const resAuthority = await GetMenuAuthority(uni.getStorageSync('userId'),'line')
+		if(resAuthority.data.status===0)
+		{
+			authority.value = resAuthority.data.data[0];
+		}
+		else
+		{
+			return;
+		}
 		const res = await GetLineAll({lineEnabled:"Y"});
 		if(res.data.status===0)
 		{
-			// console.log(res.data.data[0]);
 			let lines = res.data.data[0]
 			lineData.length=0;
 			for(let i =0;i<lines.length;i++)

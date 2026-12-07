@@ -97,23 +97,24 @@
             lineid.value = data.lineid;
         }
         openTyle.value = data.opentyle;
+        })
         if(openTyle.value==='View')  //查看
         {
             onlyRead.value= true;
-            GetShiftDetails();
+            await GetShiftDetails();
             //获取线别详情
-            GetLineDetails({"lineid":lineid.value});
+            await GetLineDetails({"lineid":lineid.value});
         }
         else if(openTyle.value==='Modify'){   //修改
             onlyRead.value= false;
-            GetShiftDetails();
-            GetLineDetails({"lineid":lineid.value});
+            await GetShiftDetails();
+            await GetLineDetails({"lineid":lineid.value});
         }
         else if(openTyle.value==='Add'){    //新增
             onlyRead.value= false;
-            GetShiftDetails();
+            await GetShiftDetails();
         }
-      })
+      
     })
 
     //获取线别详情

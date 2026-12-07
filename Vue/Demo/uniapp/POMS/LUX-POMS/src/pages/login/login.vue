@@ -21,7 +21,8 @@
           v-model="loginData.password"
           placeholder="请输入密码"
         ></uni-easyinput>
-        </uni-forms-item>
+      </uni-forms-item>
+      <view class="modifypwd"><text  @click="onModifyPwd()">修改密码</text></view>
       <uni-forms-item>
         <button class="loginBtn" type="primary" :loading="loading" @click="loginClick">登录</button>
       </uni-forms-item>
@@ -36,7 +37,7 @@
 
 
 <script setup>
-    import {login,getAppVersion} from '../../api/base'
+    import {login,getAppVersion,GetEmpId} from '../../api/base'
     import {app_version} from '../../utils/config'
     import {ref,reactive} from 'vue'
     import { onLoad } from '@dcloudio/uni-app';
@@ -56,7 +57,8 @@
       password: {
         rules: [
         { required: true, errorMessage: '密码不能为空' },
-        { minLength: 7,maxLength:12, errorMessage: '密码长度7-12位' }
+        { minLength: 8, errorMessage: '账号最少为8位' },
+        {pattern:'^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9]{8,}$',errorMessage: '必须包含数字和字母'}
       ]}
     })
 
@@ -123,8 +125,9 @@
               Password: loginData.password,
               Appversion:app_version
             });
-            // console.log(res)
           if (res.data.status === 0) {
+            if(res.data.msg==="OK" || res.data.msg.startsWith('1'))
+            {
               uni.setStorage({
                 key: 'token',
                 data: res?.data?.data[0]?.token,
@@ -137,6 +140,14 @@
                 key: 'userNo',
                 data: loginData.userNo,
               });
+              if(res.data.msg.startsWith('1'))
+              {
+                await uni.showToast({
+                  title:res.data.msg,
+                  icon:'success',
+                  duration:3000
+                })
+              }
               uni.setStorage({
                 key: 'userId',
                 data: res.data.data[1].userId,
@@ -147,6 +158,40 @@
                 }
               });
             }
+            else
+            {
+              uni.showModal({
+                title:"修改密码",
+                content:res.data.msg,
+                success:async function(e){
+                  if(d.confirm)
+                  {
+                    const empidRes =await GetEmpId(loginData.userNo);
+                    if(empidRes.data.status===0)
+                    {
+                      empid=empidRes.data.data[0]
+                    }
+                    else
+                    {
+                      uni.showToast({
+                        title:empidRes.data.msg,
+                        icon:'fail',
+                        duration:1000
+                      })
+                      return;
+                    }
+                    uni.navigateTo({
+		                	url:"../../pages/mine-change-pwd/mine-change-pwd",
+		                	success: (res) => {
+                    			res.eventChannel.emit('sendData', {empid:empid, empno: loginData.userNo })
+  	                		}
+		                })
+                  }
+                }
+              })
+            }
+            
+          }
         }catch(err){
           console.log('校验失败',err)
           uni.showToast({
@@ -154,8 +199,44 @@
             icon:'none',
 	          duration: 3000
           });
+        }
     }
-}
+
+    async function onModifyPwd()
+    {
+      if(loginData.userNo=="" || loginData.userNo == undefined)
+      {
+        uni.showToast({
+          title:"请输入工号后再修改密码",
+          icon:'error',
+          duration:2000
+        })
+        return;
+      }
+      let empid=0;
+      const empidRes =await GetEmpId(loginData.userNo);
+      if(empidRes.data.status===0)
+      {
+        empid=empidRes.data.data[0]
+      }
+      else
+      {
+        uni.showToast({
+          title:empidRes.data.msg,
+          icon:'fail',
+          duration:1000
+        })
+        return;
+      }
+
+      uni.navigateTo({
+		  	url:"../../pages/mine-change-pwd/mine-change-pwd",
+		  	success: (res) => {
+      			res.eventChannel.emit('sendData', {empid:empid, empno: loginData.userNo })
+  	  		}
+		  })
+      
+    }
 </script>
 
 
@@ -192,6 +273,14 @@
     .inputText{
       width:550rpx;
       margin-bottom: 20rpx;
+    }
+    .modifypwd{
+      color:red;
+      Text-align:right;
+      margin-top: -50rpx;
+      margin-right: 25rpx;
+      text-decoration: underline;
+      font-size: 35rpx;
     }
     .loginBtn{
       height:80rpx;

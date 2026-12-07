@@ -36,3 +36,33 @@ export function CheckToken()
     method: 'GET'
   });
 }
+
+//修改密码
+export function ChangePassword(param)
+{
+    return http({
+    url: '/api/Base/ChangePassword',
+    method: 'PUT',
+    data:param
+  });
+}
+
+//重置密码
+export function ResetPwd(param)
+{
+    return http({
+    url: '/api/Base/ResetPwd?empid=' + param.empid + "&empno=" + param.empno,
+    method: 'PUT'
+  });
+}
+
+
+
+//获取员工ID
+export function GetEmpId(empno)
+{
+    return http({
+    url: '/api/Base/GetEmpId?empno='+empno,
+    method: 'GET'
+  });
+}
