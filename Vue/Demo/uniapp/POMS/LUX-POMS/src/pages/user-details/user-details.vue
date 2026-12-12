@@ -29,16 +29,25 @@
                 ></uni-easyinput>
             </uni-forms-item>
             <uni-forms-item name="depart_id" label="部门">
-			    <uni-data-select class="inputControl" v-model="userData.depart_id" :localdata="departData" :disabled=onlyRead  @change="onDepartChange"></uni-data-select>
+			    <uni-data-select class="inputControl" v-model="userData.depart_id" :localdata="departData" :disabled=onlyRead ></uni-data-select>
+            </uni-forms-item>
+            <uni-forms-item name="supervisor" label="主管">
+                <uni-easyinput
+                  class="inputControl"
+                  type="text"
+                  v-model="userData.supervisor"
+                  placeholder=""
+                  :disabled=onlyRead
+                ></uni-easyinput>
             </uni-forms-item>
             <uni-forms-item name="line_id" label="线别">
-			    <uni-data-select class="inputControl" v-model="userData.line_id" :localdata="lineData" :disabled=onlyRead @change="onLineChange"></uni-data-select>
+			    <uni-data-select class="inputControl" v-model="userData.line_id" :localdata="lineData" :disabled=onlyRead></uni-data-select>
             </uni-forms-item>
             <uni-forms-item name="shift" label="班别">
-			    <uni-data-select class="inputControl" v-model="userData.shift_id" :localdata="shiftData" :disabled=onlyRead @change="onShiftChange"></uni-data-select>
+			    <uni-data-select class="inputControl" v-model="userData.shift_id" :localdata="shiftData" :disabled=onlyRead></uni-data-select>
             </uni-forms-item>
             <uni-forms-item name="enabled" required label="启用">
-                <uni-data-select class="inputControl" v-model="userData.enabled" :localdata="enabledData" :disabled=onlyRead @change="onEnabledChange"></uni-data-select>
+                <uni-data-select class="inputControl" v-model="userData.enabled" :localdata="enabledData" :disabled=onlyRead></uni-data-select>
             </uni-forms-item>
             <uni-forms-item name="remark" label="备注">
                 <uni-easyinput
@@ -77,7 +86,8 @@
         depart_id:0,
         email:"",
         remark:"",
-        line_id:0
+        line_id:0,
+        supervisor:""
     })
     const shiftData = ref([])
     const departData = ref([])
@@ -208,7 +218,8 @@
                     depart_code:"",
                     email:userData.value.email,
                     remark:userData.value.remark,
-                    line_id:userData.value.line_id
+                    line_id:userData.value.line_id,
+                    supervisor:userData.value.supervisor
                 })
                 if(userRes.data.status===0)
                 {
@@ -217,8 +228,8 @@
                 else
                 {
                     uni.showModal({
-                        title: "错误",
-	                    content: res.data.msg
+                        title: '错误',
+	                    content: userRes.data.msg
                     })
                 }
             }
@@ -250,6 +261,7 @@
                         email:userData.value.email,
                         remark:userData.value.remark,
                         line_id:userData.value.line_id,
+                        supervisor:userData.value.supervisor
                     }
                 )
                 if(res.data.status===0)

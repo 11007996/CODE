@@ -306,11 +306,13 @@
         "tags": [
           "Base"
         ],
+        "summary": "重置密码",
         "operationId": "ResetPwd",
         "parameters": [
           {
             "name": "empid",
             "in": "query",
+            "description": "",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -319,6 +321,7 @@
           {
             "name": "empno",
             "in": "query",
+            "description": "",
             "schema": {
               "type": "string"
             }
@@ -1536,6 +1539,177 @@
           }
         }
       }
+    },
+    "/api/BasicData/CopyEmpRole": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "复制员工角色",
+        "operationId": "CopyEmpRole",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "要授权的员工ID",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "referempno",
+            "in": "query",
+            "description": "权限参考员工工号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateempid",
+            "in": "query",
+            "description": "修改员工ID",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetTag": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取所有任务标签",
+        "operationId": "GetTag",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/PublishTask": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "发布任务",
+        "operationId": "PublishTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicTask"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicTask"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicTask"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetGroups": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取群组",
+        "operationId": "GetGroups",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1680,6 +1854,64 @@
         "additionalProperties": false,
         "description": "登陆账号密码"
       },
+      "PublicTask": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "nullable": true
+          },
+          "create_emp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "start_time": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_time": {
+            "type": "string",
+            "nullable": true
+          },
+          "importance": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "up_task_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "frequency_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "frequency": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "execute_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "execute": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Role_C": {
         "type": "object",
         "properties": {
@@ -1772,6 +2004,10 @@
           "line_id": {
             "type": "integer",
             "format": "int32"
+          },
+          "supervisor": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false,

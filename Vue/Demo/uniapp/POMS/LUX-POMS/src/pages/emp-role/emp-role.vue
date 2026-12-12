@@ -29,6 +29,11 @@
 		        	</scroll-view>
                 </uni-drawer>
 			</uni-grid-item>
+            <uni-grid-item>
+				<view class="grid-item-box" @click="onCopyRole">
+					<uni-icons type="personadd" :size="30" color="#777" />
+				</view>
+			</uni-grid-item>
 		</uni-grid>
 
         <view class="btn">
@@ -46,10 +51,12 @@
     import {ref,reactive, computed} from 'vue'
     import {onLoad} from '@dcloudio/uni-app'
     import {CheckToken} from '../../api/base'
-    import {GetEmpRole,DeleteEmpRole,GetEmpNoRole,AddEmpRole} from '../../api/basedata'
+    import {GetEmpRole,DeleteEmpRole,GetEmpNoRole,AddEmpRole,GetUsersAll,CopyEmpRole} from '../../api/basedata'
     
     const showLeft= ref(null);
     const drawerList = ref([])
+
+    let modifyEmp = [];
 
     // const OKClass = ref("btn-OK-1")
 
@@ -117,8 +124,22 @@
         const res = await GetEmpRole(condition,conditionData)
         if(res.data.status===0)
         {
-            dataList.value.length=0;
-            dataList.value = res.data.data[0]
+            if(res.data.data.length===0)
+            {
+                dataList.value.length=0;
+                const uRes = await GetUsersAll(condition,conditionData)
+                if(uRes.data.status===0){
+                    modifyEmp.length=0
+                    modifyEmp = uRes.data.data[0]
+                }
+            }
+            else
+            {
+                dataList.value.length=0;
+                dataList.value = res.data.data[0]
+                modifyEmp[0] = res.data.data[0][0]
+            }
+            
         }
         else
         {
@@ -188,7 +209,7 @@
         if(res.data.status===0)
         {
             showLeft.value.close();
-            dataList.value.push({role_id:roleid,role_name:rolename})
+            dataList.value.push({emp_id:modifyEmp[0].emp_id,role_id:roleid,role_name:rolename})
         }
         else
         {
@@ -198,6 +219,42 @@
                 showCancel:false
             })
         }
+    }
+
+    function onCopyRole()
+    {
+        uni.showModal({
+            title:"角色复制",
+            editable:true,
+            placeholderText:"输入参考人工号",
+            success:async function(res){
+                if(res.confirm)
+                {
+                    if(modifyEmp.length===0)
+                    {
+                        uni.showToast({
+                            title:"员工参数不能为空",
+                            icon:'error',
+                            duration:1000
+                        })
+                        return;
+                    }
+                    const Empres = await CopyEmpRole({empid:modifyEmp[0].emp_id,referempno:res.content,updateempid:uni.getStorageSync('userId')})
+                    if(Empres.data.status===0)
+                    {
+                        onGetRole(condition.value,conditionData.value)
+                    }
+                    else
+                    {
+                        uni.showModal({
+                            title:"提示",
+                            content:Empres.data.msg,
+                            showCancel:false
+                        })
+                    }
+                }
+            }
+        })
     }
     
 </script>

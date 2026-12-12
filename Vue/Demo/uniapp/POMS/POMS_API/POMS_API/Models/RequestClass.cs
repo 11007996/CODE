@@ -28,12 +28,14 @@
         }
         #endregion
 
+        #region 删除员工角色
         public class deleteEmpRole
         {
             public int emp_id { set; get; }
             public int role_id { set; get; }
         }
-
+        #endregion
+        #region 修改密码
         public class ChangePwd
         {
             public int empid { set;get; }
@@ -42,5 +44,24 @@
             public string newPwd_a { set; get; }
             public string newPwd_b { set; get; }
         }
+        #endregion
+
+        #region 发布任务
+        public class PublicTask
+        {
+            public string title { set; get; }
+            public int[] tags { set; get; }
+            public string content { set; get; }
+            public int create_emp { set; get; }
+            public string start_time { set; get; }
+            public string end_time { set; get; }
+            public int importance { set; get; }
+            public int up_task_id { set; get; }
+            public string frequency_type { set; get; }
+            public int frequency { set; get; }
+            public string execute_type { set; get; }
+            public string execute { set; get; }
+        }
+        #endregion
     }
 }

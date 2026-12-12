@@ -3,28 +3,24 @@
   "WorkspaceRootPath": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\helper\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\helper\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\controllers\\basicdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\controllers\\basicdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\models\\basicdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\models\\basicdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\models\\baseclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\models\\baseclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\controllers\\basicdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\controllers\\basicdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\models\\requestclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\models\\requestclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\helper\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\helper\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,81 +30,68 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Helper\\UserService.cs",
-              "RelativeDocumentMoniker": "POMS_API\\Helper\\UserService.cs",
-              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Helper\\UserService.cs",
-              "RelativeToolTip": "POMS_API\\Helper\\UserService.cs",
-              "ViewState": "AgIAAGIAAAAAAAAAAAASwHEAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T07:06:40.717Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "BasicDataController.cs",
-              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BasicDataController.cs",
-              "RelativeDocumentMoniker": "POMS_API\\Controllers\\BasicDataController.cs",
-              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BasicDataController.cs",
-              "RelativeToolTip": "POMS_API\\Controllers\\BasicDataController.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAAwI4CAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T10:08:13.123Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "RequestClass.cs",
               "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\RequestClass.cs",
               "RelativeDocumentMoniker": "POMS_API\\Models\\RequestClass.cs",
               "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\RequestClass.cs",
               "RelativeToolTip": "POMS_API\\Models\\RequestClass.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAADgvx4AAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAEwDQAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T04:03:15.395Z"
+              "WhenOpened": "2026-12-10T03:36:11.09Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "BasicDataController.cs",
+              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BasicDataController.cs",
+              "RelativeDocumentMoniker": "POMS_API\\Controllers\\BasicDataController.cs",
+              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BasicDataController.cs",
+              "RelativeToolTip": "POMS_API\\Controllers\\BasicDataController.cs",
+              "ViewState": "AgIAAPwCAAAAAAAAAAASwI8DAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T10:00:09.538Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Helper\\UserService.cs",
+              "RelativeDocumentMoniker": "POMS_API\\Helper\\UserService.cs",
+              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Helper\\UserService.cs",
+              "RelativeToolTip": "POMS_API\\Helper\\UserService.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAjwIwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:50:16.488Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "BaseController.cs",
               "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BaseController.cs",
               "RelativeDocumentMoniker": "POMS_API\\Controllers\\BaseController.cs",
               "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BaseController.cs",
               "RelativeToolTip": "POMS_API\\Controllers\\BaseController.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAIA0wDgAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAABoAAAAAAAAAAAAAwBsBAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T09:04:35.254Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "BaseClass.cs",
-              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\BaseClass.cs",
-              "RelativeDocumentMoniker": "POMS_API\\Models\\BaseClass.cs",
-              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\BaseClass.cs",
-              "RelativeToolTip": "POMS_API\\Models\\BaseClass.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T09:04:32.365Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "BasicData.cs",
               "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\BasicData.cs",
               "RelativeDocumentMoniker": "POMS_API\\Models\\BasicData.cs",
               "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\BasicData.cs",
               "RelativeToolTip": "POMS_API\\Models\\BasicData.cs",
-              "ViewState": "AgIAAN0CAAAAAAAAAAAmwOUCAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAACgGAAAAAAAAAAAowDEGAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T01:44:56.569Z",
               "EditorCaption": ""

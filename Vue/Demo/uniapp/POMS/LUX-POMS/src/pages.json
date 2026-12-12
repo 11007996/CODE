@@ -112,6 +112,28 @@
 				"navigationBarTitleText": "修改密码",
 				"enablePullDownRefresh": false
 			}
+		},
+		{
+			"path": "pages/group/group",
+			"style": {
+				"navigationBarTitleText": "群组",
+				"enablePullDownRefresh": false,
+				"navigationStyle":"custom"
+			}
+		},
+		{
+			"path": "pages/group-details/group-details",
+			"style": {
+				"navigationBarTitleText": "群组详情",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/publish-task/publish-task",
+			"style": {
+				"navigationBarTitleText": "发布任务",
+				"enablePullDownRefresh": false
+			}
 		}
 	],
 	"globalStyle": {

@@ -1,0 +1,4 @@
+2026-12-11 10:12:58,183 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-11 10:12:58,289 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-11 10:12:58,291 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-11 10:12:58,293 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API

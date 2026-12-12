@@ -66,13 +66,11 @@ namespace aa
             {
                 Console.WriteLine(0);
             }*/
-
-
-            Li li = new Li();
-            li.msg="mmmm";
-            li.status = 12;
-            li.data.Add("qwer");
-            Console.WriteLine(li.data);
+            // .ToString("YYMMDDMMMISS");
+            string a = DateTime.Now.ToString("yyMMddHHmmss");
+            Console.WriteLine(a);
+            
+            
             Console.ReadKey();
         }
     }

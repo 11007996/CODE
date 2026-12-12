@@ -52,6 +52,14 @@
             <param name="empno"></param>
             <returns></returns>
         </member>
+        <member name="M:POMS_API.Controllers.BaseController.ResetPwd(System.Int32,System.String)">
+            <summary>
+            重置密码
+            </summary>
+            <param name="empid"></param>
+            <param name="empno"></param>
+            <returns></returns>
+        </member>
         <member name="M:POMS_API.Controllers.BasicDataController.AddLine(POMS_API.Models.BasicData.Line)">
             <summary>
             新增线别
@@ -226,6 +234,34 @@
         <member name="M:POMS_API.Controllers.BasicDataController.AddEmpRole(System.Int32,System.Int32,System.String,System.String)">
             <summary>
             新增员工角色
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.CopyEmpRole(System.Int32,System.String,System.Int32)">
+            <summary>
+            复制员工角色
+            </summary>
+            <param name="empid">要授权的员工ID</param>
+            <param name="referempno">权限参考员工工号</param>
+            <param name="updateempid">修改员工ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetTag">
+            <summary>
+            获取所有任务标签
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.PublishTask(POMS_API.Models.RequestClass.PublicTask)">
+            <summary>
+            发布任务
+            </summary>
+            <param name="task"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetGroups">
+            <summary>
+            获取群组
             </summary>
             <returns></returns>
         </member>
@@ -423,6 +459,21 @@
         <member name="T:POMS_API.Models.BasicData.EmpRole">
             <summary>
             员工角色资料
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.Task">
+            <summary>
+            主任务
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.TaskTag">
+            <summary>
+            任务标签
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.Tag">
+            <summary>
+            标签
             </summary>
         </member>
     </members>

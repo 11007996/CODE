@@ -38,10 +38,16 @@ namespace POMS_API.Controllers
         {
             APIReturn apiReturn = new APIReturn();
             var user = _userService.Authenticate(loginInput.UserNo, loginInput.Password);
-            if (user == null)
+            if (user.UserId == 0)
             {
                 apiReturn.status = 101;
-                apiReturn.msg = "用户名或密码错误";
+                apiReturn.msg = "用户名错误";
+                return apiReturn;
+            }
+            if(user.PasswordHash=="0")
+            {
+                apiReturn.status = 101;
+                apiReturn.msg = "密码错误";
                 return apiReturn;
             }
 
@@ -202,13 +208,20 @@ namespace POMS_API.Controllers
         {
             APIReturn apiReturn = new APIReturn();
             var user = _userService.Authenticate(changePwd.empno, changePwd.oldPwd);
-            if (user == null)
+            if (user.UserId == 0)
             {
                 apiReturn.status = 105;
-                apiReturn.msg = "用户名或密码错误";
+                apiReturn.msg = "用户名错误";
                 return apiReturn;
             }
-            if(changePwd.newPwd_a!=changePwd.newPwd_b)
+            if (user.PasswordHash == "0")
+            {
+                apiReturn.status = 105;
+                apiReturn.msg = "密码错误";
+                return apiReturn;
+            }
+
+            if (changePwd.newPwd_a!=changePwd.newPwd_b)
             {
                 apiReturn.status = 105;
                 apiReturn.msg = "两次密码不一致";
@@ -269,6 +282,12 @@ namespace POMS_API.Controllers
         #endregion
 
         #region 重置密码
+        /// <summary>
+        /// 重置密码
+        /// </summary>
+        /// <param name="empid"></param>
+        /// <param name="empno"></param>
+        /// <returns></returns>
         [HttpPut("ResetPwd",Name = "ResetPwd")]
         public APIReturn ResetPwd(int empid,string empno)
         {

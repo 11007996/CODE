@@ -94,6 +94,7 @@ namespace POMS_API.Helper.Services
             }
             else
             {
+                user.UserId = 0;
                 return user;
             }
         }
@@ -126,11 +127,15 @@ namespace POMS_API.Helper.Services
         {
             //var user = _users.SingleOrDefault(u => u.UserNo == userno);
             User raw_uer = GetUserByName(userno);
-
-            // 检查用户名和密码
-            if (raw_uer == null || !VerifyPassword(password, raw_uer.PasswordHash))
+            if(raw_uer.UserId == 0)
             {
-                return null;
+                return raw_uer;
+            }
+            // 检查用户名和密码
+            if (!VerifyPassword(password, raw_uer.PasswordHash))
+            {
+                raw_uer.PasswordHash = "0";
+                return raw_uer;
             }
             return raw_uer;
         }

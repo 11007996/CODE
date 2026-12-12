@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlTypes;
 using System.Text;
+using System.Text.RegularExpressions;
 using static POMS_API.Models.BasicData;
 using static POMS_API.Models.RequestClass;
 
@@ -20,13 +21,13 @@ namespace POMS_API.Models
         public class Line
         {
             #region 字段
-            public int lineId {  get; set; }
-            public string lineName {  get; set; }
-            public string lineAlias {  get; set; }
-            public string lineDesc {  get; set; }
-            public int empId {  get; set; }
-            public string enabled{  get; set; }
-            public string remark{  get; set; }
+            public int lineId { get; set; }
+            public string lineName { get; set; }
+            public string lineAlias { get; set; }
+            public string lineDesc { get; set; }
+            public int empId { get; set; }
+            public string enabled { get; set; }
+            public string remark { get; set; }
             public int shiftid { get; set; }   //白夜班ID
             public string shiftName { get; set; }   //白夜班
             #endregion
@@ -35,7 +36,7 @@ namespace POMS_API.Models
             private string checkAddInfo()
             {
                 string res = "OK";
-                if(string.IsNullOrEmpty( this.lineName))
+                if (string.IsNullOrEmpty(this.lineName))
                 {
                     res = "线体名称不能为空";
                     return res;
@@ -44,7 +45,7 @@ namespace POMS_API.Models
                 var paras = new Dictionary<string, Object>();
                 paras.Add("line", this.lineName);
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if (dt.Rows.Count > 0) 
+                if (dt.Rows.Count > 0)
                 {
                     res = "线体名称重复，请修改";
                     return res;
@@ -56,7 +57,7 @@ namespace POMS_API.Models
             public string AddLine()
             {
                 string res = checkAddInfo();
-                if(res!= "OK")
+                if (res != "OK")
                 {
                     return res;
                 }
@@ -71,10 +72,10 @@ namespace POMS_API.Models
                     Dictionary<string, object> results = DBhelper.mesdbhelper.ExecuteStoreProc("POMS.POMS_GET_MAXID", sqlParams);
                     res = results["TRES"].ToString();
                     string maxid = string.Empty;
-                    if(res == "OK")
+                    if (res == "OK")
                     {
                         res = results["T_MAXID"].ToString();
-                        this.lineId =Convert.ToInt32(res);
+                        this.lineId = Convert.ToInt32(res);
                     }
                     else
                     {
@@ -94,7 +95,7 @@ namespace POMS_API.Models
                     DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
                     return "OK";
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     return ex.Message;
                 }
@@ -109,7 +110,7 @@ namespace POMS_API.Models
                 var paras = new Dictionary<string, Object>();
                 paras.Add("lineId", this.lineId);
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if(dt.Rows.Count > 0)
+                if (dt.Rows.Count > 0)
                 {
                     line = new Line();
                     line.lineId = this.lineId;
@@ -141,7 +142,7 @@ namespace POMS_API.Models
                     line.lineDesc = dt.Rows[0]["LINE_DESC"].ToString();
                     line.enabled = dt.Rows[0]["ENABLED"].ToString();
                     line.remark = dt.Rows[0]["REMARK"].ToString();
-                    line.shiftid = dt.Rows[0]["SHIFT_ID"].ToString()==string.Empty ?0: Convert.ToInt32(dt.Rows[0]["SHIFT_ID"].ToString());
+                    line.shiftid = dt.Rows[0]["SHIFT_ID"].ToString() == string.Empty ? 0 : Convert.ToInt32(dt.Rows[0]["SHIFT_ID"].ToString());
                     line.shiftName = dt.Rows[0]["SHIFT_NAME"].ToString();
                     return line;
                 }
@@ -160,7 +161,7 @@ namespace POMS_API.Models
                     res = "线体名称不能为空";
                     return res;
                 }
-                if(this.lineId == 0)
+                if (this.lineId == 0)
                 {
                     res = "线体ID为空，修改异常";
                     return res;
@@ -185,7 +186,7 @@ namespace POMS_API.Models
                     res = ex.Message;
                     return res;
                 }
-                
+
             }
 
 
@@ -207,7 +208,7 @@ namespace POMS_API.Models
                         DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
                         res = "OK";
                     }
-                    catch (Exception ex) 
+                    catch (Exception ex)
                     {
                         res = ex.Message;
                     }
@@ -277,12 +278,12 @@ namespace POMS_API.Models
                 List<Shift> shiftList = new List<Shift>();
                 string sSql = "select SHIFT_ID,SHIFT_NAME from poms.sys_shift where ENABLED='Y'";
                 DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
-                    for(int i = 0;i<dt.Rows.Count;i++)
+                    for (int i = 0; i < dt.Rows.Count; i++)
                     {
                         Shift shift = new Shift();
-                        shift.shiftid =Convert.ToInt32(dt.Rows[i][0].ToString());
+                        shift.shiftid = Convert.ToInt32(dt.Rows[i][0].ToString());
                         shift.shiftName = dt.Rows[i][1].ToString();
                         shiftList.Add(shift);
                     }
@@ -314,13 +315,13 @@ namespace POMS_API.Models
                 var paras = new Dictionary<string, Object>();
                 paras.Add("enabled", this.enabled);
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
-                    
-                    for (int i = 0;i< dt.Rows.Count; i++)
+
+                    for (int i = 0; i < dt.Rows.Count; i++)
                     {
                         Departmant depart = new Departmant();
-                        depart.departId =int.Parse(dt.Rows[i][0].ToString());
+                        depart.departId = int.Parse(dt.Rows[i][0].ToString());
                         depart.departCode = dt.Rows[i][1].ToString();
                         depart.departName = dt.Rows[i][2].ToString();
                         depart.enabled = dt.Rows[i][3].ToString();
@@ -334,7 +335,7 @@ namespace POMS_API.Models
             public string ModifyDepartById()
             {
                 string res = "OK";
-                if(this.departId ==0)
+                if (this.departId == 0)
                 {
                     res = "部门ID为空";
                     return res;
@@ -351,7 +352,7 @@ namespace POMS_API.Models
                     DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
                     return res;
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     res = ex.Message;
                     return res;
@@ -362,12 +363,12 @@ namespace POMS_API.Models
             public string AddDepart()
             {
                 string res = "OK";
-                if(string.IsNullOrEmpty(this.departName))
+                if (string.IsNullOrEmpty(this.departName))
                 {
                     res = "部门名称不能为空";
                     return res;
                 }
-                if(string.IsNullOrEmpty(this.enabled))
+                if (string.IsNullOrEmpty(this.enabled))
                 {
                     res = "是否启用不能为空";
                     return res;
@@ -383,7 +384,7 @@ namespace POMS_API.Models
                     var paras = new Dictionary<string, Object>();
                     paras.Add("code", this.departCode);
                     paras.Add("name", this.departName);
-                    DataTable dt= DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
                     if (dt.Rows.Count > 0)
                     {
                         res = "部门代码或部门名称重复";
@@ -414,9 +415,9 @@ namespace POMS_API.Models
                     paras.Add("name", this.departName);
                     paras.Add("empid", this.update_empid);
                     DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
-                    return res +":"+ this.departId;
+                    return res + ":" + this.departId;
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     res = ex.Message;
                     return res;
@@ -426,7 +427,7 @@ namespace POMS_API.Models
             public string DateleDepart()
             {
                 string res = "OK";
-                if(this.departId == 0)
+                if (this.departId == 0)
                 {
                     res = "部门ID不能为空";
                     return res;
@@ -465,7 +466,10 @@ namespace POMS_API.Models
             public string email { set; get; }
             public string remark { set; get; }
             public int line_id { set; get; }
+
             //public string line_name { set; get; }
+
+            public string supervisor { set; get; }
             #endregion
 
             //查询所有的员工信息
@@ -475,7 +479,7 @@ namespace POMS_API.Models
                 StringBuilder strb = new StringBuilder();
                 strb.Append("SELECT a.EMP_ID,a.EMP_NO,a.EMP_NAME,b.DEPART_CODE FROM POMS.SYS_EMP a,poms.sys_depart b where a.depart_id=b.depart_id(+) and 1=1 ");
                 var paras = new Dictionary<string, Object>();
-                if (this.emp_id!=0)
+                if (this.emp_id != 0)
                 {
                     strb.Append(" and a.emp_id=:empid ");
                     paras.Add("empid", this.emp_id);
@@ -485,7 +489,7 @@ namespace POMS_API.Models
                     strb.Append(" and a.emp_no=:empno ");
                     paras.Add("empno", this.emp_no);
                 }
-                if(!string.IsNullOrEmpty(this.emp_name))
+                if (!string.IsNullOrEmpty(this.emp_name))
                 {
                     strb.Append(" and a.EMP_NAME=:empname ");
                     paras.Add("empname", this.emp_name);
@@ -496,12 +500,12 @@ namespace POMS_API.Models
                     paras.Add("enabled", this.enabled);
                 }
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(strb.ToString(), paras).Tables[0];
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)
                     {
                         User user = new User();
-                        user.emp_id =int.Parse(dt.Rows[i][0].ToString());
+                        user.emp_id = int.Parse(dt.Rows[i][0].ToString());
                         user.emp_no = dt.Rows[i][1].ToString();
                         user.emp_name = dt.Rows[i][2].ToString();
                         user.depart_code = dt.Rows[i][3].ToString();
@@ -515,7 +519,7 @@ namespace POMS_API.Models
             public string DeleteUser()
             {
                 string res = "OK";
-                if(this.emp_id == 0)
+                if (this.emp_id == 0)
                 {
                     res = "员工ID为空";
                     return res;
@@ -524,14 +528,14 @@ namespace POMS_API.Models
                 var paras = new Dictionary<string, Object>();
                 paras.Add("emp", this.emp_id);
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
                     var sqlParams = new Dictionary<string, Object>();
                     sqlParams.Add("empid", this.emp_id);
                     sqlParams.Add("res", "1111111111111111111111111111111");
                     Dictionary<string, object> results = DBhelper.mesdbhelper.ExecuteStoreProc("POMS.p_delete_emp", sqlParams);
                     res = results["res"].ToString();
-                    
+
                     return res;
                 }
                 else
@@ -549,11 +553,11 @@ namespace POMS_API.Models
                 {
                     return user;
                 }
-                string sSql = "select EMP_ID,EMP_NO,EMP_NAME,ENABLED,SHIFT_ID,DEPART_ID,EMAIL,REMARK,LINE_ID from poms.sys_emp where emp_id=:emp";
+                string sSql = "select a.EMP_ID,a.EMP_NO,a.EMP_NAME,a.ENABLED,a.SHIFT_ID,a.DEPART_ID,a.EMAIL,a.REMARK,a.LINE_ID,b.emp_no from poms.sys_emp a,poms.sys_emp b where a.supervisor=b.emp_id(+) and a.emp_id=:emp";
                 var paras = new Dictionary<string, Object>();
                 paras.Add("emp", this.emp_id);
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
                     user.emp_id = int.Parse(dt.Rows[0][0].ToString());
                     user.emp_no = dt.Rows[0][1].ToString();
@@ -563,7 +567,8 @@ namespace POMS_API.Models
                     user.depart_id = string.IsNullOrEmpty(dt.Rows[0][5].ToString()) ? 0 : int.Parse(dt.Rows[0][5].ToString());
                     user.email = dt.Rows[0][6].ToString();
                     user.remark = dt.Rows[0][7].ToString();
-                    user.line_id =string.IsNullOrEmpty(dt.Rows[0][8].ToString())?0: int.Parse(dt.Rows[0][8].ToString());
+                    user.line_id = string.IsNullOrEmpty(dt.Rows[0][8].ToString()) ? 0 : int.Parse(dt.Rows[0][8].ToString());
+                    user.supervisor = dt.Rows[0][9].ToString();
                 }
                 return user;
             }
@@ -572,24 +577,39 @@ namespace POMS_API.Models
             public string UpdateEmp()
             {
                 string res = "OK";
-                if(this.emp_id==0)
+                if (this.emp_id == 0)
                 {
                     res = "员工ID为空";
                     return res;
                 }
-                if(string.IsNullOrEmpty(this.emp_no))
+                if (string.IsNullOrEmpty(this.emp_no))
                 {
                     res = "工号为空";
                     return res;
                 }
-                if(string.IsNullOrEmpty(this.emp_name))
+                if (string.IsNullOrEmpty(this.emp_name))
                 {
                     res = "姓名为空";
                     return res;
                 }
                 try
                 {
-                    string sSql = "update poms.sys_emp set EMP_NO=:empno,EMP_NAME=:name,ENABLED=:enabled,UPDATE_USERID=:updateuser,update_time=sysdate,SHIFT_ID=:shift,DEPART_ID=:depart,EMAIL=:email,REMARK=:remark,LINE_ID=:line where EMP_ID=:emp";
+                    string sql = "select emp_id from poms.sys_emp where enabled='Y' and emp_no=:empno";
+                    var par = new Dictionary<string, Object>();
+                    par.Add("empno", this.supervisor);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sql, par).Tables[0];
+                    int empid = 0;
+                    if (dt.Rows.Count > 0)
+                    {
+                        empid = int.Parse(dt.Rows[0][0].ToString());
+                    }
+                    else
+                    {
+                        res = "主管工号输入错误";
+                        return res;
+                    }
+
+                    string sSql = "update poms.sys_emp set EMP_NO=:empno,EMP_NAME=:name,ENABLED=:enabled,UPDATE_USERID=:updateuser,update_time=sysdate,SHIFT_ID=:shift,DEPART_ID=:depart,EMAIL=:email,REMARK=:remark,LINE_ID=:line,SUPERVISOR=:supervisor where EMP_ID=:emp";
                     var paras = new Dictionary<string, Object>();
                     paras.Add("empno", this.emp_no);
                     paras.Add("name", this.emp_name);
@@ -601,10 +621,11 @@ namespace POMS_API.Models
                     paras.Add("remark", this.remark);
                     paras.Add("line", this.line_id);
                     paras.Add("emp", this.emp_id);
+                    paras.Add("supervisor", empid);
                     DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
                     return res;
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     return ex.Message;
                 }
@@ -615,23 +636,38 @@ namespace POMS_API.Models
             public string AddUser()
             {
                 string res = "OK";
-                if(string.IsNullOrEmpty(this.emp_no))
+                if (string.IsNullOrEmpty(this.emp_no))
                 {
                     res = "员工ID为空";
                     return res;
                 }
-                if(string.IsNullOrEmpty(this.emp_name))
+                if (string.IsNullOrEmpty(this.emp_name))
                 {
                     res = "员工姓名为空";
                     return res;
                 }
-                if(string.IsNullOrEmpty(this.enabled) || (this.enabled!="Y" && this.enabled!="N"))
+                if (string.IsNullOrEmpty(this.enabled) || (this.enabled != "Y" && this.enabled != "N"))
                 {
                     res = "员工有效信息错误";
                     return res;
                 }
                 try
                 {
+                    string sql = "select emp_id from poms.sys_emp where enabled='Y' and emp_no=:empno";
+                    var par = new Dictionary<string, Object>();
+                    par.Add("empno", this.supervisor);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sql, par).Tables[0];
+                    int empid = 0;
+                    if (dt.Rows.Count > 0)
+                    {
+                        empid = int.Parse(dt.Rows[0][0].ToString());
+                    }
+                    else
+                    {
+                        res = "主管工号输入错误";
+                        return res;
+                    }
+
                     var sqlParams = new Dictionary<string, Object>();
                     sqlParams.Add("TFIELD", "EMP_ID");
                     sqlParams.Add("TTABLE", "poms.sys_emp");
@@ -648,9 +684,10 @@ namespace POMS_API.Models
                     {
                         return res;
                     }
+
                     UserService userService = new UserService();
                     string HashPassword = userService.GetHashPassword("1234abcd");
-                    string sSql = "insert into poms.sys_emp(EMP_ID,EMP_NO,EMP_NAME,UPDATE_USERID,ENABLED,SHIFT_ID,DEPART_ID,CHANGE_PW_TIME,PASSWD,EMAIL,REMARK,LINE_ID)values(:empid,:empno,:empname,:updateuser,:enabled,:shift,:depart,sysdate,:pwd,:email,:remark,:line)";
+                    string sSql = "insert into poms.sys_emp(EMP_ID,EMP_NO,EMP_NAME,UPDATE_USERID,ENABLED,SHIFT_ID,DEPART_ID,CHANGE_PW_TIME,PASSWD,EMAIL,REMARK,LINE_ID,SUPERVISOR)values(:empid,:empno,:empname,:updateuser,:enabled,:shift,:depart,sysdate,:pwd,:email,:remark,:line,:supervisor)";
                     var paras = new Dictionary<string, Object>();
                     paras.Add("empid", this.emp_id);
                     paras.Add("empno", this.emp_no);
@@ -663,6 +700,7 @@ namespace POMS_API.Models
                     paras.Add("email", this.email);
                     paras.Add("remark", this.email);
                     paras.Add("line", this.line_id);
+                    paras.Add("supervisor", empid);
                     DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
                     return "OK";
                 }
@@ -672,7 +710,8 @@ namespace POMS_API.Models
                 }
             }
 
-            public string changePwd(int empid, string empno,string hashpwd)
+            //修改密码
+            public string changePwd(int empid, string empno, string hashpwd)
             {
                 string res = "OK";
                 try
@@ -707,6 +746,7 @@ namespace POMS_API.Models
                 }
             }
 
+            //重置密码
             public string ResetPwd(int empid, string empno)
             {
                 string res = "OK";
@@ -739,6 +779,7 @@ namespace POMS_API.Models
                 }
             }
 
+            //通过工号获取员工ID
             public int GetEmpId()
             {
                 int empid = 0;
@@ -746,7 +787,7 @@ namespace POMS_API.Models
                 var paras = new Dictionary<string, Object>();
                 paras.Add("empno", this.emp_no);
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
                     empid = int.Parse(dt.Rows[0][0].ToString());
                 }
@@ -795,10 +836,10 @@ namespace POMS_API.Models
             //查询所有的角色
             public List<Role> GetRoleAll()
             {
-                List <Role> roles = new List<Role>();
+                List<Role> roles = new List<Role>();
                 string sSql = "SELECT distinct ROLE_ID,ROLE_NAME FROM POMS.SYS_ROLE where ENABLED='Y'";
                 DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
-                if(dt.Rows.Count > 0)
+                if (dt.Rows.Count > 0)
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)
                     {
@@ -814,19 +855,19 @@ namespace POMS_API.Models
             //获取角色包含的程序模块
             public List<RoleProgram> GetRoleProgram()
             {
-                List < RoleProgram > rolePrograms = new List<RoleProgram>();
+                List<RoleProgram> rolePrograms = new List<RoleProgram>();
                 string sSql = "SELECT a.PROGRAM_CODE,b.FUN_CN,a.AUTHORITY_LEVEL FROM POMS.SYS_ROLE a,poms.sys_program b where a.PROGRAM_CODE=b.PROGRAM_CODE(+) and a.enabled='Y' and b.enabled='Y' and FUN_PAGE is not null and a.role_id=:role order by a.PROGRAM_CODE";
                 var paras = new Dictionary<string, Object>();
                 paras.Add("role", this.role_id);
                 DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)
                     {
                         RoleProgram roleProgram = new RoleProgram();
                         roleProgram.program_code = dt.Rows[i][0].ToString();
                         roleProgram.fun_cn = dt.Rows[i][1].ToString();
-                        roleProgram.authority_level = int.Parse(dt.Rows [i][2].ToString());
+                        roleProgram.authority_level = int.Parse(dt.Rows[i][2].ToString());
                         rolePrograms.Add(roleProgram);
                     }
                 }
@@ -858,17 +899,17 @@ namespace POMS_API.Models
             public string AddRole(Role_C_List roles)
             {
                 string res = "OK";
-                if(roles.roleid != -99)
+                if (roles.roleid != -99)
                 {
                     res = "数据roleid错误";
                     return res;
                 }
-                if(string.IsNullOrEmpty(roles.rolename))
+                if (string.IsNullOrEmpty(roles.rolename))
                 {
                     res = "角色名称为空";
                     return res;
                 }
-                if(roles.addroles.Count==0)
+                if (roles.addroles.Count == 0)
                 {
                     res = "未设置角色权限模块";
                     return res;
@@ -903,9 +944,17 @@ namespace POMS_API.Models
                         return res;
                     }
 
+
                     sSql = "insert into POMS.SYS_ROLE(ROLE_ID,ROLE_NAME,PROGRAM_CODE,ENABLED,AUTHORITY_LEVEL,UPDATD_TIME,UPDATE_EMP)values(:roleid,:rolename,:programcode,'Y',:rolelevel,sysdate,:emp)";
-                    for (int i = 0; i < roles.addroles.Count; i++) 
+                    for (int i = 0; i < roles.addroles.Count; i++)
                     {
+                        bool b = AddProRole(roles.roleid, roles.rolename, roles.addroles[i].code, roles.updateemp);
+                        if (!b)
+                        {
+                            res = roles.addroles[i].code + "父节点添加失败";
+                            return res;
+                        }
+
                         paras.Clear();
                         paras.Add("roleid", roles.roleid);
                         paras.Add("rolename", roles.rolename);
@@ -921,8 +970,82 @@ namespace POMS_API.Models
                     res = ex.Message;
                     return res;
                 }
-
             }
+
+            //新增上一节点
+            private bool AddProRole(int roleid, string rolename, string program_code, int emp)
+            {
+                if (program_code.Split('-').Length == 1) return true;
+                string proCode = program_code.Substring(0, program_code.LastIndexOf('-'));
+                string sSql = "select ENABLED from poms.sys_role where ROLE_ID=:roleid and PROGRAM_CODE=:code";
+                var paras = new Dictionary<string, Object>();
+                paras.Add("roleid", roleid);
+                paras.Add("code", proCode);
+                DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                if (dt.Rows.Count > 0)
+                {
+                    string enabled = dt.Rows[0][0].ToString();
+                    if (enabled == "Y") return true;
+                    sSql = "update poms.sys_role set enabled='Y' WHERE  ROLE_ID=:roleid and PROGRAM_CODE=:code";
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    bool b = AddProRole(roleid, rolename, proCode, emp);
+                    if (!b)
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    sSql = "insert into poms.sys_role(ROLE_ID,ROLE_NAME,PROGRAM_CODE,ENABLED,AUTHORITY_LEVEL,UPDATD_TIME,UPDATE_EMP)values(:roleid,:rolename,:code,'Y',0,sysdate,:emp)";
+                    paras.Clear();
+                    paras.Add("roleid", roleid);
+                    paras.Add("rolename", rolename);
+                    paras.Add("code", proCode);
+                    paras.Add("emp", emp);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    bool b = AddProRole(roleid, rolename, proCode, emp);
+                    if (!b)
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            //删除上一节点
+            private bool DeleteProRole(int roleid, string program_code)
+            {
+                if (program_code.Split('-').Length == 1) return true;
+                string proCode = program_code.Substring(0, program_code.LastIndexOf('-') + 1);
+                string sSql = "select 1 from poms.sys_role where ROLE_ID=:roleid and PROGRAM_CODE like :code";
+                var paras = new Dictionary<string, Object>();
+                paras.Add("roleid", roleid);
+                paras.Add("code", proCode + "%");
+                DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                if (dt.Rows.Count > 0)
+                {
+                    bool b = DeleteProRole(roleid, program_code.Substring(0, program_code.LastIndexOf('-')));
+                    if (!b)
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    sSql = "delete from poms.sys_role where ROLE_ID=:roleid and PROGRAM_CODE =:code";
+                    paras.Clear();
+                    paras.Add("roleid", roleid);
+                    paras.Add("code", program_code.Substring(0, program_code.LastIndexOf('-')));
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    bool b = DeleteProRole(roleid, program_code.Substring(0, program_code.LastIndexOf('-')));
+                    if (!b)
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
 
             //修改角色资料
             public string UpdateRole(Role_C_List roles)
@@ -944,6 +1067,13 @@ namespace POMS_API.Models
                     {
                         if (roles.addroles[i].useed)
                         {
+                            bool b = AddProRole(roles.roleid, roles.rolename, roles.addroles[i].code, roles.updateemp);
+                            if (!b)
+                            {
+                                res = roles.addroles[i].code + "父节点添加失败";
+                                return res;
+                            }
+
                             sSql = "insert into POMS.SYS_ROLE(ROLE_ID,ROLE_NAME,PROGRAM_CODE,ENABLED,AUTHORITY_LEVEL,UPDATD_TIME,UPDATE_EMP)values(:roleid,:rolename,:programcode,'Y',:rolelevel,sysdate,:emp)";
                             paras.Clear();
                             paras.Add("roleid", roles.roleid);
@@ -961,6 +1091,13 @@ namespace POMS_API.Models
                             paras.Add("rolename", roles.rolename);
                             paras.Add("programcode", roles.addroles[i].code);
                             DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+
+                            bool b = DeleteProRole(roles.roleid, roles.addroles[i].code);
+                            if (!b)
+                            {
+                                res = roles.addroles[i].code + "父节点删除失败";
+                                return res;
+                            }
                         }
                     }
                     return res;
@@ -984,14 +1121,15 @@ namespace POMS_API.Models
             public int update_empid { set; get; }
             #endregion
 
-            public List<RequestClass.EmpRole> GetRoleByEmp(out string res,string empno = "", string empname = "")
+            //获取员工所属的角色
+            public List<RequestClass.EmpRole> GetRoleByEmp(out string res, string empno = "", string empname = "")
             {
                 List<RequestClass.EmpRole> roleList = new List<RequestClass.EmpRole>();
 
                 //两个参数必须有且仅有一个为空
                 if ((!string.IsNullOrEmpty(empno) && !string.IsNullOrEmpty(empname)) || (string.IsNullOrEmpty(empno) && string.IsNullOrEmpty(empname)))
                 {
-                    res = "参数必须有且仅有一个为空";
+                    res = "查询参数为空";
                     return roleList;
                 }
 
@@ -1001,7 +1139,7 @@ namespace POMS_API.Models
                     var paras = new Dictionary<string, Object>();
                     paras.Add("empno", empno);
                     DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                    if(dt.Rows.Count==0)
+                    if (dt.Rows.Count == 0)
                     {
                         res = "此员工不存在";
                         return roleList;
@@ -1035,14 +1173,14 @@ namespace POMS_API.Models
                         res = "此员工不存在";
                         return roleList;
                     }
-                    else if(dt.Rows.Count > 1)
+                    else if (dt.Rows.Count > 1)
                     {
                         res = "此员工重名，请切换工号查询";
                         return roleList;
                     }
 
 
-                        sSql = "select b.ROLE_ID,c.ROLE_NAME,a.emp_id from poms.sys_emp a,poms.sys_role_emp b,(select distinct ROLE_ID,ROLE_NAME from POMS.SYS_ROLE WHERE enabled='Y') c where a.emp_id=b.emp_id and b.role_id=c.role_id(+) and a.enabled='Y' and a.emp_name=:empname";
+                    sSql = "select b.ROLE_ID,c.ROLE_NAME,a.emp_id from poms.sys_emp a,poms.sys_role_emp b,(select distinct ROLE_ID,ROLE_NAME from POMS.SYS_ROLE WHERE enabled='Y') c where a.emp_id=b.emp_id and b.role_id=c.role_id(+) and a.enabled='Y' and a.emp_name=:empname";
                     paras.Clear();
                     paras.Add("empname", empname);
                     dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
@@ -1067,6 +1205,7 @@ namespace POMS_API.Models
                 }
             }
 
+            //删除员工的角色
             public string DeleteEmpRole(List<RequestClass.deleteEmpRole> deleteEmpRoles)
             {
                 string res = "OK";
@@ -1090,6 +1229,7 @@ namespace POMS_API.Models
                 }
             }
 
+            //获取员工未包含的角色
             public List<RequestClass.EmpRole> GetEmpNoRole(out string res, string empno = "", string empname = "")
             {
                 List<RequestClass.EmpRole> roleList = new List<RequestClass.EmpRole>();
@@ -1097,7 +1237,7 @@ namespace POMS_API.Models
                 //两个参数必须有且仅有一个为空
                 if ((!string.IsNullOrEmpty(empno) && !string.IsNullOrEmpty(empname)) || (string.IsNullOrEmpty(empno) && string.IsNullOrEmpty(empname)))
                 {
-                    res = "参数必须有且仅有一个为空";
+                    res = "查询参数为空";
                     return roleList;
                 }
 
@@ -1166,14 +1306,15 @@ namespace POMS_API.Models
                 }
             }
 
-            public string AddEmpRole(int roleid,int updateempid, string empno = "", string empname = "")
+            //新增员工角色
+            public string AddEmpRole(int roleid, int updateempid, string empno = "", string empname = "")
             {
                 string res = "OK";
                 int empid = 0;
                 //两个参数必须有且仅有一个为空
                 if ((!string.IsNullOrEmpty(empno) && !string.IsNullOrEmpty(empname)) || (string.IsNullOrEmpty(empno) && string.IsNullOrEmpty(empname)))
                 {
-                    res = "参数必须有且仅有一个为空";
+                    res = "参数为空";
                     return res;
                 }
                 try
@@ -1235,7 +1376,250 @@ namespace POMS_API.Models
                 {
                     return ex.Message;
                 }
-                
+
+            }
+
+            //复制员工角色
+            public string CopyEmpRole(int empid, string referempno, int updateempid)
+            {
+                string res = "OK";
+                if (string.IsNullOrEmpty(referempno))
+                {
+                    res = "参考工号为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "select 1 from poms.sys_emp a,poms.sys_role_emp b where a.emp_id=b.emp_id(+) and a.enabled='Y' and a.emp_no=:empno";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("empno", referempno);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "参考工号无权限";
+                        return res;
+                    }
+
+                    sSql = "select 1 from poms.sys_emp where emp_id=:empid";
+                    paras.Clear();
+                    paras.Add("empid", empid);
+                    dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "授权工号不存在";
+                        return res;
+                    }
+
+                    sSql = "begin delete from poms.sys_role_emp where emp_id=:empid;" +
+                        "insert into poms.sys_role_emp select b.ROLE_ID,:empid,:updateempid,sysdate from poms.sys_emp a,poms.sys_role_emp b where a.emp_id=b.emp_id(+) and a.enabled='Y' and a.emp_no=:empno; end;";
+                    paras.Clear();
+                    paras.Add("empid", empid);
+                    paras.Add("updateempid", updateempid);
+                    paras.Add("empno", referempno);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    return res;
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 主任务
+        /// </summary>
+        public class Task
+        {
+            public string title { set; get; }
+            public string content { set; get; }
+            public int creat_emp { set; get; }
+            public DateTime start_time { set; get; }
+            public DateTime end_time { set; get; }
+            public int importance { set; get; }
+            public string status { set; get; }
+            public int up_task_id { set; get; }
+            public string frequency_type { set; get; }
+            public int frequency { set; get; }
+            public string execute_type { set; get; }
+            public int execute_id { set; get; }
+            public DateTime derive_time { set; get; }
+
+            public string PublishTask(RequestClass.PublicTask task)
+            {
+                string res = "OK";
+                if(string.IsNullOrEmpty(task.title))
+                {
+                    res = "标题不能为空";
+                    return res;
+                }
+                TimeSpan sp =Convert.ToDateTime(task.start_time) - Convert.ToDateTime(task.end_time);
+                if (sp.TotalHours > 0)
+                {
+                    res = "结束时间必须大于开始时间";
+                    return res;
+                }
+                long maintaskid =Convert.ToInt64(DateTime.Now.ToString("yyMMddHHmmss"));
+                try
+                {
+                    int executeid = 0;
+                    if (task.execute_type == "Person")
+                    {
+                        string sql = "select EMP_ID from poms.sys_emp where emp_no=:emp";
+                        var par = new Dictionary<string, Object>();
+                        par.Add("emp", task.execute);
+                        DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sql, par).Tables[0];
+                        if(dt.Rows.Count>0)
+                        {
+                            executeid =int.Parse(dt.Rows[0][0].ToString());
+                        }
+                        else
+                        {
+                            res = "执行工号错误";
+                            return res;
+                        }
+                    }
+                    else if(task.execute_type == "Group")
+                    {
+                        string sql = "select group_id from poms.sys_group where group_name=:group";
+                        var par = new Dictionary<string, Object>();
+                        par.Add("group", task.execute);
+                        DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sql, par).Tables[0];
+                        if (dt.Rows.Count > 0)
+                        {
+                            executeid = int.Parse(dt.Rows[0][0].ToString());
+                        }
+                        else
+                        {
+                            res = "执行工号错误";
+                            return res;
+                        }
+                    }
+                    string sSql = "insert into poms.sys_task(MAIN_TASK_ID,TITLE,CONTENT,CREATE_TIME,CREATE_EMP,START_TIME,END_TIME,IMPORTANCE,STATUS,UP_TASK_ID,FREQUENCY_TYLE,FREQUENCY,EXECUTE_TYPE,EXECUTE_ID)values" +
+                        "(:maintask,:title,:taskcontent,sysdate,:createemp,:starttime,:endtime,:importance,:status,:uptask,:fretype,:fre,:executetype,:executeid)";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("maintask", maintaskid);
+                    paras.Add("title", task.title);
+                    paras.Add("taskcontent", task.content);
+                    paras.Add("createemp", task.create_emp);
+                    paras.Add("starttime",Convert.ToDateTime(task.start_time));
+                    paras.Add("endtime", Convert.ToDateTime(task.end_time));
+                    paras.Add("importance", task.importance);
+                    paras.Add("status", "Create");
+                    paras.Add("uptask", task.up_task_id);
+                    paras.Add("fretype", task.frequency_type);
+                    paras.Add("fre", task.frequency);
+                    paras.Add("executetype", task.execute_type);
+                    paras.Add("executeid", executeid);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+
+                    for (int i = 0; i < task.tags.Length; i++)
+                    {
+                        sSql = "select 1 from poms.sys_tag where tag_id=:tag";
+                        paras.Clear();
+                        paras.Add("tag", task.tags[i]);
+                        DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                        if (dt.Rows.Count == 0)
+                        {
+                            res = "标签不存在";
+                            return res;
+                        }
+                        sSql = "insert into poms.sys_task_tag(MAIN_TASK_ID,TAG_ID)values(:taskid,:tag)";
+                        paras.Clear();
+                        paras.Add("taskid", maintaskid);
+                        paras.Add("tag", task.tags[i]);
+                        DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    }
+
+                    return res;
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+        }
+
+        /// <summary>
+        /// 任务标签
+        /// </summary>
+        public class TaskTag
+        {
+            public int main_task_id { set; get; }
+            public int tag_id { set; get; }
+        }
+
+        /// <summary>
+        /// 标签
+        /// </summary>
+        public class Tag
+        {
+            public int tag_id { set; get; }
+            public string tag_item { set; get; }
+
+            public List<Tag> GetTag()
+            {
+                List<Tag> tags = new List<Tag>();
+                string sSql = "select TAG_ID,TAG_ITEM from poms.sys_tag where enabled='Y'";
+                DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
+                if(dt.Rows.Count>0)
+                {
+                    for(int i =0;i<dt.Rows.Count;i++)
+                    {
+                        Tag tag = new Tag();
+                        tag.tag_id =int.Parse(dt.Rows[i][0].ToString());
+                        tag.tag_item =dt.Rows[i][1].ToString();
+                        tags.Add(tag);
+                    }
+                }
+                return tags;
+            }
+        }
+
+        public class Group
+        {
+            public int group_id { set; get; }
+            public string group_name { set; get; }
+
+            public List<Group> GetGroups()
+            {
+                List<Group> groups = new List<Group>();
+                string sSql = "select GROUP_ID,GROUP_NAME from poms.sys_group";
+                DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
+                if (dt.Rows.Count > 0)
+                {
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        Group group = new Group();
+                        group.group_id = int.Parse(dt.Rows[i][0].ToString());
+                        group.group_name = dt.Rows[i][1].ToString();
+                        groups.Add(group);
+                    }
+                }
+                return groups;
+            }
+
+            public List<Group> GetGroupByName()
+            {
+                List < Group > groups = new List<Group>();
+                string sSql = "select GROUP_ID,GROUP_NAME from poms.sys_group where group_name=:name";
+                var paras = new Dictionary<string, Object>();
+                paras.Add("name", this.group_name);
+                DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                if (dt.Rows.Count > 0)
+                {
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        Group group = new Group();
+                        group.group_id = int.Parse(dt.Rows[i][0].ToString());
+                        group.group_name = dt.Rows[i][1].ToString();
+                        groups.Add(group);
+                    }
+                }
+                return groups;
             }
         }
     }

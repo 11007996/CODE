@@ -306,3 +306,52 @@ export function AddEmpRole(param)
     method: 'POST'
   });
 }
+
+
+
+
+
+
+//复制员工角色
+export function CopyEmpRole(param)
+{
+    return http({
+    url: "/api/BasicData/CopyEmpRole?empid="+ param.empid +"&referempno="+ param.referempno +"&updateempid=" + param.updateempid,
+    method: 'POST'
+  });
+}
+
+
+
+
+//获取所有任务标签
+export function GetTag()
+{
+    return http({
+    url: "/api/BasicData/GetTag",
+    method: 'GET'
+  });
+}
+
+
+
+//获取发布任务
+export function PublishTask(param)
+{
+    return http({
+    url: "/api/BasicData/PublishTask",
+    method: 'POST',
+    data:param
+  });
+}
+
+
+
+//获取群组信息
+export function GetGroups()
+{
+    return http({
+    url: "/api/BasicData/GetGroups",
+    method: 'GET'
+  });
+}

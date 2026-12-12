@@ -126,7 +126,7 @@
               Appversion:app_version
             });
           if (res.data.status === 0) {
-            if(res.data.msg==="OK" || res.data.msg.startsWith('1'))
+            if(res.data.msg==="登陆成功" || res.data.msg.startsWith('1'))
             {
               uni.setStorage({
                 key: 'token',
@@ -134,12 +134,14 @@
                 success: async () => {
 					      //const res1 = await getAuthority()
 					      uni.setStorageSync('expiration', res?.data?.data[0]?.expiration)
+					      uni.setStorageSync('userNo', loginData.userNo)
+					      uni.setStorageSync('userId', res.data.data[1].userId)
                 },
               });
-              uni.setStorage({
-                key: 'userNo',
-                data: loginData.userNo,
-              });
+              // uni.setStorage({
+              //   key: 'userNo',
+              //   data: loginData.userNo,
+              // });
               if(res.data.msg.startsWith('1'))
               {
                 await uni.showToast({
@@ -148,15 +150,18 @@
                   duration:3000
                 })
               }
-              uni.setStorage({
-                key: 'userId',
-                data: res.data.data[1].userId,
-                success: async () => {
-                uni.switchTab({
+              uni.switchTab({
                     url: '/pages/index/index',
                   });
-                }
-              });
+              // uni.setStorage({
+              //   key: 'userId',
+              //   data: res.data.data[1].userId,
+              //   success: async () => {
+              //   uni.switchTab({
+              //       url: '/pages/index/index',
+              //     });
+              //   }
+              // });
             }
             else
             {

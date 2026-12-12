@@ -365,6 +365,43 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "CopyEmpRole",
+    "RelativePath": "api/BasicData/CopyEmpRole",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "referempno",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "updateempid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "CopyEmpRole"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "DateleDepart",
     "RelativePath": "api/BasicData/DateleDepart",
     "HttpMethod": "DELETE",
@@ -591,6 +628,27 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetGroups",
+    "RelativePath": "api/BasicData/GetGroups",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetGroups"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "GetLineAll",
     "RelativePath": "api/BasicData/GetLineAll",
     "HttpMethod": "GET",
@@ -746,6 +804,27 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetTag",
+    "RelativePath": "api/BasicData/GetTag",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetTag"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "GetUserById",
     "RelativePath": "api/BasicData/GetUserById",
     "HttpMethod": "GET",
@@ -866,6 +945,33 @@
       }
     ],
     "EndpointName": "ModifyLine"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "PublishTask",
+    "RelativePath": "api/BasicData/PublishTask",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Publictask",
+        "Type": "POMS_API.Models.RequestClass\u002BPublicTask",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "PublishTask"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",

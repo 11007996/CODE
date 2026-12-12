@@ -823,5 +823,122 @@ namespace POMS_API.Controllers
             return apiReturn;
         }
         #endregion
+
+        #region 复制员工角色
+        /// <summary>
+        /// 复制员工角色
+        /// </summary>
+        /// <param name="empid">要授权的员工ID</param>
+        /// <param name="referempno">权限参考员工工号</param>
+        /// <param name="updateempid">修改员工ID</param>
+        /// <returns></returns>
+        [HttpPost("CopyEmpRole",Name = "CopyEmpRole")]
+        public APIReturn CopyEmpRole(int empid, string referempno, int updateempid)
+        {
+            APIReturn apiReturn =new APIReturn();
+            BasicData.EmpRole empRole = new BasicData.EmpRole();
+            string res =empRole.CopyEmpRole(empid,referempno,updateempid);
+            if (res.StartsWith("OK"))
+            {
+                apiReturn.status= 0;
+                apiReturn.msg = res;
+            }
+            else
+            {
+                apiReturn.status = 305;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 获取所有任务标签
+        /// <summary>
+        /// 获取所有任务标签
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("GetTag",Name = "GetTag")]
+        public APIReturn GetTag()
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.Tag tag = new BasicData.Tag();
+            List<BasicData.Tag> tags = tag.GetTag();
+            if(tags.Count>0)
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(tags);
+            }
+            else
+            {
+                apiReturn.status = 208;
+                apiReturn.msg = "未查询到任务标签";
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 发布任务
+        /// <summary>
+        /// 发布任务
+        /// </summary>
+        /// <param name="task"></param>
+        /// <returns></returns>
+        [HttpPost("PublishTask",Name = "PublishTask")]
+        public APIReturn PublishTask(RequestClass.PublicTask Publictask)
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.Task task = new BasicData.Task();
+            string res = task.PublishTask(Publictask);
+            if (res.StartsWith("OK"))
+            {
+                apiReturn.status= 0;
+                apiReturn.msg = res;
+            }
+            else
+            {
+                apiReturn.status = 307;
+                apiReturn.msg = res;
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 获取群组
+        /// <summary>
+        /// 获取群组
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("GetGroups",Name = "GetGroups")]
+        public APIReturn GetGroups()
+        {
+            APIReturn apiReturn = new APIReturn();
+            Group group = new Group();
+            List<Group> groups = group.GetGroups();
+            if (groups.Count > 0)
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(groups);
+            }
+            else
+            {
+                apiReturn.status = 209;
+                apiReturn.msg = "未查询到群组";
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 通过名称查询群组
+        /// <summary>
+        /// 通过名称查询群组
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("GetGroupByName",Name = "GetGroupByName")]
+        public APIReturn GetGroupByName()
+        {
+
+        }
+        #endregion
     }
 }
