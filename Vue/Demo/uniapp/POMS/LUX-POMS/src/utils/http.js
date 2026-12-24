@@ -1,3 +1,5 @@
+import {apiurl} from './config'
+
 // showToast如果为false，产生的异常由对应接口处理
 let showToast = true
 
@@ -9,7 +11,7 @@ uni.addInterceptor('request', {
 	  if(process.env.NODE_ENV === 'development') {
 		  // #ifdef APP-PLUS
 			if(req.url.startsWith('/api')) {
-				BASE_URL = 'http://localhost:5018';
+				BASE_URL = apiurl;
 			}
 		  // #endif
 		  // #ifdef H5
@@ -17,7 +19,7 @@ uni.addInterceptor('request', {
 		  // #endif
 	  } else {
 		  if(req.url.startsWith('/api')) {
-		  		 BASE_URL = 'http://localhost:5018';
+		  		 BASE_URL = apiurl;
 		  }
 	  }
 	  req.url = BASE_URL + req.url;
@@ -111,4 +113,33 @@ export default function http(options) {
 	//   showToast = true
   // }
   return uni.request(options);
+}
+
+
+
+
+uni.addInterceptor('uploadFile', {
+  invoke(options) {
+    if (!options.url.startsWith('/api')) {
+      options.url = apiurl + options.url;
+    }
+  }
+});
+
+
+
+export function uploadFile(options) {
+  const token = uni.getStorageSync('token');
+  if (token) {
+    options.header = {
+      ...options.header,
+      Authorization: 'Bearer ' + token,
+    };
+  }
+  // if(options.toast === false) {
+	//   showToast = false
+  // }else {
+	//   showToast = true
+  // }
+  return uni.uploadFile(options);
 }

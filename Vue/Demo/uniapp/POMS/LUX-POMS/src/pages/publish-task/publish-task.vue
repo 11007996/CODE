@@ -30,14 +30,18 @@
             <view class="topic">频率</view>
             <radio-group @change="radioFrequencyChange" class="radio-frequency">
                     <view>
-						<radio class="radio-frequency-item" value="once" :checked="true">一次</radio>
+						<radio class="radio-frequency-item" value="once" :checked="frequencyonce">一次</radio>
 					</view>
 					<view>
-						<radio class="radio-frequency-item" value="hour" :checked="false">每<uni-number-box :min="1" :max="23" :value="taskData.frequency" />小时</radio>
+						<radio class="radio-frequency-item" value="hour" :checked="frequencyhour">每<uni-number-box :min="1" :max="23" :value="taskData.frequency" />小时</radio>
 					</view>
                     <view>
-						<radio class="radio-frequency-item" value="day" :checked="false">每<uni-number-box :min="1" :max="31" :value="taskData.frequency" />天</radio>
+						<radio class="radio-frequency-item" value="day" :checked="frequencyday">每<uni-number-box :min="1" :max="31" :value="taskData.frequency" />天</radio>
 					</view>
+                    <view class="Exclude">
+                        <text>排除：</text>
+                        <uni-data-select v-model="taskData.exclude_duringtime" :localdata="ExcludeData" @change="change"></uni-data-select>
+                    </view>
 			</radio-group>
         </view>
         <view class="form">
@@ -45,10 +49,10 @@
             <view class="form-execute">
                 <radio-group @change="radioExecuteChange"  class="radio-execute">
                         <view>
-			    			<radio class="radio-execute-item" value="Person" :checked="true">工号</radio>
+			    			<radio class="radio-execute-item" value="Person" :checked=executeperson>工号</radio>
 			    		</view>
                         <view>
-			    			<radio class="radio-execute-item" value="Group" :checked="false">群组</radio>
+			    			<radio class="radio-execute-item" value="Group" :checked=executegroup>群组</radio>
 			    		</view>
 			    </radio-group>
                 <uni-easyinput
@@ -73,21 +77,27 @@
             <uni-rate class="rate-importance" :touchable="false" :value="taskData.importance" margin="10" @change="onRateChange"/>
         </view>
 
-        <view class="form">
-            <button class="userBtn" type="primary"  @click="onPublish">发布</button>
+        <view class="form" v-if="!ispublish">
+            <button class="userBtn" type="primary"  @click="onPublish" :disabled="ispublish">发布</button>
             <!-- <button v-if="!onlyRead" class="userBtn" @click="onCancel">取消</button> -->
         </view>
     </view>
 </template>
 
 <script setup>
-    import {ref} from 'vue'
+    import {ref,watch} from 'vue'
+    import {getCurrentInstance} from 'vue'
     import {onLoad} from '@dcloudio/uni-app'
     import {CheckToken} from '../../api/base'
-    import {GetTag,PublishTask} from '../../api/basedata'
+    import {GetTag,PublishTask,GetMainTaskById,GetDuringTime} from '../../api/basedata'
     const tasktag = ref([])
     const checkedTag= ref([])
     const executePlaceholder = ref("请输入工号")
+    const frequencyonce = ref(true)
+    const frequencyhour = ref(false)
+    const frequencyday = ref(false)
+    const executeperson = ref(true)
+    const executegroup = ref(false)
     const taskData = ref({
         title:"",
         tags:[],
@@ -100,11 +110,39 @@
         frequency_type:"once",
         frequency:1,
         execute_type:"Person",
-        execute:""
+        execute:"",
+        exclude_duringtime:0
     })
+    const ispublish = ref(false);
+
+    const ExcludeData = ref([
+        // {"value": 1,"text": "8:00到20:00","disable": false},
+        // {"value": 2,"text": "周六到周日","disable": false},
+        // {"value": 3,"text": "周六和周日","disable": false},
+        // {"value": 4,"text": "周日7:00到周一7:00","disable": false},
+        // {"value": 5,"text": "20号到25号","disable": false},
+        // {"value": 6,"text": "1号和15号","disable": false},
+        // {"value": 7,"text": "20号8:00到25号20:00","disable": false}
+    ])
+    function change()
+    {
+        console.log(taskData.value.exclude_duringtime)
+    }
     
+
+    watch(taskData.value,(newVal,oldVal)=>{
+      newVal.frequency_type==="once"?frequencyonce.value=true:frequencyonce.value=false
+      newVal.frequency_type==="hour"?frequencyhour.value=true:frequencyhour.value=false
+      newVal.frequency_type==="day"?frequencyday.value=true:frequencyday.value=false
+
+      newVal.execute_type==="Person"?executeperson.value=true:executeperson.value=false
+      newVal.execute_type==="Group"?executegroup.value=true:executegroup.value=false
+    })
+
+    const instance = getCurrentInstance()
     onLoad(async ()=>{
         await CheckToken()
+
         const res = await GetTag()
         if(res.data.status===0)
         {
@@ -112,6 +150,63 @@
                 tasktag.value.push({text:e.tag_item,value:e.tag_id})
             })
         }
+        const timeRes = await GetDuringTime()
+        if(timeRes.data.status===0)
+        {
+            timeRes.data.data[0].map((e)=>{
+                ExcludeData.value.push({value:e.time_id,text:e.description,disable:false})
+            })
+        }
+
+        try{
+            const channel = instance.proxy.getOpenerEventChannel()
+        channel.on('sendData',async data=>{
+            if(data.up_task_id!==0 || data.up_task_id!==undefined)    //派生任务跳转的协助任务
+            {
+                taskData.value.up_task_id = data.up_task_id
+                taskData.value.title = data.title
+                taskData.value.content = data.content
+            }
+
+            if(data.main_task_id!==0 || data.main_task_id!==undefined)
+            {
+                const resTask = await GetMainTaskById(data.main_task_id)
+                if(resTask.data.status ===0)
+                {
+                    taskData.value.title = resTask.data.data[0].title
+                    taskData.value.tags = resTask.data.data[0].tags
+                    taskData.value.content = resTask.data.data[0].content
+                    taskData.value.start_time = resTask.data.data[0].start_time
+                    taskData.value.end_time = resTask.data.data[0].end_time
+                    taskData.value.importance = resTask.data.data[0].importance
+                    taskData.value.frequency_type = resTask.data.data[0].frequency_type
+                    taskData.value.frequency = resTask.data.data[0].frequency
+                    taskData.value.execute_type = resTask.data.data[0].execute_type
+                    taskData.value.execute = resTask.data.data[0].execute
+                    taskData.value.exclude_duringtime = resTask.data.data[0].exclude_duringtime
+                    ispublish.value = true
+                }
+                else
+                {
+                    uni.showModal({
+                        title:"提示",
+                        content:res.data.msg,
+                        showCancel:false
+                    })
+                }
+            }
+        })
+        }
+        catch(err)
+        {
+            uni.showModal({
+                title:"提示",
+                content:err,
+                showCancel:false
+            })
+        }
+
+        
     })
     function radioFrequencyChange(e)
     {
@@ -133,6 +228,7 @@
     {
         taskData.value.importance = e.value
     }
+
     async function onPublish()
     {
         if(taskData.value.title=="")
@@ -178,11 +274,43 @@
         const res = await PublishTask(taskData.value)
         if(res.data.status===0)
         {
-            taskData.value.length=0;
+            if(taskData.value.up_task_id===0)
+            {
+                taskData.value.length=0;
+                uni.reLaunch({
+                    url:'../../pages/workbenches/workbenches',
+                    success:function(){
+                        uni.showToast({
+                            title:"发布完成",
+                            icon:'success',
+                            duration:1000
+                        })
+                    }
+                })
+            }
+            else
+            {
+                taskData.value.length=0;
+                uni.redirectTo({
+                    url:'../../pages/index/index',
+                    success:function(){
+                        uni.showToast({
+                            title:"协助任务发布完成",
+                            icon:'success',
+                            duration:1000
+                        })
+                    }
+                })
+            }
+            
         }
         else
         {
-            console.log(res)
+            uni.showModal({
+                title:"提示",
+                content:res.data.msg,
+                showCancel:false
+            })
         }
     }
 </script>
@@ -200,14 +328,18 @@
             .radio-frequency{
                 border: 1px solid #ddd;
                 border-radius: 6rpx;
-                padding: 10rpx;
-                padding: 10rpx 10rpx 10rpx 20rpx;
+                padding: 10rpx 10rpx 10rpx 30rpx;
                 .radio-frequency-item{
                     display: flex;
                     align-items: center;
 
                     margin-bottom: 10rpx;
                     transform: scale(0.8);
+                }
+                .Exclude{
+                    display: flex;
+                    align-items: center;
+                    width: 500rpx;
                 }
             }
             .radio-execute{

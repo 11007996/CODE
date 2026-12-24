@@ -196,9 +196,10 @@
 
     function onCancel()
     {
-        uni.redirectTo({
-            url:"../../pages/user/user"
-        })
+        // uni.redirectTo({
+        //     url:"../../pages/user/user"
+        // })
+        uni.navigateBack()
     }
     async function onConfirm()
     {

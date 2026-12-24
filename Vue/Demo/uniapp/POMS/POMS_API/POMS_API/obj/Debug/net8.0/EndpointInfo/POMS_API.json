@@ -1680,6 +1680,201 @@
         }
       }
     },
+    "/api/BasicData/GetTerminateTask": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取员工发布的任务",
+        "operationId": "GetTerminateTask",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/SuapendTask": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "暂停任务",
+        "operationId": "SuapendTask",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/EnableTask": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "启用任务",
+        "operationId": "EnableTask",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/EndTask": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "终止任务",
+        "operationId": "EndTask",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/BasicData/GetGroups": {
       "get": {
         "tags": [
@@ -1687,6 +1882,1137 @@
         ],
         "summary": "获取群组",
         "operationId": "GetGroups",
+        "parameters": [
+          {
+            "name": "emp_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/AddGroup": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "新建群组",
+        "operationId": "AddGroup",
+        "parameters": [
+          {
+            "name": "group_name",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "emp_id",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetGroupByName": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "通过名称查询群组",
+        "operationId": "GetGroupByName",
+        "parameters": [
+          {
+            "name": "group_name",
+            "in": "query",
+            "description": "群组名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "emp_id",
+            "in": "query",
+            "description": "查询人ID",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "funPage",
+            "in": "query",
+            "description": "页面模块",
+            "schema": {
+              "type": "string",
+              "default": "group"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/CheckGroupName": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "检查员工创建的群组，防止重名",
+        "operationId": "CheckGroupName",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "groupname",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetGroupById": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取群组成员",
+        "operationId": "GetGroupById",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/CheckGroupUsed": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "检查群组是否已用于任务",
+        "operationId": "CheckGroupUsed",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/AddGroupEmp": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "增加群组成员",
+        "operationId": "AddGroupEmp",
+        "parameters": [
+          {
+            "name": "groupid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/DeleteGroupEmp": {
+      "delete": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "删除群组成员",
+        "operationId": "DeleteGroupEmp",
+        "parameters": [
+          {
+            "name": "groupid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetCurTaskByEmp": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取当前需完成的任务",
+        "operationId": "GetCurTaskByEmp",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/uploadTaskImgServer": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "上传任务完成图片",
+        "operationId": "uploadTaskImgServer",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "TaskImg": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "derive_task_id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "feedback": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "TaskImg": {
+                  "style": "form"
+                },
+                "derive_task_id": {
+                  "style": "form"
+                },
+                "feedback": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/CompleteDeriveTaskNoImg": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "无图片完成任务",
+        "operationId": "CompleteDeriveTaskNoImg",
+        "parameters": [
+          {
+            "name": "derive_task_id",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "feedback",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/AddNotice": {
+      "post": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "新增系统公告",
+        "operationId": "AddNotice",
+        "parameters": [
+          {
+            "name": "noticeText",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/DeleteNotice": {
+      "delete": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "删除系统公告",
+        "operationId": "DeleteNotice",
+        "parameters": [
+          {
+            "name": "noticeid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "funPage",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/UpdateNotice": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "修改公告",
+        "operationId": "UpdateNotice",
+        "parameters": [
+          {
+            "name": "noticeText",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "noticeid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetNotice": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取所有公告",
+        "operationId": "GetNotice",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetNoticeByEmp": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取员工所属公告",
+        "operationId": "GetNoticeByEmp",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "funPage",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetNoticeById": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取单个公告",
+        "operationId": "GetNoticeById",
+        "parameters": [
+          {
+            "name": "noticeid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetTraceMainTask": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取员工所有发布的任务",
+        "operationId": "GetTraceMainTask",
+        "parameters": [
+          {
+            "name": "empid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetMainTaskById": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "通过任务ID获取单个主任务详情",
+        "operationId": "GetMainTaskById",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetDevireTaskById": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取派生任务详细并审核",
+        "operationId": "GetDevireTaskById",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetDeriveTaskByTask": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取通过主任务获取派生任务",
+        "operationId": "GetDeriveTaskByTask",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/ReviewDeriveTask": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "审核任务",
+        "operationId": "ReviewDeriveTask",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "review",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/RefuseTask": {
+      "put": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "拒绝执行任务",
+        "operationId": "RefuseTask",
+        "parameters": [
+          {
+            "name": "taskid",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "feedback",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIReturn"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BasicData/GetDuringTime": {
+      "get": {
+        "tags": [
+          "BasicData"
+        ],
+        "summary": "获取可用的排除时间段",
+        "operationId": "GetDuringTime",
         "responses": {
           "200": {
             "description": "OK",
@@ -1891,7 +3217,7 @@
           },
           "up_task_id": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "frequency_type": {
             "type": "string",
@@ -1908,6 +3234,10 @@
           "execute": {
             "type": "string",
             "nullable": true
+          },
+          "exclude_duringtime": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false

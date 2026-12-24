@@ -1,7 +1,7 @@
 <template>
    <view class="index">
     <view class="notice">
-      <headline class="headline" :head="'消息公告'" :annex="'详情'" @onMore="showNotice"></headline>
+      <headline v-if="notices.length>0" class="headline" :head="'消息公告'" :annex="'详情'" @onMore="showNotice"></headline>
       <uni-popup class="notice-popup" ref="popup" type="message">
         <view class="popup-border">
           <view class="popup-title">消息公告</view>
@@ -9,20 +9,20 @@
         </view>
         
       </uni-popup>
-      <view class="notice-contents">
+      <view v-if="notices.length>0" class="notice-contents">
       <swiper class="swiper" circular vertical="true" autoplay=true interval=5000
 				duration=500>
-				<swiper-item v-for="(item,index) in notices"  :key=index>
-					<view class="swiper-item uni-bg-red">{{item.content}}</view>
+				<swiper-item v-for="item in notices"  :key=item.notice_id>
+					<view class="swiper-item uni-bg-red">{{item.notice}}</view>
 				</swiper-item>
 			</swiper>
     </view>
     </view>
     <view class="task">
-      <headline class="headline" :head="'任务列表'" :annex=tasks.length @onMore="showTask"></headline>
+      <headline v-if="tasks.length>0" class="headline" :head="'任务列表'" :annex=tasks.length @onMore="showTask"></headline>
       <view class="task-contents">
         <scroll-view :scroll-top="scrollTop" scroll-y="true" class="task-scroll-Y">
-					<index-tasks v-for="item in tasks" id="tasks1" :key=item.id :id="item.id" :title=item.title :content=item.content :publication_date=item.publication_date :username=item.username :level=item.level :timespan=item.timespan></index-tasks>
+					<index-tasks v-for="item in tasks" class="task-contents-item" :key=item.id :derive_task_id="item.derive_task_id" :title=item.title :content=item.content :end_time=item.end_time :emp_name=item.emp_name :importance=item.importance :interval=item.interval></index-tasks>
 				</scroll-view>
       </view>
     </view>
@@ -32,41 +32,93 @@
 </template>
 
 <script setup>
-import { onNavigationBarButtonTap,onLoad } from '@dcloudio/uni-app';
+import { onLoad,onPullDownRefresh } from '@dcloudio/uni-app';
 import {CheckToken} from '../../api/base'
+import {GetCurTaskByEmp,GetNotice} from '../../api/basedata'
 import{ref,reactive,computed} from 'vue'
 const popup = ref(null);
 
-const notices = reactive(
-  [{"id":1,"content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
-    {"id":2,"content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
-    {"id":3,"content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
-    {"id":3,"content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
-    {"id":3,"content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
-
+const notices = ref(
+  [
+    // {"notice_id":1,"notice":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
+    // {"notice_id":2,"notice":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
   ]
 );
 
-const tasks = reactive(
-  [{"id":1,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","publication_date":"2026-10-11","username":"郭明辉","level":3,"timespan":1},
-    {"id":2,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","publication_date":"2026-10-10","username":"郭明辉","level":2,"timespan":2},
-    {"id":3,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","publication_date":"2026-10-10","username":"郭明辉","level":2,"timespan":3},
-    {"id":4,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","publication_date":"2026-10-10","username":"郭明辉","level":2,"timespan":4},
-    {"id":5,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","publication_date":"2026-10-10","username":"郭明辉","level":2,"timespan":5},
-    {"id":6,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","publication_date":"2026-10-10","username":"郭明辉","level":3,"timespan":6},
+const tasks = ref(
+  [
+    // {"derive_task_id":1,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","end_time":"2026-10-11 08:00:00","emp_name":"郭明辉","importance":3,"interval":2},
+    // {"derive_task_id":1,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","end_time":"2026-10-11 08:00:00","emp_name":"郭明辉","importance":3,"interval":2},
   ]
 );
   onLoad(async ()=>{
     //验证JWT
-    await CheckToken()
+    const TokenRes = await CheckToken()
+    if(TokenRes.data.status!==0) return 
+
+    try
+    {
+      const res =  await GetNotice()
+      if(res.data.status===0)
+      {
+        notices.value.length = 0;
+        res.data.data[0].map((item)=>{
+          notices.value.push(item)
+        })
+      }
+    } 
+    catch(err)
+    {
+      uni.showModal({
+        title:"提示",
+        content:err,
+        showCancel:false
+      })
+    }
+    
+    uni.startPullDownRefresh();
   })
 
+    onPullDownRefresh(async ()=>{
+      try
+      {
+        const res = await GetCurTaskByEmp(uni.getStorageSync('userId'))
+        uni.stopPullDownRefresh();
+        if(res.data.status===0)
+        {
+          if(res.data.data[0].length>0)
+          {
+            tasks.value.length=0;
+            res.data.data[0].map((e)=>{
+              tasks.value.push(e)
+            })
+          }
+        }
+        else
+        {
+          uni.showModal({
+            title:"提示",
+            content:res.data.msg,
+            showCancel:false
+          })
+        }
+      }
+      catch(err)
+      {
+        uni.stopPullDownRefresh();
+        uni.showModal({
+          title:"提示",
+          content:err,
+          showCancel:false
+        })
+      }
+    })
 
   const popupNotice = computed(() => {
     let noticeStr="";
-    for(var i =0;i<notices.length;i++)
+    for(var i =0;i<notices.value.length;i++)
     {
-      noticeStr = noticeStr +"<p>"+ notices[i].content + "</p><br>";
+      noticeStr = noticeStr +"<p>"+ notices.value[i].notice + "</p><br>";
     }
     return noticeStr;
   })
@@ -85,18 +137,22 @@ const tasks = reactive(
       margin:1rpx 25rpx 25rpx 25rpx;
       background-color: $background-black-1;
       box-shadow: 0px 2px 5px 1px $shadow-black-1;
-      border-radius: 0 0 25rpx 25rpx;
+      border-radius: 0 0 10rpx 10rpx;
       flex-shrink: 0;
       .notice-contents{
         border-width:0rpx 1rpx 1rpx 1rpx;
         margin-top: 0;
-        border-radius: 0 0 20rpx 20rpx;
+        border-radius: 0 0 10rpx 10rpx;
         border-style: solid;
         border-color: $lux-primary-l;
         overflow: hidden;
         max-height: 300rpx;
         .swiper{
           margin:10rpx 25rpx 25rpx 25rpx;
+          .swiper-item{
+            word-wrap: break-word;   /* 允许长单词内部换行 */
+            word-break: normal; 
+          }
         }
       }
     .notice-popup{
@@ -117,11 +173,14 @@ const tasks = reactive(
           background-color: $background-black-1;
         }
         .popup-content{
-        padding: 50rpx;
-        max-height: 500rpx;
-        min-height: 100rpx;
-        overflow:scroll;
-        background-color: $background-black-2;
+            padding: 50rpx;
+            max-height: 500rpx;
+            min-height: 100rpx;
+            width: 500rpx;
+            overflow:scroll;
+            background-color: $background-black-2;
+            word-wrap: break-word;   /* 允许长单词内部换行 */
+            word-break: normal;
       }
       }
       
@@ -132,6 +191,14 @@ const tasks = reactive(
       margin-left: 25rpx;
       margin-right:25rpx;
       margin-bottom: 0rpx;
+      .task-contents{
+        .task-scroll-Y{
+          .task-contents-item:first-child
+          {
+            border-radius: 0rpx 0rpx 10rpx 10rpx;
+          }
+        }
+      }
     }
   }
 </style>

@@ -284,6 +284,70 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "AddGroup",
+    "RelativePath": "api/BasicData/AddGroup",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "group_name",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "emp_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "AddGroup"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "AddGroupEmp",
+    "RelativePath": "api/BasicData/AddGroupEmp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "groupid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "AddGroupEmp"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "AddLine",
     "RelativePath": "api/BasicData/AddLine",
     "HttpMethod": "POST",
@@ -308,6 +372,38 @@
       }
     ],
     "EndpointName": "AddLine"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "AddNotice",
+    "RelativePath": "api/BasicData/AddNotice",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "noticeText",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "AddNotice"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -362,6 +458,97 @@
       }
     ],
     "EndpointName": "AddUser"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "CheckGroupName",
+    "RelativePath": "api/BasicData/CheckGroupName",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "groupname",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "CheckGroupName"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "CheckGroupUsed",
+    "RelativePath": "api/BasicData/CheckGroupUsed",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "group_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "CheckGroupUsed"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "CompleteDeriveTaskNoImg",
+    "RelativePath": "api/BasicData/CompleteDeriveTaskNoImg",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "derive_task_id",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "feedback",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "CompleteDeriveTaskNoImg"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -456,6 +643,38 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "DeleteGroupEmp",
+    "RelativePath": "api/BasicData/DeleteGroupEmp",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "groupid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DeleteGroupEmp"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "DeleteLine",
     "RelativePath": "api/BasicData/DeleteLine",
     "HttpMethod": "DELETE",
@@ -480,6 +699,43 @@
       }
     ],
     "EndpointName": "DeleteLine"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "DeleteNotice",
+    "RelativePath": "api/BasicData/DeleteNotice",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "noticeid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "funPage",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DeleteNotice"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -537,6 +793,97 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "EnableTask",
+    "RelativePath": "api/BasicData/EnableTask",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "EnableTask"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "EndTask",
+    "RelativePath": "api/BasicData/EndTask",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "EndTask"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetCurTaskByEmp",
+    "RelativePath": "api/BasicData/GetCurTaskByEmp",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetCurTaskByEmp"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "GetDepartAll",
     "RelativePath": "api/BasicData/GetDepartAll",
     "HttpMethod": "GET",
@@ -561,6 +908,91 @@
       }
     ],
     "EndpointName": "GetDepartAll"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetDeriveTaskByTask",
+    "RelativePath": "api/BasicData/GetDeriveTaskByTask",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "startTime",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "endTime",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetDeriveTaskByTask"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetDevireTaskById",
+    "RelativePath": "api/BasicData/GetDevireTaskById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetDevireTaskById"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetDuringTime",
+    "RelativePath": "api/BasicData/GetDuringTime",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetDuringTime"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -628,12 +1060,82 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetGroupById",
+    "RelativePath": "api/BasicData/GetGroupById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "group_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetGroupById"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetGroupByName",
+    "RelativePath": "api/BasicData/GetGroupByName",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "group_name",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "emp_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "funPage",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetGroupByName"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "GetGroups",
     "RelativePath": "api/BasicData/GetGroups",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "emp_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": [
       {
         "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
@@ -705,6 +1207,113 @@
       }
     ],
     "EndpointName": "GetLineDetailsById"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetMainTaskById",
+    "RelativePath": "api/BasicData/GetMainTaskById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetMainTaskById"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetNotice",
+    "RelativePath": "api/BasicData/GetNotice",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetNotice"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetNoticeByEmp",
+    "RelativePath": "api/BasicData/GetNoticeByEmp",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "funPage",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetNoticeByEmp"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetNoticeById",
+    "RelativePath": "api/BasicData/GetNoticeById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "noticeid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetNoticeById"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -822,6 +1431,70 @@
       }
     ],
     "EndpointName": "GetTag"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetTerminateTask",
+    "RelativePath": "api/BasicData/GetTerminateTask",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetTerminateTask"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "GetTraceMainTask",
+    "RelativePath": "api/BasicData/GetTraceMainTask",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "startTime",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "endTime",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetTraceMainTask"
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
@@ -975,6 +1648,102 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "RefuseTask",
+    "RelativePath": "api/BasicData/RefuseTask",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "feedback",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "RefuseTask"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "ReviewDeriveTask",
+    "RelativePath": "api/BasicData/ReviewDeriveTask",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "review",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ReviewDeriveTask"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "SuapendTask",
+    "RelativePath": "api/BasicData/SuapendTask",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "taskid",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "SuapendTask"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "UpdateEmp",
     "RelativePath": "api/BasicData/UpdateEmp",
     "HttpMethod": "PUT",
@@ -1002,6 +1771,43 @@
   },
   {
     "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "UpdateNotice",
+    "RelativePath": "api/BasicData/UpdateNotice",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "noticeText",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "noticeid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "empid",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "UpdateNotice"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
     "Method": "UpdateRole",
     "RelativePath": "api/BasicData/UpdateRole",
     "HttpMethod": "PUT",
@@ -1026,5 +1832,42 @@
       }
     ],
     "EndpointName": "UpdateRole"
+  },
+  {
+    "ContainingType": "POMS_API.Controllers.BasicDataController",
+    "Method": "uploadTaskImgServer",
+    "RelativePath": "api/BasicData/uploadTaskImgServer",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "TaskImg",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "derive_task_id",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "feedback",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "POMS_API.Models.BaseClass\u002BAPIReturn",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "uploadTaskImgServer"
   }
 ]

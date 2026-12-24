@@ -1,15 +1,15 @@
 <template>
     <view class="group">
-        <uni-nav-bar left-icon="left" right-icon="plus" title="群组" @clickRight="onAddRole" @clickLeft="onNavigator"/>
+        <uni-nav-bar left-icon="left" right-icon="plus" title="群组" @clickRight="onAddGroup" @clickLeft="onNavigator"/>
         <view class="query-tab">
             <uni-data-select class="querycondition" v-model="condition" :localdata="queryitem" hideRight="true" mode="none"></uni-data-select>
-            <input class="queryinput" focus v-model="conditionData" @blur="onGetGroup(condition,conditionData)"/>
-            <view class="query-btn" @click="onGetGroup(condition,conditionData)">
+            <input class="queryinput" focus v-model="conditionData" @blur="onGetGroupByName(condition,conditionData)"/>
+            <view class="query-btn" @click="onGetGroupByName(condition,conditionData)">
                 <uni-icons type="search" color="white" size="30"></uni-icons>
             </view>
         </view>
         <view class="groupView">
-            <view class="group-item" v-for="(item) in groupData" :key="item.group_id">
+            <view class="group-item" v-for="(item) in groupData" :key="item.group_id" @click="onGroupDetails(item.group_id,item.group_name)">
                 <text class="group-text">{{ item.group_name }}</text>
                 <uni-icons type="right" size="25" color="#ccc"></uni-icons>
             </view>
@@ -21,22 +21,29 @@
 <script setup>
     import {ref} from 'vue'
     import { onLoad } from '@dcloudio/uni-app'
-    import {GetGroups} from '../../api/basedata'
+    import {CheckToken} from '../../api/base'
+    import {GetGroups,GetGroupByName,AddGroup} from '../../api/basedata'
+
 
     const queryitem = ref([
         {"value": "group_name","text": "群组名称","disable": false}
     ])
     const condition = ref("group_name")
+    const conditionData = ref("")
 
     const groupData=ref([])
 
     onLoad(async ()=>{
-        const res = await GetGroups()
+        await CheckToken()
+        if(conditionData.value!="") return;
+        const res = await GetGroups(uni.getStorageSync('userId'))
         if(res.data.status===0)
         {
+            groupData.value.length=0;
             res.data.data[0].map((e)=>{
-                groupData.value.push({"group_id":e.group_id,"group_name":e.group_name})
+                groupData.value.push(e)
             })
+            return;
         }
         else
         {
@@ -48,9 +55,102 @@
         }
     })
 
-    function onGetGroup(condition,conditionData)
+    async function onGetGroupByName(condition,conditionData)
     {
+        if(conditionData=="")
+        {
+            const res = await GetGroups()
+            if(res.data.status===0)
+            {
+                groupData.value.length=0;
+                res.data.data[0].map((e)=>{
+                    groupData.value.push(e)
+                })
+                return;
+            }
+            else
+            {
+                uni.showToast({
+                    title:res.data.msg,
+                    icon:'fail',
+                    duration:1000
+                })
+                return;
+            }
+        }
+
+        const res = await GetGroupByName({
+            condition:condition,
+            conditionData:conditionData,
+            emp_id:uni.getStorageSync('userId'),
+            funPage:'group'
+        })
+        if(res.data.status===0)
+        {
+            groupData.value.length=0
+            res.data.data[0].map((e)=>{
+                groupData.value.push(e)
+            })
+            return;
+        }
+        else
+        {
+            uni.showModal({
+                title:"提示",
+                content:res.data.msg,
+                showCancel:false
+            })
+            return;
+        }
+    }
+
+    async function onAddGroup()
+    {
+        let groupname = "";
+        uni.showModal({
+            title:"新建群组",
+            editable:true,
+            placeholderText:"请输入群组名",
+            success:async function(res){
+                if(res.confirm)
+                {
+                    const groupname = res.content;
+                    const groupRes = await AddGroup(groupname,uni.getStorageSync('userId'))
+                    if(groupRes.data.status===0)
+                    {
+                        uni.navigateTo({
+		                	url:"../../pages/group-details-modify/group-details-modify",
+		                	success: (nares) => {
+    	                		nares.eventChannel.emit('sendData', { group_id:groupRes.data.data[0],group_name:groupname})
+  		                	}
+		                })
+                    }
+                    else
+                    {
+                        uni.showModal({
+                            title:"提示",
+                            content:groupRes.data.msg,
+                            showCancel:false
+                        })
+                    }
+                }
+                else
+                {
+                    return;
+                }
+            }
+        })
         
+    }
+
+    function onGroupDetails(groupid,groupname)
+    {
+        uni.navigateTo({
+			url:"../../pages/group-details/group-details",
+			success: (nares) => {
+    			nares.eventChannel.emit('sendData', { group_id:groupid,group_name:groupname})
+  			}
+		})
     }
 
     function onNavigator()

@@ -1,5 +1,6 @@
 
 using log4net.Config;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.OpenApi.Models;
 using System.Reflection;
 
@@ -59,6 +60,18 @@ namespace POMS_API
                 options.WithOrigins("http://localhost:5173")  // 或者指定前端地址
                        .AllowAnyMethod()
                        .AllowAnyHeader();
+            });
+
+
+            app.UseStaticFiles();
+            string externalUploadPath = builder.Configuration["FileStorage:UploadPath"];
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                // 指定外部物理目录的 FileProvider
+                FileProvider = new PhysicalFileProvider(externalUploadPath),
+
+                // 指定前端访问时的虚拟 URL 路径（必须与 Controller 返回的 URL 前缀一致）
+                RequestPath = "/task-files"
             });
 
             app.MapControllers();

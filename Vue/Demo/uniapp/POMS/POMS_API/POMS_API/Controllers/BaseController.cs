@@ -181,18 +181,21 @@ namespace POMS_API.Controllers
         public APIReturn GetMenuAuthority(int empid, string funPage)
         {
             APIReturn apiReturn = new APIReturn();
-            string sSql = "select nvl(max(AUTHORITY_LEVEL),1) from POMS.sys_role_emp a,POMS.SYS_ROLE b,poms.sys_program c where a.role_id=b.role_id(+) and b.PROGRAM_CODE=c.PROGRAM_CODE and b.enabled='Y' and c.enabled='Y' and a.EMP_ID=:emp and c.FUN_PAGE=:page";
-            var paras = new Dictionary<string, Object>();
-            paras.Add("emp", empid);
-            paras.Add("page", funPage);
-            DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-            if (dt.Rows.Count > 0)
+            try
             {
+                BaseClass.Common common = new BaseClass.Common();
+                int authority = common.GetMenuAuthority(empid, funPage);
                 apiReturn.status = 0;
                 apiReturn.msg = "OK";
-                apiReturn.data.Add(dt.Rows[0][0].ToString());
+                apiReturn.data.Add(authority);
+                return apiReturn;
             }
-            return apiReturn;
+            catch (Exception ex)
+            {
+                apiReturn.status = 212;
+                apiReturn.msg = ex.Message;
+                return apiReturn;
+            }
         }
         #endregion
 

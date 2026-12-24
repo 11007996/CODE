@@ -56,12 +56,87 @@
             public string start_time { set; get; }
             public string end_time { set; get; }
             public int importance { set; get; }
-            public int up_task_id { set; get; }
+            public long up_task_id { set; get; }
             public string frequency_type { set; get; }
             public int frequency { set; get; }
             public string execute_type { set; get; }
             public string execute { set; get; }
+            public int exclude_duringtime { set; get; }
         }
         #endregion
+
+        #region 群组所属成员
+        public class GroupEmp
+        {
+            public int group_id { set; get; }
+            public int emp_id { set; get; }
+            public string emp_name { set; get; }
+        }
+        #endregion
+
+        #region 员工进行中的任务
+        public class GoingTask
+        {
+            public long derive_task_id { set; get; }
+            public string title { set; get; }
+            public string content { set; get; }
+            public string end_time { set; get; }
+            public string emp_name { set; get; }
+            public int importance { set; get; }
+            public double interval { set; get; }
+        }
+        #endregion
+
+        #region 修改任务
+        public class TerminateTask
+        {
+            public long task_id { set; get; }
+            public string title { set; get; }
+            public string content { set; get; }
+            public string create_time { set; get; }
+            public string status { set; get; }
+            public string frequencyType{set;get;}
+        }
+        #endregion
+
+        #region 追溯派生任务详情
+        public class TraceDevireTask
+        {
+            //public long derive_task_id { set; get; }
+            public string title { set; get; }
+            public string content { set; get; }
+            public List<string> imgPath { get; set; } = new List<string>();
+            public string feedback { set; get; }
+            public string end_time { set; get; }
+            public string complete_time { set; get; }
+            public long down_task_id { set; get; }
+            public int review { set; get; }
+        }
+        #endregion
+
+        #region 追溯派生任务明细
+        public class TraceDevireTaskDetails
+        {
+            public long derive_task_id { set; get; }
+            public string emp_name { set; get; }
+            public string end_time { set; get; }
+            public string status { set; get; }
+            public long down_task_id { set; get; }
+            public  int review { set; get; }
+        }
+        #endregion
+
+        #region 追溯主任务
+        public class TraceMainTask
+        {
+            public long task_id { set; get; }
+            public string title { set; get; }
+            public string content { set; get; }
+            public string create_time { set; get; }
+            public string status { set; get; }
+        }
+        #endregion
+
+        
     }
 }

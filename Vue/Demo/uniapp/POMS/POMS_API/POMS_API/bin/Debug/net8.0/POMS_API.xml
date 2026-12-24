@@ -259,9 +259,219 @@
             <param name="task"></param>
             <returns></returns>
         </member>
-        <member name="M:POMS_API.Controllers.BasicDataController.GetGroups">
+        <member name="M:POMS_API.Controllers.BasicDataController.GetTerminateTask(System.Int32)">
+            <summary>
+            获取员工发布的任务
+            </summary>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.SuapendTask(System.Int64,System.Int32)">
+            <summary>
+            暂停任务
+            </summary>
+            <param name="taskid"></param>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.EnableTask(System.Int64,System.Int32)">
+            <summary>
+            启用任务
+            </summary>
+            <param name="taskid"></param>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.EndTask(System.Int64,System.Int32)">
+            <summary>
+            终止任务
+            </summary>
+            <param name="taskid"></param>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetGroups(System.Int32)">
             <summary>
             获取群组
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.AddGroup(System.String,System.Int32)">
+            <summary>
+            新建群组
+            </summary>
+            <param name="group_name"></param>
+            <param name="emp_id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetGroupByName(System.String,System.Int32,System.String)">
+            <summary>
+            通过名称查询群组
+            </summary>
+            只能本人创建的群组，除非权限为最高权限
+            <param name="group_name">群组名</param>
+            <param name="emp_id">查询人ID</param>
+            <param name="funPage">页面模块</param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.CheckGroupName(System.Int32,System.String)">
+            <summary>
+            检查员工创建的群组，防止重名
+            </summary>
+            <param name="empid"></param>
+            <param name="groupname"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetGroupById(System.Int32)">
+            <summary>
+            获取群组成员
+            </summary>
+            <param name="group_id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.CheckGroupUsed(System.Int32)">
+            <summary>
+            检查群组是否已用于任务
+            </summary>
+            <param name="group_id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.AddGroupEmp(System.Int32,System.Int32)">
+            <summary>
+            增加群组成员
+            </summary>
+            <param name="groupid"></param>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.DeleteGroupEmp(System.Int32,System.Int32)">
+            <summary>
+            删除群组成员
+            </summary>
+            <param name="groupid"></param>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetCurTaskByEmp(System.Int32)">
+            <summary>
+            获取当前需完成的任务
+            </summary>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.uploadTaskImgServer(Microsoft.AspNetCore.Http.IFormFile,System.Int64,System.String)">
+            <summary>
+            上传任务完成图片
+            </summary>
+            <param name="imgs"></param>
+            <param name="derive_task_id"></param>
+            <param name="feedback"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.CompleteDeriveTaskNoImg(System.Int64,System.String)">
+            <summary>
+            无图片完成任务
+            </summary>
+            <param name="derive_task_id"></param>
+            <param name="feedback"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.AddNotice(System.String,System.Int32)">
+            <summary>
+            新增系统公告
+            </summary>
+            <param name="noticeText"></param>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.DeleteNotice(System.Int32,System.Int32,System.String)">
+            <summary>
+            删除系统公告
+            </summary>
+            <param name="noticdid"></param>
+            <param name="emp"></param>
+            <param name="funPage"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.UpdateNotice(System.String,System.Int32,System.Int32)">
+            <summary>
+            修改公告
+            </summary>
+            <param name="noticeText"></param>
+            <param name="noticdid"></param>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetNotice">
+            <summary>
+            获取所有公告
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetNoticeByEmp(System.Int32,System.String)">
+            <summary>
+            获取员工所属公告
+            </summary>
+            <param name="empid"></param>
+            <param name="funPage"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetNoticeById(System.Int32)">
+            <summary>
+            获取单个公告
+            </summary>
+            <param name="noticeid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetTraceMainTask(System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取员工所有发布的任务
+            </summary>
+            <param name="stratTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetMainTaskById(System.Int64)">
+            <summary>
+            通过任务ID获取单个主任务详情
+            </summary>
+            <param name="taskid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetDevireTaskById(System.Int64)">
+            <summary>
+            获取派生任务详细并审核
+            </summary>
+            <param name="taskid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetDeriveTaskByTask(System.Int64,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取通过主任务获取派生任务
+            </summary>
+            <param name="taskid"></param>
+            <param name=""></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.ReviewDeriveTask(System.Int64,System.Int32)">
+            <summary>
+            审核任务
+            </summary>
+            <param name="taskid"></param>
+            <param name="review"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.RefuseTask(System.Int64,System.String)">
+            <summary>
+            拒绝执行任务
+            </summary>
+            <param name="taskid"></param>
+            <param name="feedback"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetDuringTime">
+            <summary>
+            获取可用的排除时间段
             </summary>
             <returns></returns>
         </member>
@@ -422,6 +632,11 @@
             接口的返回信息
             </summary>
         </member>
+        <member name="T:POMS_API.Models.BaseClass.Common">
+            <summary>
+            公共方法
+            </summary>
+        </member>
         <member name="T:POMS_API.Models.BasicData.Line">
             <summary>
             线体资料
@@ -474,6 +689,21 @@
         <member name="T:POMS_API.Models.BasicData.Tag">
             <summary>
             标签
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.DuringTime">
+            <summary>
+            排除时间段
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.Group">
+            <summary>
+            群组
+            </summary>
+        </member>
+        <member name="T:POMS_API.Models.BasicData.Notice">
+            <summary>
+            系统公告
             </summary>
         </member>
     </members>

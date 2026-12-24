@@ -1,0 +1,30 @@
+2026-12-23 08:40:50,580 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-23 08:40:50,891 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-23 08:40:51,065 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-23 08:40:51,070 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-23 08:40:51,073 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-23 09:11:28,371 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-23 09:11:28,603 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-23 09:11:28,868 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-23 09:11:28,870 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-23 09:11:28,872 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-23 09:12:53,350 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-23 09:12:53,536 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-23 09:12:53,718 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-23 09:12:53,720 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-23 09:12:53,723 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-23 09:39:31,382 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-23 09:39:31,556 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-23 09:39:31,769 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-23 09:39:31,772 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-23 09:39:31,775 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-23 14:28:03,240 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-23 14:28:03,496 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-23 14:28:03,853 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-23 14:28:03,878 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-23 14:28:03,879 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-23 14:51:09,264 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-23 14:51:09,439 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-23 14:51:09,559 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-23 14:51:09,561 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-23 14:51:09,563 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Primitives;
 using Microsoft.IdentityModel.Logging;
 using Oracle.ManagedDataAccess.Client;
@@ -6,8 +7,12 @@ using POMS_API.Helper.Services;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlTypes;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Threading.Tasks.Dataflow;
+using static POMS_API.Models.BaseClass;
 using static POMS_API.Models.BasicData;
 using static POMS_API.Models.RequestClass;
 
@@ -263,6 +268,7 @@ namespace POMS_API.Models
                 }
             }
         }
+
         /// <summary>
         /// 班别资料
         /// </summary>
@@ -1434,6 +1440,7 @@ namespace POMS_API.Models
         {
             public string title { set; get; }
             public string content { set; get; }
+            public List<int> tags { get; set; } = new List<int>();
             public int creat_emp { set; get; }
             public DateTime start_time { set; get; }
             public DateTime end_time { set; get; }
@@ -1444,8 +1451,11 @@ namespace POMS_API.Models
             public int frequency { set; get; }
             public string execute_type { set; get; }
             public int execute_id { set; get; }
+            public string execute { set; get; }
             public DateTime derive_time { set; get; }
+            public int exclude_duringtime { set; get; }
 
+            //发布任务
             public string PublishTask(RequestClass.PublicTask task)
             {
                 string res = "OK";
@@ -1482,9 +1492,9 @@ namespace POMS_API.Models
                     }
                     else if(task.execute_type == "Group")
                     {
-                        string sql = "select group_id from poms.sys_group where group_name=:group";
+                        string sql = "select group_id from poms.sys_group where group_name=:groupname";
                         var par = new Dictionary<string, Object>();
-                        par.Add("group", task.execute);
+                        par.Add("groupname", task.execute);
                         DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sql, par).Tables[0];
                         if (dt.Rows.Count > 0)
                         {
@@ -1496,8 +1506,10 @@ namespace POMS_API.Models
                             return res;
                         }
                     }
-                    string sSql = "insert into poms.sys_task(MAIN_TASK_ID,TITLE,CONTENT,CREATE_TIME,CREATE_EMP,START_TIME,END_TIME,IMPORTANCE,STATUS,UP_TASK_ID,FREQUENCY_TYLE,FREQUENCY,EXECUTE_TYPE,EXECUTE_ID)values" +
-                        "(:maintask,:title,:taskcontent,sysdate,:createemp,:starttime,:endtime,:importance,:status,:uptask,:fretype,:fre,:executetype,:executeid)";
+
+                    //发布主任务
+                    string sSql = "insert into poms.sys_task(MAIN_TASK_ID,TITLE,CONTENT,CREATE_TIME,CREATE_EMP,START_TIME,END_TIME,IMPORTANCE,STATUS,UP_TASK_ID,FREQUENCY_TYLE,FREQUENCY,EXECUTE_TYPE,EXECUTE_ID,EXCLUDE_DURINGTIME)values" +
+                        "(:maintask,:title,:taskcontent,sysdate,:createemp,:starttime,:endtime,:importance,:status,:uptask,:fretype,:fre,:executetype,:executeid,:exclude)";
                     var paras = new Dictionary<string, Object>();
                     paras.Add("maintask", maintaskid);
                     paras.Add("title", task.title);
@@ -1512,6 +1524,7 @@ namespace POMS_API.Models
                     paras.Add("fre", task.frequency);
                     paras.Add("executetype", task.execute_type);
                     paras.Add("executeid", executeid);
+                    paras.Add("exclude", task.exclude_duringtime); 
                     DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
 
                     for (int i = 0; i < task.tags.Length; i++)
@@ -1532,6 +1545,14 @@ namespace POMS_API.Models
                         DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
                     }
 
+
+                    //修改派生任务
+                    sSql = "update poms.SYS_TASK_DERIVE set DOWN_TASK_ID=:downtask where DERIVE_TASK_ID=:up_task_id";
+                    paras.Clear();
+                    paras.Add("downtask", maintaskid);
+                    paras.Add("up_task_id", task.up_task_id);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+
                     return res;
                 }
                 catch (Exception ex)
@@ -1541,7 +1562,615 @@ namespace POMS_API.Models
                 }
             }
 
+            //获取当前需完成的任务
+            public List<RequestClass.GoingTask> GetCurTaskByEmp(int emp,out string res)
+            {
+                res = "OK";
+                List<RequestClass.GoingTask> goingTasks = new List<RequestClass.GoingTask>();
+                try
+                {
+                    string sSql = @"select a.DERIVE_TASK_ID,a.END_TIME,b.TITLE,b.CONTENT,c.emp_name,b.IMPORTANCE,trunc(sysdate-a.END_TIME,1) interval 
+                                from poms.sys_task_derive a,poms.sys_task b,poms.sys_emp c where a.MAIN_TASK_ID=b.MAIN_TASK_ID(+) and b.create_emp=c.emp_id(+) 
+                                and a.emp_id=:empid and a.STATUS='Ongoing' order by a.END_TIME desc";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("empid", emp);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count > 0)
+                    {
+                        for (int i = 0; i < dt.Rows.Count; i++)
+                        {
+                            RequestClass.GoingTask goingTask = new RequestClass.GoingTask();
+                            goingTask.derive_task_id =Convert.ToInt64(dt.Rows[i][0].ToString());
+                            goingTask.end_time = dt.Rows[i][1].ToString();
+                            goingTask.title = dt.Rows[i][2].ToString();
+                            goingTask.content = dt.Rows[i][3].ToString();
+                            goingTask.emp_name = dt.Rows[i][4].ToString();
+                            goingTask.importance = int.Parse(dt.Rows[i][5].ToString());
+                            goingTask.interval =Convert.ToDouble(dt.Rows[i][6].ToString());
+                            goingTasks.Add(goingTask);
+                        }
+                    }
+                    return goingTasks;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return goingTasks;
+                }
+            }
+
+            //派生任务
+            public string DeriveTask(int empid)
+            {
+                var sqlParams = new Dictionary<string, Object>();
+                sqlParams.Add("empid", empid);
+                sqlParams.Add("res", "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+                Dictionary<string, object> results = DBhelper.mesdbhelper.ExecuteStoreProc("POMS.P_DERIVE_TASK", sqlParams);
+                string res = results["res"].ToString();
+                return res;
+            }
+
+            //获取员工已发布的任务
+            public List<RequestClass.TerminateTask> GetTerminateTask(int empid,out string res)
+            {
+                res = "OK";
+                List<RequestClass.TerminateTask> terminateTasks = new List<TerminateTask>();
+                if (empid==0)
+                {
+                    res = "员工ID不能为空";
+                    return terminateTasks;
+                }
+
+                try
+                {
+                    string sSql = "select MAIN_TASK_ID,TITLE,CONTENT,to_char(CREATE_TIME,'YYYY-MM-DD'),STATUS,FREQUENCY_TYLE from poms.sys_task where CREATE_EMP=:emp and (STATUS='Ongoing' or STATUS='Suapend' or STATUS='Create') order by STATUS";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("emp", empid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if(dt.Rows.Count>0)
+                    {
+                        for (int i = 0; i < dt.Rows.Count; i++)
+                        {
+                            RequestClass.TerminateTask terminateTask = new RequestClass.TerminateTask();
+                            terminateTask.task_id =Convert.ToInt64(dt.Rows[i][0].ToString());
+                            terminateTask.title = dt.Rows[i][1].ToString();
+                            terminateTask.content = dt.Rows[i][2].ToString();
+                            terminateTask.create_time = dt.Rows[i][3].ToString();
+                            terminateTask.status = dt.Rows[i][4].ToString();
+                            terminateTask.frequencyType= dt.Rows[i][5].ToString();
+                            terminateTasks.Add(terminateTask);
+                        }
+                    }
+                    return terminateTasks;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return terminateTasks;
+                }
+            }
+
+            //暂停任务
+            public string SuapendTask(long task_id,int empid)
+            {
+                string res = "OK";
+                if(task_id==0 || empid==0)
+                {
+                    res = "任务ID或员工ID为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "select STATUS from poms.sys_task where MAIN_TASK_ID=:taskid and CREATE_EMP=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("taskid", task_id);
+                    paras.Add("emp", empid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "未查询到此任务";
+                        return res;
+                    }
+                    else
+                    {
+                        string status = dt.Rows[0][0].ToString();
+                        if (status != "Ongoing")
+                        {
+                            res = "任务状态未开启，无需暂停";
+                            return res;
+                        }
+                        sSql = "update poms.sys_task set status='Suapend',DERIVE_TIME=sysdate where MAIN_TASK_ID=:taskid and CREATE_EMP=:emp";
+                        paras.Clear();
+                        paras.Add("taskid", task_id);
+                        paras.Add("emp", empid);
+                        DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                        return res;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+
+            //启用任务
+            public string EnableTask(long task_id, int empid)
+            {
+                string res = "OK";
+                if (task_id == 0 || empid == 0)
+                {
+                    res = "任务ID或员工ID为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "select STATUS from poms.sys_task where MAIN_TASK_ID=:taskid and CREATE_EMP=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("taskid", task_id);
+                    paras.Add("emp", empid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "未查询到此任务";
+                        return res;
+                    }
+                    else
+                    {
+                        string status = dt.Rows[0][0].ToString();
+                        if (status != "Suapend")
+                        {
+                            res = "任务状态未暂停，无需启用";
+                            return res;
+                        }
+                        sSql = "update poms.sys_task set status='Ongoing',DERIVE_TIME=sysdate where MAIN_TASK_ID=:taskid and CREATE_EMP=:emp";
+                        paras.Clear();
+                        paras.Add("taskid", task_id);
+                        paras.Add("emp", empid);
+                        DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                        return res;
+                    }
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+            //删除任务
+            public string EndTask(long task_id, int empid)
+            {
+                string res = string.Empty;
+                if (task_id == 0 || empid == 0)
+                {
+                    res = "任务ID或员工ID为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "select STATUS from poms.sys_task where MAIN_TASK_ID=:taskid and CREATE_EMP=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("taskid", task_id);
+                    paras.Add("emp", empid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "未查询到此任务";
+                        return res;
+                    }
+                    else
+                    {
+                        sSql = "update poms.sys_task set status='End',DERIVE_TIME=sysdate where MAIN_TASK_ID=:taskid and CREATE_EMP=:emp";
+                        paras.Clear();
+                        paras.Add("taskid", task_id);
+                        paras.Add("emp", empid);
+                        DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                        return res;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+            //按时间查询发布的任务
+            public List<RequestClass.TraceMainTask> GetTraceMainTask(int empid,out string res, DateTime? startTime=null,DateTime? endTime=null)
+            {
+                res = "OK";
+                List<RequestClass.TraceMainTask> traces = new List<RequestClass.TraceMainTask>();
+                try
+                {
+                    DataTable dt;
+                    if (startTime==null || EndTask==null)
+                    {
+                        string sSql = "select MAIN_TASK_ID,TITLE,CONTENT,STATUS,to_char(CREATE_TIME,'YYYY-MM-DD')CREATE_TIME from poms.sys_task where CREATE_EMP=:empid and (status = 'Create' or status = 'Ongoing')";
+                        var paras = new Dictionary<string, Object>();
+                        paras.Add("empid", empid);
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    }
+                    else
+                    {
+                        string sSql = "select MAIN_TASK_ID,TITLE,CONTENT,STATUS,to_char(CREATE_TIME,'YYYY-MM-DD')CREATE_TIME from poms.sys_task where CREATE_EMP=:empid and CREATE_TIME between :startTime and :endTime";
+                        var paras = new Dictionary<string, Object>();
+                        paras.Add("empid", empid);
+                        paras.Add("startTime", startTime);
+                        paras.Add("endTime", endTime);
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    }
+
+                    if (dt.Rows.Count == 0) return traces;
+                    for (int i = 0;i<dt.Rows.Count;i++)
+                    {
+                        RequestClass.TraceMainTask trace = new RequestClass.TraceMainTask();
+                        trace.task_id = Convert.ToInt64(dt.Rows[i][0].ToString());
+                        trace.title = dt.Rows[i][1].ToString();
+                        trace.content = dt.Rows[i][2].ToString();
+                        trace.status = dt.Rows[i][3].ToString();
+                        trace.create_time =dt.Rows[i][4].ToString();
+                        traces.Add(trace);
+                    }
+                    return traces;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return traces;
+                }
+            }
+
+
+            //通过任务ID获取单个主任务详情
+            public BasicData.Task GetMainTaskById(long taskid,out string res)
+            {
+                res = "OK";
+                BasicData.Task task = new Task();
+                try
+                {
+                    string sSql = "select EXECUTE_TYPE from poms.sys_task where MAIN_TASK_ID=:taskid";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("taskid", taskid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    string executeType = string.Empty;
+                    if (dt.Rows.Count > 0)
+                    {
+                        executeType = dt.Rows[0][0].ToString();
+                    }
+                    else
+                    {
+                        res = "任务ID有误";
+                        return task;
+                    }
+                    if (executeType == "Person")
+                    {
+                        sSql = "select TITLE,CONTENT,START_TIME,END_TIME,IMPORTANCE,FREQUENCY_TYLE,FREQUENCY,EXECUTE_TYPE,b.EMP_NO,a.EXCLUDE_DURINGTIME from poms.sys_task a,poms.sys_emp b where a.EXECUTE_ID=b.EMP_ID(+) and MAIN_TASK_ID=:taskid";
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                        task.title = dt.Rows[0][0].ToString();
+                        task.content = dt.Rows[0][1].ToString();
+                        task.start_time = Convert.ToDateTime(dt.Rows[0][2].ToString());
+                        task.end_time = Convert.ToDateTime(dt.Rows[0][3].ToString());
+                        task.importance = Convert.ToInt32(dt.Rows[0][4].ToString());
+                        task.frequency_type = dt.Rows[0][5].ToString();
+                        task.frequency = Convert.ToInt32(dt.Rows[0][6].ToString());
+                        task.execute_type = dt.Rows[0][7].ToString();
+                        task.execute = dt.Rows[0][8].ToString();
+                        task.exclude_duringtime = int.Parse(dt.Rows[0][9].ToString());
+                    }
+                    else
+                    {
+                        sSql = "select TITLE,CONTENT,START_TIME,END_TIME,IMPORTANCE,FREQUENCY_TYLE,FREQUENCY,EXECUTE_TYPE,b.group_name,a.EXCLUDE_DURINGTIME from poms.sys_task a,poms.sys_group b where a.EXECUTE_ID=b.GROUP_ID(+) and MAIN_TASK_ID=:taskid";
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                        task.title = dt.Rows[0][0].ToString();
+                        task.content = dt.Rows[0][1].ToString();
+                        task.start_time = Convert.ToDateTime(dt.Rows[0][2].ToString());
+                        task.end_time = Convert.ToDateTime(dt.Rows[0][3].ToString());
+                        task.importance = Convert.ToInt32(dt.Rows[0][4].ToString());
+                        task.frequency_type = dt.Rows[0][5].ToString();
+                        task.frequency = Convert.ToInt32(dt.Rows[0][6].ToString());
+                        task.execute_type = dt.Rows[0][7].ToString();
+                        task.execute = dt.Rows[0][8].ToString();
+                        task.exclude_duringtime = int.Parse(dt.Rows[0][9].ToString());
+                    }
+
+
+                    //sSql = "select b.TAG_ITEM from poms.sys_task_tag a,poms.sys_tag b where a.TAG_ID=b.TAG_ID(+) and a.MAIN_TASK_ID=:taskid";
+                    sSql = "select TAG_ID from poms.sys_task_tag where MAIN_TASK_ID=:taskid";
+                    dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if(dt.Rows.Count>0)
+                    {
+                        for(int i =0;i<dt.Rows.Count;i++)
+                        {
+                            task.tags.Add(int.Parse(dt.Rows[i][0].ToString()));
+                        }
+                    }
+                    return task;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return task;
+                }
+            }
+
+            //拒绝任务
+            public string RefuseTask(long taskid,string feedback)
+            {
+                string res = "OK";
+                if(taskid==0)
+                {
+                    res = "任务ID为空";
+                    return res;
+                }
+                string sSql = "update poms.sys_task_derive set COMPLETE_TIME=sysdate,STATUS='Refuse',FEEDBACK=:feedback where DERIVE_TASK_ID=:taskid";
+                var paras = new Dictionary<string, Object>();
+                paras.Add("feedback", feedback);
+                paras.Add("taskid", taskid);
+                DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                return res;
+            }
         }
+
+        public class DeriveTask
+        {
+            public long main_task_id { set; get; }
+            public long derive_task_id { set; get; }
+            public int emp_id { set; get; }
+            public DateTime ent_time { set; get; }
+            public string status { set; get; }
+            public string down_task_id { set; get; }
+            public string feedback { set; get; }
+
+            public string CompleteDeriveTask(string tyle="",string file="")
+            {
+
+                string res = "OK";
+                if (this.derive_task_id == 0)
+                {
+                    res = "派生任务为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "select STATUS from poms.sys_task_derive where DERIVE_TASK_ID=:derive_task_id";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("derive_task_id", derive_task_id);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count > 0)
+                    {
+                        if (dt.Rows[0][0].ToString().Equals("Ongoing"))
+                        {
+                            sSql = "update poms.sys_task_derive set STATUS='Complete',COMPLETE_TIME=sysdate,FEEDBACK=:feed where DERIVE_TASK_ID=:derive_task_id";
+                            paras.Clear();
+                            paras.Add("feed", this.feedback);
+                            paras.Add("derive_task_id", this.derive_task_id);
+                            DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                        }
+                        else
+                        {
+                            res = "此任务非进行状态";
+                            return res;
+                        }
+                        sSql = "select a.main_task_id,b.FREQUENCY_TYLE from poms.sys_task_derive a,poms.sys_task b where a.main_task_id=b.main_task_id(+) and a.derive_task_id=:derive_task_id";
+                        paras.Clear();
+                        paras.Add("derive_task_id", this.derive_task_id);
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                        if (dt.Rows[0][1].ToString().Equals("once"))
+                        {
+                            sSql = "update poms.sys_task set STATUS='Complete',DERIVE_TIME=sysdate where MAIN_TASK_ID=:taskid";
+                            paras.Clear();
+                            paras.Add("taskid", dt.Rows[0][0].ToString());
+                            DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                        }
+                    }
+                    else
+                    {
+                        res = "派生任务不存在";
+                        return res;
+                    }
+
+                    if (!string.IsNullOrEmpty(file) && !string.IsNullOrEmpty(tyle))
+                    {
+                        sSql = "insert into poms.sys_task_files(DERIVE_TASK_ID,TYPE,PATH)values(:derive_task_id,:type,:path)";
+                        paras.Clear();
+                        paras.Add("derive_task_id", this.derive_task_id);
+                        paras.Add("type", tyle);
+                        paras.Add("path", file);
+                        DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    }
+                    return res;
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+            //保存任务完成的图片
+            async public Task<string>  SaveTaskImg(string externalPath, IFormFile TaskImg,long derive_task_id)
+            {   
+                string res = "OK";
+                if (TaskImg == null || TaskImg.Length == 0)
+                {
+                    res = "图片为空";
+                    return res;
+                }
+                // 1. 限制文件大小10MB
+                const long maxSize = 10 * 1024 * 1024;
+                if (TaskImg.Length > maxSize)
+                {
+                    res = "文件大小不能超过10MB";
+                    return res;
+                }
+
+                // 3. 校验 MIME 类型 (防止伪造后缀)
+                if (!TaskImg.ContentType.StartsWith("image/"))
+                {
+                    res = "无效的文件内容类型";
+                    return res;
+                }
+
+                // 2. 校验文件扩展名 (白名单机制)
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+                var extension = Path.GetExtension(TaskImg.FileName).ToLowerInvariant();
+                if (string.IsNullOrEmpty(extension) || !allowedExtensions.Contains(extension))
+                {
+                    res = "仅允许上传jpg/jpeg/png格式的图片";
+                    return res;
+                }
+
+                // 1. 从配置中读取外部物理路径
+                //string externalPath = _configuration["FileStorage:UploadPath"];
+                // 4. 生成安全的唯一文件名 (GUID + 原扩展名)，防止覆盖和路径注入
+                var safeFileName = Guid.NewGuid().ToString("N") + extension;
+                // 4. 拼接子目录（推荐做法）
+                string uploadsFolder = Path.Combine(externalPath, "images", derive_task_id.ToString());
+                if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
+
+                var filePath = Path.Combine(uploadsFolder, safeFileName);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await TaskImg.CopyToAsync(stream);
+                }
+
+                string accessUrl = $"/task-files/images/{derive_task_id.ToString()}/{safeFileName}";
+
+                res = "OK," + accessUrl;
+                return res;
+            }
+
+
+            //获取通过主任务获取派生任务列表
+            public List<RequestClass.TraceDevireTaskDetails> GetDeriveTaskByTask(long taskid, out string res, DateTime? startTime = null, DateTime? endTime = null)
+            {
+                res = "OK";
+                List<RequestClass.TraceDevireTaskDetails> deriveTasks = new List<RequestClass.TraceDevireTaskDetails>();
+                if (taskid==0)
+                {
+                    res = "任务ID为空";
+                    return deriveTasks;
+                }
+
+                try
+                {
+                    DataTable dt;
+                    if (startTime==null || endTime == null)
+                    {
+                        string sSql = "select a.derive_task_id,b.EMP_NAME,a.END_TIME,a.STATUS,a.DOWN_TASK_ID,a.review from poms.sys_task_derive a,poms.SYS_EMP b where a.EMP_ID=b.emp_id(+) and a.MAIN_TASK_ID=:taskid";
+                        var paras = new Dictionary<string, Object>();
+                        paras.Add("taskid", taskid);
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    }
+                    else
+                    {
+                        string sSql = "select a.derive_task_id,b.EMP_NAME,a.END_TIME,a.STATUS,a.DOWN_TASK_ID,a.review from poms.sys_task_derive a,poms.SYS_EMP b where a.EMP_ID=b.emp_id(+) and a.MAIN_TASK_ID=:taskid and a.END_TIME between :startTime and :endTime";
+                        var paras = new Dictionary<string, Object>();
+                        paras.Add("taskid", taskid);
+                        paras.Add("startTime", startTime);
+                        paras.Add("endTime", endTime);
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    }
+                        
+                    if(dt.Rows.Count>0)
+                    {
+                        for(int i = 0;i < dt.Rows.Count; i++)
+                        {
+                            RequestClass.TraceDevireTaskDetails trace = new RequestClass.TraceDevireTaskDetails();
+                            trace.derive_task_id = Convert.ToInt64(dt.Rows[i][0].ToString());
+                            trace.emp_name = dt.Rows[i][1].ToString();
+                            trace.end_time =dt.Rows[i][2].ToString();
+                            trace.status = dt.Rows[i][3].ToString();
+                            trace.down_task_id = Convert.ToInt64(dt.Rows[i][4].ToString()==""?0: dt.Rows[i][4].ToString());
+                            trace.review = Convert.ToInt32(dt.Rows[i][5].ToString() == "" ? 0 : dt.Rows[i][5].ToString());
+                            deriveTasks.Add(trace);
+                        }
+                    }
+                    return deriveTasks;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return deriveTasks;
+                }
+            }
+
+            // 获取派生任务详细并审核
+            public RequestClass.TraceDevireTask GetDevireTaskById(long devireTaskid,out string res)
+            {
+                res = "OK";
+                RequestClass.TraceDevireTask traceDevireTask = new RequestClass.TraceDevireTask();
+                if (devireTaskid == 0)
+                {
+                    res = "派生任务ID为空";
+                    return traceDevireTask;
+                }
+
+                try
+                {
+                    string sSql = "select b.TITLE,b.CONTENT,a.END_TIME,a.COMPLETE_TIME,a.DOWN_TASK_ID,a.review,a.FEEDBACK from poms.sys_task_derive a,poms.SYS_TASK b where a.MAIN_TASK_ID=b.MAIN_TASK_ID(+) and DERIVE_TASK_ID=:taskid";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("taskid", devireTaskid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if(dt.Rows.Count>0)
+                    {
+                        traceDevireTask.title = dt.Rows[0][0].ToString();
+                        traceDevireTask.content = dt.Rows[0][1].ToString();
+                        traceDevireTask.end_time = dt.Rows[0][2].ToString();
+                        traceDevireTask.complete_time = dt.Rows[0][3].ToString();
+                        traceDevireTask.down_task_id = Convert.ToInt64(dt.Rows[0][4].ToString()==""? 0 : dt.Rows[0][4].ToString());
+                        traceDevireTask.review = Convert.ToInt32(dt.Rows[0][5].ToString() == "" ? 0 : dt.Rows[0][5].ToString());
+                        traceDevireTask.feedback = dt.Rows[0][6].ToString();
+
+                        sSql = "select PATH from poms.SYS_TASK_FILES where TYPE='img' and DERIVE_TASK_ID=:taskid";
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                        if(dt.Rows.Count>0)
+                        {
+                            for(int i =0;i<dt.Rows.Count; i++)
+                            {
+                                traceDevireTask.imgPath.Add(dt.Rows[i][0].ToString());
+                            }
+                        }
+                        return traceDevireTask;
+                    }
+                    else
+                    {
+                        res = "未查询到派生任务";
+                        return traceDevireTask;
+                    }
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return traceDevireTask;
+                }
+            }
+
+            //任务审核
+            public string ReviewDeriveTask(long taskid,int review)
+            {
+                string res = "OK";
+                if(taskid==0)
+                {
+                    res = "任务ID不能为空";
+                    return res;
+                }
+                if (review == 0)
+                {
+                    res = "审核不能为空";
+                    return res;
+                }
+                string sSql = "update poms.sys_task_derive set REVIEW=:review where DERIVE_TASK_ID=:taskid";
+                var paras = new Dictionary<string, Object>();
+                paras.Add("review", review);
+                paras.Add("taskid", taskid);
+                DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                return res;
+            }
+        }
+
 
         /// <summary>
         /// 任务标签
@@ -1579,48 +2208,554 @@ namespace POMS_API.Models
             }
         }
 
+        #region 排除时间段
+        /// <summary>
+        /// 排除时间段
+        /// </summary>
+        public class DuringTime
+        {
+            public int time_id { set; get; }
+            public string description { set; get; }
+
+            //获取可用的排除时间段
+            public List<BasicData.DuringTime> GetDuringTime()
+            {
+                List<BasicData.DuringTime> duringTimes = new List<DuringTime>();
+                string sSql = "select TIME_ID,DESCRIPTION from poms.sys_duringtime";
+                DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
+                if(dt.Rows.Count>0)
+                {
+                    for(int i = 0;i<dt.Rows.Count;i++)
+                    {
+                        BasicData.DuringTime during = new BasicData.DuringTime();
+                        during.time_id = int.Parse(dt.Rows[i][0].ToString());
+                        during.description = dt.Rows[i][1].ToString();
+                        duringTimes.Add(during);
+                    }
+                }
+                return duringTimes;
+            }
+        }
+        #endregion
+
+        /// <summary>
+        /// 群组
+        /// </summary>
         public class Group
         {
             public int group_id { set; get; }
             public string group_name { set; get; }
 
-            public List<Group> GetGroups()
+            //获取所有的群组
+            public List<Group> GetGroups(int emp_id, out string res)
             {
+                res = "OK";
                 List<Group> groups = new List<Group>();
-                string sSql = "select GROUP_ID,GROUP_NAME from poms.sys_group";
-                DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
-                if (dt.Rows.Count > 0)
+                try
                 {
-                    for (int i = 0; i < dt.Rows.Count; i++)
+                    string sSql = "select GROUP_ID,GROUP_NAME from poms.sys_group where create_emp=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("emp", emp_id);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count > 0)
                     {
-                        Group group = new Group();
-                        group.group_id = int.Parse(dt.Rows[i][0].ToString());
-                        group.group_name = dt.Rows[i][1].ToString();
-                        groups.Add(group);
+                        for (int i = 0; i < dt.Rows.Count; i++)
+                        {
+                            Group group = new Group();
+                            group.group_id = int.Parse(dt.Rows[i][0].ToString());
+                            group.group_name = dt.Rows[i][1].ToString();
+                            groups.Add(group);
+                        }
                     }
+                    return groups;
                 }
-                return groups;
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return groups;
+                }
             }
 
-            public List<Group> GetGroupByName()
+            //通过群组名获取群组
+            public List<Group> GetGroupByName(string group_name,int emp_id,string funPage, out string res)
             {
+                res = "OK";
                 List < Group > groups = new List<Group>();
-                string sSql = "select GROUP_ID,GROUP_NAME from poms.sys_group where group_name=:name";
-                var paras = new Dictionary<string, Object>();
-                paras.Add("name", this.group_name);
-                DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
-                if (dt.Rows.Count > 0)
+                try
                 {
-                    for (int i = 0; i < dt.Rows.Count; i++)
+                    string sSql = "select nvl(max(AUTHORITY_LEVEL),1) from POMS.sys_role_emp a,POMS.SYS_ROLE b,poms.sys_program c where a.role_id=b.role_id(+) and b.PROGRAM_CODE=c.PROGRAM_CODE and b.enabled='Y' and c.enabled='Y' and a.EMP_ID=:emp and c.FUN_PAGE=:page";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("emp", emp_id);
+                    paras.Add("page", funPage);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    int level = int.Parse(dt.Rows[0][0].ToString());
+                    if(level>=5)   //最高权限才可能查询所有的群组
                     {
-                        Group group = new Group();
-                        group.group_id = int.Parse(dt.Rows[i][0].ToString());
-                        group.group_name = dt.Rows[i][1].ToString();
-                        groups.Add(group);
+                        sSql = "select GROUP_ID,GROUP_NAME from poms.sys_group where group_name=:name";
+                        paras = new Dictionary<string, Object>();
+                        paras.Add("name", group_name);
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                        if (dt.Rows.Count > 0)
+                        {
+                            for (int i = 0; i < dt.Rows.Count; i++)
+                            {
+                                Group group = new Group();
+                                group.group_id = int.Parse(dt.Rows[i][0].ToString());
+                                group.group_name = dt.Rows[i][1].ToString();
+                                groups.Add(group);
+                            }
+                        }
+                        return groups;
                     }
+                    else
+                    {
+                        sSql = "select GROUP_ID,GROUP_NAME from poms.sys_group where group_name=:name and CREATE_EMP=:emp";
+                        paras = new Dictionary<string, Object>();
+                        paras.Add("name", group_name);
+                        paras.Add("emp", emp_id);
+                        dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                        if (dt.Rows.Count > 0)
+                        {
+                            for (int i = 0; i < dt.Rows.Count; i++)
+                            {
+                                Group group = new Group();
+                                group.group_id = int.Parse(dt.Rows[i][0].ToString());
+                                group.group_name = dt.Rows[i][1].ToString();
+                                groups.Add(group);
+                            }
+                        }
+                        return groups;
+                    }
+                    
                 }
-                return groups;
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return groups;
+                }
+            }
+
+            //通过群组ID获取群组
+            public List<GroupEmp> GetGroupById(int group_id,out string res)
+            {
+                List<GroupEmp> groupEmps = new List<GroupEmp>();
+                try
+                {
+                    string sSql = "select a.GROUP_ID,b.EMP_ID,c.emp_name from poms.sys_group a,poms.sys_group_emp b,poms.sys_emp c where a.group_id=b.group_id(+) and b.emp_id=c.EMP_ID(+) AND a.GROUP_ID=:groupid and b.EMP_ID is not null";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("groupid", group_id);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count>0)
+                    {
+                        for(int i =0;i<dt.Rows.Count;i++)
+                        {
+                            GroupEmp groupEmp = new GroupEmp();
+                            groupEmp.group_id = int.Parse(dt.Rows[i][0].ToString());
+                            groupEmp.emp_id = int.Parse(dt.Rows[i][1].ToString());
+                            groupEmp.emp_name = dt.Rows[i][2].ToString();
+                            groupEmps.Add(groupEmp);
+                        }
+                        res = "OK";
+                    }
+                    else
+                    {
+                        res = "群组无成员";
+                    }
+                    return groupEmps;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return groupEmps;
+                }
+                
+            }
+
+            //增加群组成员
+            public string AddGroupEmp(int groupid,int empid)
+            {
+                string res = "OK";
+                if(groupid==0 || empid==0)
+                {
+                    res = "群组ID或员工ID为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "select 1 from poms.sys_emp where emp_id=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("emp", empid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "员工不存在";
+                        return res;
+                    }
+                    sSql = "select 1 from poms.sys_group where group_id=:groupid";
+                    paras.Clear();
+                    paras.Add("groupid", groupid);
+                    dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "群组不存在";
+                        return res;
+                    }
+                    sSql = "INSERT into poms.sys_group_emp(GROUP_ID,EMP_ID)VALUES(:groupid,:empid)";
+                    paras.Clear();
+                    paras.Add("groupid", groupid);
+                    paras.Add("empid", empid);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    return res;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+            //删除群组成员
+            public string DeleteGroupEmp(int groupid, int empid)
+            {
+                string res = "OK";
+                if (groupid == 0 || empid == 0)
+                {
+                    res = "群组ID或员工ID为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "select 1 from poms.sys_emp where emp_id=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("emp", empid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count == 0)
+                    {
+                        res = "群组员工不存在";
+                        return res;
+                    }
+
+                    sSql = "delete from poms.sys_group_emp where group_id=:groupid and emp_id=:emp";
+                    paras.Clear();
+                    paras.Add("groupid", groupid);
+                    paras.Add("empid", empid);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    return res;
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+            //检查员工创建的群组，防止重名
+            public string CheckGroupName(int empid, string groupname)
+            {
+                string res = "OK";
+                try
+                {
+                    string sSql = "select 1 from poms.sys_group where GROUP_NAME=:name and CREATE_EMP=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("name", groupname);
+                    paras.Add("emp", empid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if(dt.Rows.Count>0)
+                    {
+                        res = groupname+"已存在，群组名称禁止重复";
+                    }
+                    return res;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+
+            }
+
+            //新建群组
+            public string AddGroup(string group_name, int emp_id,out int groupid)
+            {
+                string res = "OK";
+                if(string.IsNullOrEmpty(group_name) || emp_id==0)
+                {
+                    res = "群组名或员工ID为空";
+                    groupid = 0;
+                    return res;
+                }
+
+                try
+                {
+                    res = CheckGroupName(emp_id, group_name);
+                    if(!res.StartsWith("OK"))
+                    {
+                        groupid = 0;
+                        return res;
+                    }
+
+                    var sqlParams = new Dictionary<string, Object>();
+                    sqlParams.Add("TFIELD", "GROUP_ID");
+                    sqlParams.Add("TTABLE", "POMS.SYS_GROUP");
+                    sqlParams.Add("TNUM", 5);
+                    sqlParams.Add("TRES", "1111111111111111111111111111111");
+                    sqlParams.Add("T_MAXID", "111111111111");
+                    Dictionary<string, object> results = DBhelper.mesdbhelper.ExecuteStoreProc("POMS.POMS_GET_MAXID", sqlParams);
+                    res = results["TRES"].ToString();
+                    if (res == "OK")
+                    {
+                        groupid = Convert.ToInt32(results["T_MAXID"].ToString());
+                    }
+                    else
+                    {
+                        groupid = 0;
+                        return res;
+                    }
+
+                    string sSql = "insert into poms.sys_group(GROUP_ID,GROUP_NAME,CREATE_TIME,CREATE_EMP)VALUES(:groupid,:groupname,sysdate,:emp)";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("groupid", groupid);
+                    paras.Add("groupname", group_name);
+                    paras.Add("emp", emp_id);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    return res;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    groupid = 0;
+                    return res;
+                }
+            }
+
+            //检查群组是否已用于任务
+            public bool CheckGroupUsed(int groupid,out string res)
+            {
+                res = "OK";
+                try
+                {
+                    string sSql = "select 1 from poms.sys_group where GROUP_ID=:groupid";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("groupid", groupid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if(dt.Rows.Count==0)
+                    {
+                        res = "群组不存在";
+                        return false;
+                    }
+
+                    sSql = "select 1 from poms.SYS_TASK where EXECUTE_TYPE='Group' and EXECUTE_ID=:groupid and rownum =1";
+                    dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count > 0)
+                    {
+                        res = "群组已使用，修改将影响已存在的任务";
+                    }
+                    return true;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return false;
+                }
             }
         }
+
+        /// <summary>
+        /// 系统公告
+        /// </summary>
+        public class Notice
+        {
+            public int notice_id { set; get; }
+            public string notice { set; get; }
+            //新增系统公告
+            public string AddNotice(string notice,int empid)
+            {
+                string res = "OK";
+                if(string.IsNullOrEmpty(notice))
+                {
+                    res = "公告不能为空";
+                    return res;
+                }
+
+                try
+                {
+                    string sSql = "select nvl(max(notice_id),0)+1 from poms.sys_notice";
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
+                    int noticeId = int.Parse(dt.Rows[0][0].ToString());
+
+                    sSql = "insert into poms.sys_notice(NOTICE_ID,NOTICE,UPDATE_TIME,EMP_ID)values(:noticeid,:notice,sysdate,:emp)";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("noticeid", noticeId);
+                    paras.Add("notice", notice);
+                    paras.Add("emp", empid);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    return res;
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+
+            //删除公告（管理员可删除其它员工的公告）
+            public string DeleteNotice(int noticeid,int emp, string funPage)
+            {
+                string res = "OK";
+                try
+                {
+                    BaseClass.Common common = new BaseClass.Common();
+                    int authority = common.GetMenuAuthority(emp, funPage);
+                    if (authority >= 5)
+                    {
+                        string sSql = "delete from poms.sys_notice where notice_id=:noticeid";
+                        var paras = new Dictionary<string, Object>();
+                        paras.Add("noticeid", noticeid);
+                        DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                        return res;
+                    }
+                    else
+                    {
+                        string sSql = "delete from poms.sys_notice where notice_id=:noticeid and emp_id=:emp";
+                        var paras = new Dictionary<string, Object>();
+                        paras.Add("noticeid", noticeid);
+                        paras.Add("emp", emp);
+                        DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                        return res;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+            //修改公告（只能修改自己的公告）
+            public string UpdateNotice(string notice, int noticeid, int emp)
+            {
+                string res = "OK";
+                if (noticeid == 0)
+                {
+                    res = "公告为空";
+                    return res;
+                }
+                try
+                {
+                    string sSql = "update poms.sys_notice set NOTICE=:notice,UPDATE_TIME=sysdate where notice_id=:noticeid and emp_id=:emp";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("notice", notice);
+                    paras.Add("noticeid", noticeid);
+                    paras.Add("emp", emp);
+                    DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras);
+                    return res;
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return res;
+                }
+            }
+
+            //获取所有公告
+            public List<BasicData.Notice> GetNotice()
+            {
+                List<BasicData.Notice> notices = new List<Notice>();
+                string sSql = "select NOTICE_ID,NOTICE from poms.sys_notice";
+                DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
+                if (dt.Rows.Count>0)
+                {
+                    for(int i =0;i<dt.Rows.Count;i++)
+                    {
+                        BasicData.Notice notice = new BasicData.Notice();
+                        notice.notice_id = int.Parse(dt.Rows[i][0].ToString());
+                        notice.notice = dt.Rows[i][1].ToString();
+                        notices.Add(notice);
+                    }
+                }
+                return notices;
+            }
+
+            //获取员工所属公告
+            public List<BasicData.Notice> GetNoticeByEmp(int empid,string funPage,out string res)
+            {
+                res = "OK";
+                List<BasicData.Notice> notices = new List<Notice>();
+                try
+                {
+                    BaseClass.Common common = new BaseClass.Common();
+                    int authority = common.GetMenuAuthority(empid, funPage);
+                    if (authority >= 5)
+                    {
+                        string sSql = "select NOTICE_ID,NOTICE from poms.sys_notice";
+                        DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
+                        if (dt.Rows.Count > 0)
+                        {
+                            for (int i = 0; i < dt.Rows.Count; i++)
+                            {
+                                BasicData.Notice notice = new BasicData.Notice();
+                                notice.notice_id = int.Parse(dt.Rows[i][0].ToString());
+                                notice.notice = dt.Rows[i][1].ToString();
+                                notices.Add(notice);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        string sSql = "select NOTICE_ID,NOTICE from poms.sys_notice where emp_id=:emp";
+                        var paras = new Dictionary<string, Object>();
+                        paras.Add("emp", empid);
+                        DataTable dt = DBhelper.mesdbhelper.ExecuteDataTable(sSql);
+                        if (dt.Rows.Count > 0)
+                        {
+                            for (int i = 0; i < dt.Rows.Count; i++)
+                            {
+                                BasicData.Notice notice = new BasicData.Notice();
+                                notice.notice_id = int.Parse(dt.Rows[i][0].ToString());
+                                notice.notice = dt.Rows[i][1].ToString();
+                                notices.Add(notice);
+                            }
+                        }
+                    }
+                    return notices;
+                }
+                catch (Exception ex)
+                {
+                    res = ex.Message;
+                    return notices;
+                }
+            }
+
+            //获取单个公告
+            public string GetNoticeById(int noticeid,out string res)
+            {
+                res = "OK";
+                string notice = string.Empty;
+                try
+                {
+                    string sSql = "select NOTICE from poms.sys_notice where NOTICE_ID=:noticeid";
+                    var paras = new Dictionary<string, Object>();
+                    paras.Add("noticeid", noticeid);
+                    DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                    if (dt.Rows.Count > 0)
+                    {
+                        notice = dt.Rows[0][0].ToString();
+                        return notice;
+                    }
+                    else
+                    {
+                        return notice;
+                    }
+                }
+                catch(Exception ex)
+                {
+                    res = ex.Message;
+                    return null;
+                }
+            }
+        }
+
+
     }
 }

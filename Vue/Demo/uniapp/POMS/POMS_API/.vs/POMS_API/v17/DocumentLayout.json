@@ -19,8 +19,8 @@
       "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\helper\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\helper\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|d:\\zzzzzzzz\\codeblock\\vue\\demo\\uniapp\\poms\\poms_api\\poms_api\\models\\baseclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{66AE1899-5F23-46A2-A845-CD32709BF909}|POMS_API\\POMS_API.csproj|solutionrelative:poms_api\\models\\baseclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,13 +34,38 @@
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BaseController.cs",
+              "RelativeDocumentMoniker": "POMS_API\\Controllers\\BaseController.cs",
+              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BaseController.cs",
+              "RelativeToolTip": "POMS_API\\Controllers\\BaseController.cs",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAIwA4AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T08:08:16.224Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BaseClass.cs",
+              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\BaseClass.cs",
+              "RelativeDocumentMoniker": "POMS_API\\Models\\BaseClass.cs",
+              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\BaseClass.cs",
+              "RelativeToolTip": "POMS_API\\Models\\BaseClass.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAtwBkAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T07:52:18.578Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
               "Title": "RequestClass.cs",
               "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\RequestClass.cs",
               "RelativeDocumentMoniker": "POMS_API\\Models\\RequestClass.cs",
               "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\RequestClass.cs",
               "RelativeToolTip": "POMS_API\\Models\\RequestClass.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAEwDQAAAArAAAAAAAAAA==",
+              "ViewState": "AgIAADMAAAAAAAAAAAAzwDwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-10T03:36:11.09Z",
               "EditorCaption": ""
@@ -53,34 +78,9 @@
               "RelativeDocumentMoniker": "POMS_API\\Controllers\\BasicDataController.cs",
               "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BasicDataController.cs",
               "RelativeToolTip": "POMS_API\\Controllers\\BasicDataController.cs",
-              "ViewState": "AgIAADkDAAAAAAAAAAASwKkDAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAEEDAAAAAAAAAAArwIkDAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T10:00:09.538Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Helper\\UserService.cs",
-              "RelativeDocumentMoniker": "POMS_API\\Helper\\UserService.cs",
-              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Helper\\UserService.cs",
-              "RelativeToolTip": "POMS_API\\Helper\\UserService.cs",
-              "ViewState": "AgIAAHYAAAAAAAAAAAAjwIwAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T08:50:16.488Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "BaseController.cs",
-              "DocumentMoniker": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BaseController.cs",
-              "RelativeDocumentMoniker": "POMS_API\\Controllers\\BaseController.cs",
-              "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Controllers\\BaseController.cs",
-              "RelativeToolTip": "POMS_API\\Controllers\\BaseController.cs",
-              "ViewState": "AgIAABoAAAAAAAAAAAAAwBsBAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T09:04:35.254Z",
               "EditorCaption": ""
             },
             {
@@ -91,7 +91,7 @@
               "RelativeDocumentMoniker": "POMS_API\\Models\\BasicData.cs",
               "ToolTip": "D:\\zzzzzzzz\\CodeBlock\\Vue\\Demo\\uniapp\\POMS\\POMS_API\\POMS_API\\Models\\BasicData.cs",
               "RelativeToolTip": "POMS_API\\Models\\BasicData.cs",
-              "ViewState": "AgIAADwGAAAAAAAAAAAgwEQGAAAvAAAAAAAAAA==",
+              "ViewState": "AgIAALAFAAAAAAAAAAAWwEQGAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T01:44:56.569Z",
               "EditorCaption": ""
