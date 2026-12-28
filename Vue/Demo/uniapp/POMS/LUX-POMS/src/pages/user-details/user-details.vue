@@ -57,7 +57,9 @@
                   placeholder=""
                   :disabled=onlyRead
                 ></uni-easyinput>
+                
             </uni-forms-item>
+            <view  v-if="!onlyRead" class="resetpwd" @click="onResetPwd()"><text>重置密码</text></view>
             <uni-forms-item class="btn">
                 <button v-if="!onlyRead" class="userBtn" type="primary" :loading="loading" @click="onConfirm">确定</button>
                 <button v-if="!onlyRead" class="userBtn" @click="onCancel">取消</button>
@@ -69,7 +71,7 @@
 <script setup>
     import {ref,reactive,getCurrentInstance} from 'vue'
     import { onLoad } from '@dcloudio/uni-app';
-    import {CheckToken} from '../../api/base'
+    import {CheckToken,ResetPwd} from '../../api/base'
     import {GetUserById,GetDepartAll,GetLineAll,GetShiftOverview,AddUser,UpdateEmp} from '../../api/basedata'
     const titlename = ref("");
     const onlyRead = ref(false)
@@ -196,9 +198,6 @@
 
     function onCancel()
     {
-        // uni.redirectTo({
-        //     url:"../../pages/user/user"
-        // })
         uni.navigateBack()
     }
     async function onConfirm()
@@ -246,25 +245,22 @@
         else if(openTyle.value==='Modify')
         {
             if (!userFrom.value) return;
+            await userFrom.value.validate()
             try{
-                await userFrom.value.validate()
-                console.log(userData)
-                const res =await UpdateEmp(
-                    {
-                        emp_id:userData.value.emp_id,
-                        emp_no:userData.value.emp_no,
-                        emp_name:userData.value.emp_name,
-                        enabled:userData.value.enabled,
-                        update_empid:uni.getStorageSync('userId'),
-                        shift_id:userData.value.shift_id,
-                        depart_id:userData.value.depart_id,
-                        depart_code:"",
-                        email:userData.value.email,
-                        remark:userData.value.remark,
-                        line_id:userData.value.line_id,
-                        supervisor:userData.value.supervisor
-                    }
-                )
+                const res =await UpdateEmp({
+                    emp_id:userData.value.emp_id,
+                    emp_no:userData.value.emp_no,
+                    emp_name:userData.value.emp_name,
+                    enabled:userData.value.enabled,
+                    update_empid:uni.getStorageSync('userId'),
+                    shift_id:userData.value.shift_id,
+                    depart_id:userData.value.depart_id,
+                    depart_code:"",
+                    email:userData.value.email,
+                    remark:userData.value.remark,
+                    line_id:userData.value.line_id,
+                    supervisor:userData.value.supervisor
+                })
                 if(res.data.status===0)
                 {
                     onlyRead.value = true;
@@ -287,6 +283,44 @@
             }
         }
     }
+
+    async function onResetPwd()
+    {
+        try{
+            const res = await ResetPwd({
+                empid:userData.value.emp_id,
+                empno:userData.value.emp_no
+            })
+            if(res.data.status===0)
+            {
+                uni.showToast({
+                    title:res.data.msg,
+                    icon:'success',
+                    duration:1000,
+                    success:function(){
+                        onlyRead.value = true
+                    }
+                })
+
+            }
+            else
+            {
+                uni.showModal({
+                title:"提示",
+                content:res.data.msg,
+                showCancel:false
+            })
+            }
+        }
+        catch(err)
+        {
+            uni.showModal({
+                title:"提示",
+                content:err.data.title,
+                showCancel:false
+            })
+        }
+    }
 </script>
 
 <style lang="scss" scoped>
@@ -303,5 +337,13 @@
                 }
             }
         }
+        .resetpwd{
+                color:red;
+                Text-align:right;
+                margin-top: -40rpx;
+                margin-right: 25rpx;
+                text-decoration: underline;
+                font-size: 35rpx;
+            }
     }
 </style>

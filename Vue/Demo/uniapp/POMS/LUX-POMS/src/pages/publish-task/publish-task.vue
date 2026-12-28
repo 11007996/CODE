@@ -40,7 +40,7 @@
 					</view>
                     <view class="Exclude">
                         <text>排除：</text>
-                        <uni-data-select v-model="taskData.exclude_duringtime" :localdata="ExcludeData" @change="change"></uni-data-select>
+                        <uni-data-select v-model="taskData.exclude_duringtime" :localdata="ExcludeData"></uni-data-select>
                     </view>
 			</radio-group>
         </view>
@@ -79,7 +79,7 @@
 
         <view class="form" v-if="!ispublish">
             <button class="userBtn" type="primary"  @click="onPublish" :disabled="ispublish">发布</button>
-            <!-- <button v-if="!onlyRead" class="userBtn" @click="onCancel">取消</button> -->
+            <view class="userBtn-bottom"></view>
         </view>
     </view>
 </template>
@@ -117,18 +117,8 @@
 
     const ExcludeData = ref([
         // {"value": 1,"text": "8:00到20:00","disable": false},
-        // {"value": 2,"text": "周六到周日","disable": false},
-        // {"value": 3,"text": "周六和周日","disable": false},
-        // {"value": 4,"text": "周日7:00到周一7:00","disable": false},
-        // {"value": 5,"text": "20号到25号","disable": false},
-        // {"value": 6,"text": "1号和15号","disable": false},
-        // {"value": 7,"text": "20号8:00到25号20:00","disable": false}
     ])
-    function change()
-    {
-        console.log(taskData.value.exclude_duringtime)
-    }
-    
+     
 
     watch(taskData.value,(newVal,oldVal)=>{
       newVal.frequency_type==="once"?frequencyonce.value=true:frequencyonce.value=false
@@ -160,42 +150,42 @@
 
         try{
             const channel = instance.proxy.getOpenerEventChannel()
-        channel.on('sendData',async data=>{
-            if(data.up_task_id!==0 || data.up_task_id!==undefined)    //派生任务跳转的协助任务
-            {
-                taskData.value.up_task_id = data.up_task_id
-                taskData.value.title = data.title
-                taskData.value.content = data.content
-            }
+            channel.on('sendData',async data=>{
+                if(data.up_task_id!==0 || data.up_task_id!==undefined)    //派生任务跳转的协助任务
+                {
+                    taskData.value.up_task_id = data.up_task_id
+                    taskData.value.title = data.title
+                    taskData.value.content = data.content
+                }
 
-            if(data.main_task_id!==0 || data.main_task_id!==undefined)
-            {
-                const resTask = await GetMainTaskById(data.main_task_id)
-                if(resTask.data.status ===0)
+                if(data.main_task_id!==0 || data.main_task_id!==undefined)
                 {
-                    taskData.value.title = resTask.data.data[0].title
-                    taskData.value.tags = resTask.data.data[0].tags
-                    taskData.value.content = resTask.data.data[0].content
-                    taskData.value.start_time = resTask.data.data[0].start_time
-                    taskData.value.end_time = resTask.data.data[0].end_time
-                    taskData.value.importance = resTask.data.data[0].importance
-                    taskData.value.frequency_type = resTask.data.data[0].frequency_type
-                    taskData.value.frequency = resTask.data.data[0].frequency
-                    taskData.value.execute_type = resTask.data.data[0].execute_type
-                    taskData.value.execute = resTask.data.data[0].execute
-                    taskData.value.exclude_duringtime = resTask.data.data[0].exclude_duringtime
-                    ispublish.value = true
+                    const resTask = await GetMainTaskById(data.main_task_id)
+                    if(resTask.data.status ===0)
+                    {
+                        taskData.value.title = resTask.data.data[0].title
+                        taskData.value.tags = resTask.data.data[0].tags
+                        taskData.value.content = resTask.data.data[0].content
+                        taskData.value.start_time = resTask.data.data[0].start_time
+                        taskData.value.end_time = resTask.data.data[0].end_time
+                        taskData.value.importance = resTask.data.data[0].importance
+                        taskData.value.frequency_type = resTask.data.data[0].frequency_type
+                        taskData.value.frequency = resTask.data.data[0].frequency
+                        taskData.value.execute_type = resTask.data.data[0].execute_type
+                        taskData.value.execute = resTask.data.data[0].execute
+                        taskData.value.exclude_duringtime = resTask.data.data[0].exclude_duringtime
+                        ispublish.value = true
+                    }
+                    else
+                    {
+                        uni.showModal({
+                            title:"提示",
+                            content:res.data.msg,
+                            showCancel:false
+                        })
+                    }
                 }
-                else
-                {
-                    uni.showModal({
-                        title:"提示",
-                        content:res.data.msg,
-                        showCancel:false
-                    })
-                }
-            }
-        })
+            })
         }
         catch(err)
         {
@@ -205,8 +195,6 @@
                 showCancel:false
             })
         }
-
-        
     })
     function radioFrequencyChange(e)
     {
@@ -271,44 +259,54 @@
             })
             return;
         }
-        const res = await PublishTask(taskData.value)
-        if(res.data.status===0)
-        {
-            if(taskData.value.up_task_id===0)
+        try{
+            const res = await PublishTask(taskData.value)
+            if(res.data.status===0)
             {
-                taskData.value.length=0;
-                uni.reLaunch({
-                    url:'../../pages/workbenches/workbenches',
-                    success:function(){
-                        uni.showToast({
-                            title:"发布完成",
-                            icon:'success',
-                            duration:1000
-                        })
-                    }
-                })
+                if(taskData.value.up_task_id===0)
+                {
+                    taskData.value.length=0;
+                    uni.reLaunch({
+                        url:'../../pages/workbenches/workbenches',
+                        success:function(){
+                            uni.showToast({
+                                title:"发布完成",
+                                icon:'success',
+                                duration:1000
+                            })
+                        }
+                    })
+                }
+                else
+                {
+                    taskData.value.length=0;
+                    uni.redirectTo({
+                        url:'../../pages/index/index',
+                        success:function(){
+                            uni.showToast({
+                                title:"协助任务发布完成",
+                                icon:'success',
+                                duration:1000
+                            })
+                        }
+                    })
+                }
+
             }
             else
             {
-                taskData.value.length=0;
-                uni.redirectTo({
-                    url:'../../pages/index/index',
-                    success:function(){
-                        uni.showToast({
-                            title:"协助任务发布完成",
-                            icon:'success',
-                            duration:1000
-                        })
-                    }
+                uni.showModal({
+                    title:"提示",
+                    content:res.data.msg,
+                    showCancel:false
                 })
             }
-            
         }
-        else
+        catch(err)
         {
             uni.showModal({
                 title:"提示",
-                content:res.data.msg,
+                content:err,
                 showCancel:false
             })
         }
@@ -320,7 +318,7 @@
     .publish-task{
         margin: 25rpx;
         .form{
-            margin-bottom: 10rpx;
+            // margin-bottom: 30rpx;
             .topic{
                 margin: 20rpx;
                 color: $lux-primary;
@@ -355,6 +353,9 @@
                 margin-top: 50rpx;
                 margin-bottom: 10rpx;
             }
+            .userBtn-bottom{
+                height: 40rpx;
+            }
         }
         .form-execute{
             border-radius: 6rpx;
@@ -368,6 +369,5 @@
                 margin: 20rpx;
             }
         }
-        
     }
 </style>

@@ -2,7 +2,6 @@
     <view class="task-details">
         <view class="title">
             <text class="title-text">{{ taskInfo.title }}</text>
-            <!-- <text class="title-date">{{ taskInfo.end_time }}</text> -->
         </view>
         <view class="task-content">{{ taskInfo.content }}</view>
         <view class="info">
@@ -22,7 +21,7 @@
             </view>
             <view class="info-item">
                 <view class="info-title">流程状态:</view>
-                <view class="info-contend">{{taskStatus}}</view>
+                <view class="info-contend">{{transTaskStatus(taskInfo.status)}}</view>
             </view>
         </view>
         <view class="task-complete">
@@ -45,19 +44,20 @@
 
 <script setup>
     import {ref,reactive,computed,getCurrentInstance} from 'vue'
-    import {uploadTaskImgServer,CompleteDeriveTaskNoImg,RefuseTask} from '../../api/basedata'
+    import {uploadTaskImgServer,CompleteDeriveTaskNoImg,RefuseTask,transTaskStatus} from '../../api/basedata'
     import {CheckToken} from '../../api/base'
     import { onLoad } from '@dcloudio/uni-app';
     const ishowBtn = ref(true)
     const taskInfo=reactive({
-            "derive_task_id":0,
-            "title":"",
-            "content":"",
-            "end_time":"",
-            "emp_name":"",
-            "status":"",
-            "importance":0
-        })
+        "derive_task_id":0,
+        "title":"",
+        "content":"",
+        "end_time":"",
+        "emp_name":"",
+        "status":"",
+        "importance":0,
+        "status":""
+    })
     const pickerStyle = reactive({
         "height": "200rpx",
     	"width": "200rpx",
@@ -84,26 +84,9 @@
                 taskInfo.end_time = data.taskdata.end_time
                 taskInfo.emp_name = data.taskdata.emp_name
                 taskInfo.importance = data.taskdata.importance
+                taskInfo.status = data.taskdata.status
             }
         })
-    })
-
-    const taskStatus = computed(()=>{
-        switch(taskInfo.status)
-        {
-            case "Ongoing":
-                return "进行中";
-                break;
-            case "Complete":
-                return "已完成"
-                break;
-            case "Refuse":
-                return "拒绝执行"
-                break;
-            default:
-                return "其它"
-                break;
-        }
     })
 
     async function onCommit()
@@ -160,44 +143,38 @@
                       // 如果后端还需要其他参数，可以放在这里
                       derive_task_id: taskInfo.derive_task_id,
                       feedback:feedback.value
-                    },
-                    success(res){
-                        // console.log(res)
-                    },
-                    fail(res){
-                        // console.log(res)
                     }
                 })
             })
             try
             {
                 objImg.map(async (obj)=>{
-                        const res =await uploadTaskImgServer(obj)
-                        uni.hideLoading()
-                        if(res.data.status===0)
-                        {
-                            uni.showToast({
-                                title:"完成",
-                                icon:'success',
-                                duration:1000,
-                                success:function(){
-                                    uni.reLaunch({
-                                        url:'../../pages/index/index'
-                                    })
-                                }
-                            })
-                        }
-                        else
-                        {
-                            uni.showModal({
-                                title:"提示",
-                                content:res.data.msg,
-                                showCancel:false
-                            })
-                            return;
-                        }
-                    })
-                }
+                const res =await uploadTaskImgServer(obj)
+                    uni.hideLoading()
+                    if(res.data.status===0)
+                    {
+                        uni.showToast({
+                            title:"完成",
+                            icon:'success',
+                            duration:1000,
+                            success:function(){
+                                uni.reLaunch({
+                                    url:'../../pages/index/index'
+                                })
+                            }
+                        })
+                    }
+                    else
+                    {
+                        uni.showModal({
+                            title:"提示",
+                            content:res.data.msg,
+                            showCancel:false
+                        })
+                        return;
+                    }
+                })
+            }
             catch(err)
             {
                 uni.hideLoading()

@@ -46,16 +46,6 @@
     const popupImg = ref("")
     const popup = ref(null);
 
-    // const deriveTaskData = ref({
-    //     title:"TEST",
-    //     content:"TEST任务",
-    //     end_time:"2026-12-11",
-    //     complete_time:"2026-12-12",
-    //     down_task_id:0,
-    //     review:1,
-    //     imgPath:['/task-files/images/2612150852494/b9ec6b6b11e540f5a96126face6279ee.png',"/task-files/images/2612150852494/11111111.jpg"],
-    //     feedback:"完成任务"
-    // })
 
     const deriveTaskData = ref({
         title:"",

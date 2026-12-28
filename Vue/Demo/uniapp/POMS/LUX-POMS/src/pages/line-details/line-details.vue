@@ -140,17 +140,23 @@
     //获取班别
     async function GetShiftDetails()
     {
-        let shifts = await GetShiftOverview();
-        if(shifts.data.status===0)
-        {
-            for(var s of shifts.data.data[0])
+        try{
+            let shifts = await GetShiftOverview();
+            if(shifts.data.status===0)
             {
-                lineData.shift.push({"value": s.shiftid,"text": s.shiftName,"disable": false})
+                for(var s of shifts.data.data[0])
+                {
+                    lineData.shift.push({"value": s.shiftid,"text": s.shiftName,"disable": false})
+                }
+            }
+            else
+            {
+                showModal("提示",shifts.data.msg)
             }
         }
-        else
+        catch(err)
         {
-            showModal("提示",shifts.data.msg)
+            showModal("提示",err)
         }
     }
 
@@ -197,19 +203,15 @@
             }
             catch(err)
             {
-                uni.showToast({
-                    title: err,
-                    icon:'none',
-	                duration: 3000
-                });
+                showModal("提示",err);
             }
         }
         else if(openTyle.value==='Modify')
         {
             if (!lineFrom.value) return;
+            await lineFrom.value.validate()
             try
             {
-                await lineFrom.value.validate()
                 const res = await ModifyLine({
                     lineId:lineid.value,
                     lineName:lineData.linename,
@@ -237,11 +239,7 @@
             }
             catch(err)
             {
-                uni.showToast({
-                    title: err,
-                    icon:'none',
-	                duration: 3000
-                });
+                showModal("提示",err);
             }
         }
     }
@@ -277,6 +275,7 @@
         uni.showModal({
             title: title,
 	        content: message,
+            showCancel:false
         })
     }
 

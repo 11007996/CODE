@@ -59,10 +59,46 @@
     {
         if(conditionData=="")
         {
-            const res = await GetGroups()
+            try{
+                const res = await GetGroups(uni.getStorageSync('userId'))
+                if(res.data.status===0)
+                {
+                    groupData.value.length=0;
+                    res.data.data[0].map((e)=>{
+                        groupData.value.push(e)
+                    })
+                    return;
+                }
+                else
+                {
+                    uni.showToast({
+                        title:res.data.msg,
+                        icon:'fail',
+                        duration:1000
+                    })
+                    return;
+                }
+            }
+            catch(err)
+            {
+                uni.showModal({
+                    title:'提示',
+                    content:err,
+                    showCancel:false
+                })
+            }
+        }
+
+        try{
+            const res = await GetGroupByName({
+                condition:condition,
+                conditionData:conditionData,
+                emp_id:uni.getStorageSync('userId'),
+                funPage:'group'
+            })
             if(res.data.status===0)
             {
-                groupData.value.length=0;
+                groupData.value.length=0
                 res.data.data[0].map((e)=>{
                     groupData.value.push(e)
                 })
@@ -70,37 +106,22 @@
             }
             else
             {
-                uni.showToast({
-                    title:res.data.msg,
-                    icon:'fail',
-                    duration:1000
+                uni.showModal({
+                    title:"提示",
+                    content:res.data.msg,
+                    showCancel:false
                 })
                 return;
             }
         }
-
-        const res = await GetGroupByName({
-            condition:condition,
-            conditionData:conditionData,
-            emp_id:uni.getStorageSync('userId'),
-            funPage:'group'
-        })
-        if(res.data.status===0)
-        {
-            groupData.value.length=0
-            res.data.data[0].map((e)=>{
-                groupData.value.push(e)
-            })
-            return;
-        }
-        else
+        catch(err)
         {
             uni.showModal({
-                title:"提示",
-                content:res.data.msg,
-                showCancel:false
-            })
-            return;
+                    title:"提示",
+                    content:err,
+                    showCancel:false
+                })
+                return;
         }
     }
 
@@ -155,7 +176,9 @@
 
     function onNavigator()
     {
-        uni.navigateBack()
+        uni.reLaunch({
+			url:"../../pages/workbenches/workbenches",
+		})
     }
 </script>
 

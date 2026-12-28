@@ -47,7 +47,6 @@
     const addOrModify = ref("");
     const popupTitle = ref("");
     //所有的部门
-    //{"departId":10004,"departCode":"IT4","departName":"资讯开发部4","departEnabled":"Y"}
     const departData = reactive([])
     //要修改的部门
     const modifyDepart= reactive({
@@ -57,7 +56,7 @@
         "departEnabled":""
     })
     const authority = ref(1);  //权限大小
-    const modifyDepartIndex=ref(null)
+    let modifyDepartIndex=null
 
     onLoad(async ()=>{
         await CheckToken()
@@ -133,7 +132,7 @@
     }
     function onModify(e)
     {
-        modifyDepartIndex.value = e;
+        modifyDepartIndex = e;
         addOrModify.value = "Modify";
         popupTitle.value = "修改"
         modifyDepart.departId = departData[e].departId;
@@ -155,9 +154,9 @@
             })
             if(res.data.status===0)
             {
-                departData[modifyDepartIndex.value].departCode = e.departCode;
-                departData[modifyDepartIndex.value].departName = e.departName;
-                departData[modifyDepartIndex.value].departEnabled = e.departEnabled;
+                departData[modifyDepartIndex].departCode = e.departCode;
+                departData[modifyDepartIndex].departName = e.departName;
+                departData[modifyDepartIndex].departEnabled = e.departEnabled;
                 uni.showToast({
                     icon:'success',
 	                title: res.data.msg,

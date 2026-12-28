@@ -14,7 +14,9 @@
 import { ref, reactive, computed } from 'vue'
 import {GetMenu} from '../../api/basedata'
 import {onLoad} from '@dcloudio/uni-app'
+import {CheckToken} from '../../api/base'
 onLoad(async ()=>{
+    await CheckToken();
     const res = await GetMenu(uni.getStorageSync("userId"));
     if(res.data.status===0)
     {
@@ -122,11 +124,7 @@ const menuData= ref([]);
 //                 open: false,
 //                 children: [
 //                     { id: "1-1-1", title: '线别', page_name: 'line' },
-//                     { id: "1-1-2", title: '部门', page_name: 'department' },
-//                     { id: "1-1-3", title: '分组', page_name: 'usergroup' },
-//                     { id: "1-1-4", title: '角色', page_name: 'role' },
-//                     { id: "1-1-5", title: '模块管理', page_name: 'model' },
-//                     { id: "1-1-6", title: '员工', page_name: 'user' },
+//                     { id: "1-1-2", title: '部门', page_name: 'department' }
 //                 ]
 //             },
 //             {
@@ -149,12 +147,6 @@ const menuData= ref([]);
 //             { id: 2-2, title: '产品管理', page_name: '产品管理详情...' },
 //         ]
 //     },
-//     {
-//         id: 3,
-//         title: '设置',
-//         open: false,
-//         page_name: '设置页面内容'
-//     }
 // ])
 
 

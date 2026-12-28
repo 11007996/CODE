@@ -22,12 +22,10 @@
       <headline v-if="tasks.length>0" class="headline" :head="'任务列表'" :annex=tasks.length @onMore="showTask"></headline>
       <view class="task-contents">
         <scroll-view :scroll-top="scrollTop" scroll-y="true" class="task-scroll-Y">
-					<index-tasks v-for="item in tasks" class="task-contents-item" :key=item.id :derive_task_id="item.derive_task_id" :title=item.title :content=item.content :end_time=item.end_time :emp_name=item.emp_name :importance=item.importance :interval=item.interval></index-tasks>
+					<index-tasks v-for="item in tasks" class="task-contents-item" :key=item.id :derive_task_id="item.derive_task_id" :title=item.title :content=item.content :end_time=item.end_time :emp_name=item.emp_name :importance=item.importance :interval=item.interval :status=item.status></index-tasks>
 				</scroll-view>
       </view>
     </view>
-    <!-- <my-tabbar class="my-tabbar"></my-tabbar> -->
-
    </view>
 </template>
 
@@ -40,15 +38,13 @@ const popup = ref(null);
 
 const notices = ref(
   [
-    // {"notice_id":1,"notice":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
-    // {"notice_id":2,"notice":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件"},
+    // {"notice_id":1,"notice":""},
   ]
 );
 
 const tasks = ref(
   [
-    // {"derive_task_id":1,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","end_time":"2026-10-11 08:00:00","emp_name":"郭明辉","importance":3,"interval":2},
-    // {"derive_task_id":1,"title":"巡检","content":"你可能有很多次想要在一个组件的根元素上直接监听一个原生事件你可能有很多次想要在一个组件的根元素上直接监听一个原生事件","end_time":"2026-10-11 08:00:00","emp_name":"郭明辉","importance":3,"interval":2},
+    // {"derive_task_id":1,"title":"","content":"","end_time":"2026-10-11 08:00:00","emp_name":"","importance":3,"interval":2,"status":"Ongoing"},
   ]
 );
   onLoad(async ()=>{
@@ -56,37 +52,22 @@ const tasks = ref(
     const TokenRes = await CheckToken()
     if(TokenRes.data.status!==0) return 
 
-    try
-    {
-      const res =  await GetNotice()
-      if(res.data.status===0)
-      {
-        notices.value.length = 0;
-        res.data.data[0].map((item)=>{
-          notices.value.push(item)
-        })
-      }
-    } 
-    catch(err)
-    {
-      uni.showModal({
-        title:"提示",
-        content:err,
-        showCancel:false
-      })
-    }
+    refreshNotice()
     
     uni.startPullDownRefresh();
+    setTimeout(() => {
+      uni.stopPullDownRefresh();
+    }, 5000);
   })
 
     onPullDownRefresh(async ()=>{
       try
       {
+        refreshNotice()
         const res = await GetCurTaskByEmp(uni.getStorageSync('userId'))
-        uni.stopPullDownRefresh();
         if(res.data.status===0)
         {
-          if(res.data.data[0].length>0)
+          if(res.data.data.length>0)
           {
             tasks.value.length=0;
             res.data.data[0].map((e)=>{
@@ -102,6 +83,7 @@ const tasks = ref(
             showCancel:false
           })
         }
+        uni.stopPullDownRefresh();
       }
       catch(err)
       {
@@ -122,6 +104,29 @@ const tasks = ref(
     }
     return noticeStr;
   })
+
+  async function refreshNotice()
+  {
+    try
+    {
+      const res =  await GetNotice()
+      if(res.data.status===0)
+      {
+        notices.value.length = 0;
+        res.data.data[0].map((item)=>{
+          notices.value.push(item)
+        })
+      }
+    } 
+    catch(err)
+    {
+      uni.showModal({
+        title:"提示",
+        content:err,
+        showCancel:false
+      })
+    }
+  }
 
   function showNotice()
   {

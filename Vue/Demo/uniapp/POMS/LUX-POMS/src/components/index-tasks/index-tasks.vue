@@ -51,6 +51,11 @@ import { onLoad } from '@dcloudio/uni-app';
             type:String,
             default:null,
             required:true
+        },
+        status:{
+            type:String,
+            default:null,
+            required:true
         }
     })
 
@@ -83,7 +88,8 @@ import { onLoad } from '@dcloudio/uni-app';
                     importance:props.importance,
                     importance:props.importance,
                     interval:props.interval,
-                    emp_name:props.emp_name
+                    emp_name:props.emp_name,
+                    status:props.status
                 }})
   			}
 		})

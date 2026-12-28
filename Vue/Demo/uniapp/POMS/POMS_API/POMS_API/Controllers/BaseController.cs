@@ -239,7 +239,7 @@ namespace POMS_API.Controllers
 
             string hashpwd = _userService.GetHashPassword(changePwd.newPwd_a);
             BasicData.User userinfo = new BasicData.User();
-            string res = userinfo.changePwd(changePwd.empid, changePwd.empno, hashpwd);
+            string res = userinfo.changePwd(user.UserId, changePwd.empno, hashpwd);
             if(res.StartsWith("OK"))
             {
                 apiReturn.status = 0;

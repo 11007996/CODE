@@ -11,16 +11,6 @@
                     <text style="display: block;">{{item.emp_name}}</text>
 				</view>
 			</uni-grid-item>
-            <!-- <uni-grid-item>
-				<view class="grid-item-box" @click="onAddEmp">
-					<uni-icons type="plusempty" :size="30" color="#777" />
-				</view>
-			</uni-grid-item>
-            <uni-grid-item>
-				<view class="grid-item-box" @click="onDeleteEmp">
-					<uni-icons type="closeempty" :size="30" color="#777" />
-				</view>
-			</uni-grid-item> -->
 		</uni-grid>
     </view>
 </template>
@@ -36,12 +26,6 @@
     const group_id = ref(0)
     const empData = ref([
         // {group_id:1,emp_id:1,emp_name:"张三"},
-        // {group_id:1,emp_id:1,emp_name:"张三"},
-        // {group_id:1,emp_id:1,emp_name:"张三"},
-        // {group_id:1,emp_id:1,emp_name:"张三"},
-        // {group_id:1,emp_id:1,emp_name:"张三"},
-        // {group_id:1,emp_id:1,emp_name:"张三"},
-        // {group_id:1,emp_id:1,emp_name:"张三"}
     ])
 
     const instance = getCurrentInstance()
@@ -61,6 +45,13 @@
                 {
                     empData.value.length=0;
                     empData.value = res.data.data[0];
+                }
+                else{
+                    uni.showModal({
+                        title:'提示',
+                        content:uni.data.msg,
+                        showCancel:false
+                    })
                 }
             }
         })
@@ -108,7 +99,6 @@
 
     function onView(e)
 	{
-        // console.log(e)
 		uni.navigateTo({
 			url:"../../pages/user-details/user-details",
 			success: (res) => {
@@ -119,7 +109,10 @@
     
     function onNavigator()
     {
-        uni.navigateBack()
+        // uni.navigateBack()
+        uni.navigateTo({
+			url:"../../pages/group/group",
+		})
     }
 </script>
 

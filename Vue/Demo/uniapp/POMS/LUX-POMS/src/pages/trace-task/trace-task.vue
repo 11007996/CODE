@@ -31,8 +31,7 @@
     import {GetTraceMainTask} from '../../api/basedata'
     const queryTime = ref([])
     const taskList = ref([
-        // {task_id:1,title:"werhtyu",content:"srgre tjhrtsrgretsrgretjhrts rgretjhrretsrgretjhrtreretsrgretjhrtt",create_time:"2026-09-07",status:"Ongoing"},
-        // {task_id:2,title:"werhtyu",content:"srgret jhrt",create_time:"2026-09-08",status:"Suapend"},
+        // {task_id:1,title:"werhtyu",content:"srgret",create_time:"2026-09-07",status:"Ongoing"},
     ])
     
 
@@ -66,8 +65,6 @@
 
     async function onQuery()
     {
-        // console.log(queryTime.value) 
-        // return;
         try
         {
             const res =await GetTraceMainTask(uni.getStorageSync('userId'),queryTime.value)

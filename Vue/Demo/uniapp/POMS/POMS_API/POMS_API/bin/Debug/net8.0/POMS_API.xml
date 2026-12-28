@@ -475,6 +475,27 @@
             </summary>
             <returns></returns>
         </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetMyTask(System.Int32,System.Int32)">
+            <summary>
+            获取我的任务数量统计
+            </summary>
+            <param name="timeRange"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetMyPublish(System.Int32,System.Int32)">
+            <summary>
+            获取我的发布统计
+            </summary>
+            <param name="timeRange"></param>
+            <returns></returns>
+        </member>
+        <member name="M:POMS_API.Controllers.BasicDataController.GetUserCard(System.Int32)">
+            <summary>
+            获取员工信息卡
+            </summary>
+            <param name="empid"></param>
+            <returns></returns>
+        </member>
         <member name="M:POMS_API.Helper.CacheHelper.IsInCache(System.String)">
             <summary>
             判断是否在缓存中

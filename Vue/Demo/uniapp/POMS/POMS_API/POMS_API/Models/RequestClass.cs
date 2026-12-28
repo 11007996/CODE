@@ -38,7 +38,7 @@
         #region 修改密码
         public class ChangePwd
         {
-            public int empid { set;get; }
+            //public int empid { set;get; }
             public string empno { set; get; }
             public string oldPwd { set; get; }
             public string newPwd_a { set; get; }
@@ -84,6 +84,7 @@
             public string emp_name { set; get; }
             public int importance { set; get; }
             public double interval { set; get; }
+            public string status { set; get; }
         }
         #endregion
 
@@ -137,6 +138,37 @@
         }
         #endregion
 
-        
+        #region 我的任务
+        public class MyTask
+        {
+            public int mm { set; get; }
+            public int ww { set; get; }
+            public int dd { set; get; }
+            public string status { set; get; }
+            public int review { set; get; }
+        }
+        #endregion
+
+        #region 我的发布
+        public class MyPublish
+        {
+            public int mm { set; get; }
+            public int ww { set; get; }
+            public int dd { set; get; }
+            public string status { set; get; }
+            public int importance { set; get; }
+        }
+        #endregion
+
+        #region 员工信息卡
+        public class UserCard
+        {
+            public string emp_no { set; get; }
+            public string emp_name { set; get; }
+            public string depart_name { set; get; }
+            public string email { set; get; }
+            public string avatar { set; get; }
+        }
+        #endregion
     }
 }

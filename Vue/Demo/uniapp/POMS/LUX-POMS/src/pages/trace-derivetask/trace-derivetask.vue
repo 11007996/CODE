@@ -36,15 +36,9 @@
     const main_task_id = ref(0)
     const currentPage = ref(1)
     const pageSize = 15
-    // const queryTime = ref([Date.now()-24 * 3600 * 1000, Date.now()])
     const queryTime = ref([])
     const deriveTaskData = ref([
-        // {derive_task_id:0,emp_name:"张三",end_time:"2026-02-01 8:00:00",status:"Ongoing",down_task_id:1,""},
-        // {derive_task_id:1,emp_name:"李四",end_time:"2026-02-02 8:00:00",status:"Complete",down_task_id:0},
-        // {derive_task_id:2,emp_name:"李四",end_time:"2026-02-02 8:00:00",status:"Complete",down_task_id:0},
-        // {derive_task_id:3,emp_name:"李四",end_time:"2026-02-02 8:00:00",status:"Complete",down_task_id:0},
-        // {derive_task_id:4,emp_name:"李四",end_time:"2026-02-02 8:00:00",status:"Complete",down_task_id:0}
-
+        // {derive_task_id:0,emp_name:"张三",end_time:"2026-02-01 8:00:00",status:"Ongoing",down_task_id:1,""}
     ])
     const showDeriveTask = ref([])
     const instance = getCurrentInstance()

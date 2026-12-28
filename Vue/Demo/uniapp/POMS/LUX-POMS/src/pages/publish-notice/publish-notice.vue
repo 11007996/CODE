@@ -7,13 +7,17 @@
 </template>
 
 <script setup>
-    import {ref} from 'vue'
-    import {AddNotice} from '../../api/basedata'
+    import {ref} from 'vue';
+    import {AddNotice} from '../../api/basedata';
+    import { onLoad } from '@dcloudio/uni-app';
+    import {CheckToken} from '../../api/base';
     const noticeText = ref("")
+
+    onLoad(async ()=>{
+        await CheckToken();
+    })
     async function onAddNotice()
     {
-        // console.log(noticeText.value)
-        // return;
         try
         {
             const res =await AddNotice(noticeText.value,uni.getStorageSync('userId'))

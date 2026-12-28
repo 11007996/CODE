@@ -2,7 +2,7 @@
   <view class="login">
     <view class="logo">
       <view  class="icon iconfont icon-gongyesheji"></view>
-      <text class="titleHeader">生产操作管理系统</text>
+      <text class="titleHeader">任务管理系统</text>
     </view>
     <uni-forms class="loginFrom" ref="loginFrom" :model="loginData" :rules="rules">
       <uni-forms-item name="userNo" required label="账号">
@@ -117,9 +117,9 @@
 
     async function loginClick()
     {
-      if (!loginFrom.value) return
+      if(loginData.userNo=="" || loginData.password=="") return;
+      await loginFrom.value.validate()
         try{
-          await loginFrom.value.validate()
           const res = await login({
               UserNo: loginData.userNo,
               Password: loginData.password,
@@ -138,30 +138,25 @@
 					      uni.setStorageSync('userId', res.data.data[1].userId)
                 },
               });
-              // uni.setStorage({
-              //   key: 'userNo',
-              //   data: loginData.userNo,
-              // });
+
               if(res.data.msg.startsWith('1'))
               {
-                await uni.showToast({
-                  title:res.data.msg,
-                  icon:'success',
-                  duration:3000
+                uni.showModal({
+                  title:"提示",
+                  content:res.data.msg,
+                  showCancel:false,
+                  success:function(){
+                    uni.switchTab({
+                      url: '/pages/index/index',
+                    });
+                  }
                 })
               }
-              uni.switchTab({
-                    url: '/pages/index/index',
-                  });
-              // uni.setStorage({
-              //   key: 'userId',
-              //   data: res.data.data[1].userId,
-              //   success: async () => {
-              //   uni.switchTab({
-              //       url: '/pages/index/index',
-              //     });
-              //   }
-              // });
+              else{
+                uni.switchTab({
+                  url: '/pages/index/index',
+                });
+              }
             }
             else
             {
@@ -195,15 +190,13 @@
                 }
               })
             }
-            
           }
         }catch(err){
-          console.log('校验失败',err)
-          uni.showToast({
-            title: err,
-            icon:'none',
-	          duration: 3000
-          });
+          uni.showModal({
+            title:"提示",
+            content:err,
+            showCancel:false
+          })
         }
     }
 
@@ -229,7 +222,7 @@
         uni.showToast({
           title:empidRes.data.msg,
           icon:'fail',
-          duration:1000
+          duration:3000
         })
         return;
       }

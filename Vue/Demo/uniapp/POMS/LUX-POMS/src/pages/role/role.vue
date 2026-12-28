@@ -14,16 +14,34 @@
 
     onLoad(async ()=>{
         await CheckToken()
-        const res = await GetRoleAll();
-		if(res.data.status===0)
-		{
-			let roles = res.data.data[0]
-			roleData.length=0;
-			for(let i =0;i<roles.length;i++)
+		try{
+			const res = await GetRoleAll();
+			if(res.data.status===0)
 			{
-                roleData.value.push({role_id:roles[i].role_id,role:roles[i].role_name});
+				let roles = res.data.data[0]
+				roleData.length=0;
+				for(let i =0;i<roles.length;i++)
+				{
+        	        roleData.value.push({role_id:roles[i].role_id,role:roles[i].role_name});
+				}
+			}
+			else
+			{
+				uni.showToast({
+					title:res.data.msg,
+					duration:3000
+				})
 			}
 		}
+		catch(err)
+		{
+			uni.showModal({
+				title:"提示",
+				content:err,
+				showCancel:false
+			})
+		}
+        
     })
     async function onDeleteRole(roleid)
     {
@@ -62,9 +80,6 @@
     }
     async function onRoleInfo(roleid,rolename)
     {
-        // let a = [{title:1,item:[{id:123,name:"gdh"},{id:123,name:"gdh"}]},{title:1,item:[{id:123,name:"gdh"},{id:123,name:"gdh"}]}]
-        // console.log(a.length);
-
         uni.navigateTo({
 			url:"../../pages/role-setting/role-setting",
 			success: (res) => {

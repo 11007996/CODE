@@ -31,7 +31,7 @@
             </uni-forms-item>
             <!-- <view class="resetpwd" @click="onResetPwd()"><text>重置密码</text></view> -->
             <uni-forms-item class="btn">
-                <button  class="pwdBtn-center" type="primary" :loading="loading" @click="onConfirm">确定</button>
+                <button  class="pwdBtn-center" type="primary" @click="onConfirm">确定</button>
                 <button  class="pwdBtn-cancel" @click="onCancel">取消</button>
             </uni-forms-item>
         </uni-forms>
@@ -47,7 +47,7 @@
     import {reactive, ref,getCurrentInstance} from 'vue'
     import { onLoad } from '@dcloudio/uni-app';
     import {CheckToken,ChangePassword, ResetPwd} from '../../api/base'
-    const empno = ref("11007996")
+    const empno = ref("")
     let empid = 0;
     const pwdFrom = ref(null)
     const pwdData = reactive({
@@ -101,28 +101,29 @@
     })
     const instance = getCurrentInstance()
     onLoad(async ()=>{
+        // await CheckToken()
         const channel = instance.proxy.getOpenerEventChannel()
         channel.on('sendData', data=>{
-        if(data.empid)
-        {
-            empid = data.lineid;
-        }
-        if(data.empno)
-        {
-            empno.value = data.empno;
-        }
+            if(data.empid)
+            {
+                empid = data.lineid;
+            }
+            if(data.empno)
+            {
+                empno.value = data.empno;
+            }
         })
     })
 
     async function onConfirm()
     {
         if (!pwdFrom.value) return;
+        await pwdFrom.value.validate()
         try
         {
-            await pwdFrom.value.validate()
             const res = await ChangePassword({
-                empid:uni.getStorageSync('userId'),
-                empno:uni.getStorageSync('userNo'),
+                // empid:uni.getStorageSync('userId'),
+                empno:empno.value,
                 oldPwd:pwdData.oldPwd,
                 newPwd_a:pwdData.newPwd_a,
                 newPwd_b:pwdData.newPwd_b
@@ -150,13 +151,21 @@
         catch(err)
         {
             uni.showToast({
-                title: err,
+                title: err.data.title,
                 icon:'none',
 	            duration: 3000
             });
         }
 
     }
+
+    function onCancel()
+    {
+        pwdData.oldPwd = "";
+        pwdData.newPwd_a = "";
+        pwdData.newPwd_b = "";
+    }
+
     async function onResetPwd()
     {
         const res = await ResetPwd({
@@ -207,17 +216,14 @@
                 margin-left: -10rpx;
             }
             // position:relative;
-            .resetpwd{
-                color:red;
-                Text-align:right;
-                margin-top: -40rpx;
-                margin-right: 25rpx;
-                text-decoration: underline;
-                font-size: 35rpx;
-                // position: absolute;
-                // z-index: 99;
-                // bottom: 0;
-            }
+            // .resetpwd{
+            //     color:red;
+            //     Text-align:right;
+            //     margin-top: -40rpx;
+            //     margin-right: 25rpx;
+            //     text-decoration: underline;
+            //     font-size: 35rpx;
+            // }
         }
         
         .btn{

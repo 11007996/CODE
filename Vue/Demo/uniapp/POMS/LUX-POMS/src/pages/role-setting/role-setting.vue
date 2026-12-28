@@ -35,12 +35,7 @@
     //         {code:"1-2-3",name:"线体管理",level:2,useed:true},
     //         {code:"1-2-4",name:"线理",level:5,useed:true},
     //         {code:"1-2-5",name:"线体理",level:3,useed:true},
-    //     ]},
-    //     {title:"2",programs:[
-    //         {code:"2-2-3",name:"线体管理",level:2,useed:false},
-    //         {code:"2-2-4",name:"线理",level:5,useed:false},
-    //         {code:"2-2-5",name:"线体理",level:3,useed:false},
-    //     ]},
+    //     ]}
     // ])
     const RoleProgram = ref([])
     const RoleNullProgram = ref([])
@@ -48,12 +43,12 @@
     onLoad(async ()=>{
         await CheckToken()
         const channel = instance.proxy.getOpenerEventChannel()
-      channel.on('sendData', data=>{
-        if(data.roleid)
-        {
-            rawRoleid.value = data.roleid;
-            rawRolename.value = data.rolename;
-        }
+        channel.on('sendData', data=>{
+            if(data.roleid)
+            {
+                rawRoleid.value = data.roleid;
+                rawRolename.value = data.rolename;
+            }
         })
         const roleProgramRes = await GetRoleProgram(rawRoleid.value);   //所有已开通的权限模块
         if(roleProgramRes.data.status==0)
@@ -123,7 +118,6 @@
         let useed = modifyData.useed
         if(useed)
         {
-            
             //增加权限减少未开通的模块数组
             let roleDataIndex = roleNullData.value.findIndex(x=>x.title==title)
             let programD = roleNullData.value[roleDataIndex].programs
@@ -181,7 +175,6 @@
         {
             roleModifyData.value.push(modifyData)
         }
-
     }
 
     //提交修改
@@ -266,7 +259,6 @@
                 url:'../../pages/role/role'
             })
         }
-        
     }
 
 </script>

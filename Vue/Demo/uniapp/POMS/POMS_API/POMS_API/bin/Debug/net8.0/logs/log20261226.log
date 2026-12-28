@@ -1,0 +1,25 @@
+2026-12-26 09:03:22,423 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-26 09:03:22,664 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-26 09:03:22,831 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-26 09:03:22,833 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-26 09:03:22,835 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-26 12:19:37,718 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-26 12:19:37,903 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-26 12:19:38,050 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-26 12:19:38,054 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-26 12:19:38,056 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-26 12:21:06,111 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-26 12:21:06,277 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-26 12:21:06,448 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-26 12:21:06,451 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-26 12:21:06,453 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-26 15:41:16,383 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-26 15:41:16,587 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-26 15:41:16,785 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-26 15:41:16,789 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-26 15:41:16,793 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API
+2026-12-26 16:17:39,743 [1] WARN  Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware - The WebRootPath was not found: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API\wwwroot. Static files may be unavailable.
+2026-12-26 16:17:39,903 [1] INFO  Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5018
+2026-12-26 16:17:40,072 [1] INFO  Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-12-26 16:17:40,076 [1] INFO  Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-12-26 16:17:40,079 [1] INFO  Microsoft.Hosting.Lifetime - Content root path: D:\zzzzzzzz\CodeBlock\Vue\Demo\uniapp\POMS\POMS_API\POMS_API

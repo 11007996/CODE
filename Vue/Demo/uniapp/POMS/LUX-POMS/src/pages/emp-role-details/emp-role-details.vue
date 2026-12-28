@@ -47,16 +47,7 @@
             wiashProgramData(res.data.data[0],roleData)
         }
     })
-    
-    // function levelCN(level)
-    // {
-    //     if(level<=0) return "最低权限";
-    //     if(level===1) return "只读";
-    //     if(level===2) return "允许修改";
-    //     if(level===3) return "允许删除";
-    //     if(level===4) return "完全控制";
-    //     if(level>=5) return "最高权限";
-    // }
+
 
     //清洗数据,更新页面
     function wiashProgramData(data,showDada)

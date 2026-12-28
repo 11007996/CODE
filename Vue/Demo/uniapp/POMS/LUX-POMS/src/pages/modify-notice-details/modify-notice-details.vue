@@ -35,7 +35,7 @@
             {
                 uni.showToast({
                     title:res.data.msg,
-                    duration:2000
+                    duration:3000
                 })
             }
         }
@@ -58,8 +58,8 @@
             const res =await UpdateNotice(noticeText.value,noticeId.value,uni.getStorageSync('userId'))
             if(res.data.status===0)
             {
-                uni.reLaunch({
-                    url:'../../pages/modify-notice/modify-notice',
+                uni.navigateTo({
+                    url:'../../pages/workbenches/workbenches',
                     success:async function ()
                     {
                         uni.showToast({
@@ -87,7 +87,6 @@
                 showCancel:false
             })
         }
-
     }
 
     function onNavigator()

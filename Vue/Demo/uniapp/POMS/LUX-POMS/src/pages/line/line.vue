@@ -39,6 +39,11 @@ import { onLoad } from '@dcloudio/uni-app';
 		}
 		else
 		{
+			uni.showModal({
+				title:"提示",
+				content:resAuthority.data.msg,
+				showCancel:false
+			})
 			return;
 		}
 		const res = await GetLineAll({lineEnabled:"Y"});
@@ -55,6 +60,15 @@ import { onLoad } from '@dcloudio/uni-app';
 					"lineDesc":lines[i].lineDesc
 				}
 			}
+		}
+		else
+		{
+			uni.showModal({
+				title:"提示",
+				content:res.data.msg,
+				showCancel:false
+			})
+			return;
 		}
 
 	})
@@ -112,8 +126,6 @@ import { onLoad } from '@dcloudio/uni-app';
 				}
 			}
 		})
-		
-		
 	}
 
 	function onModify(e)
@@ -127,7 +139,7 @@ import { onLoad } from '@dcloudio/uni-app';
 				uni.showToast({
 					title: err,
                     icon:'none',
-	                duration: 3000
+	                duration: 2000
 				})
 			}
 		})

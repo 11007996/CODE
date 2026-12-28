@@ -67,7 +67,8 @@ namespace aa
                 Console.WriteLine(0);
             }*/
             // .ToString("YYMMDDMMMISS");
-            string a = DateTime.Now.ToString("yyMMddHHmmss");
+            string a = "12345678";
+            a = a.Substring(2);
             Console.WriteLine(a);
             
             

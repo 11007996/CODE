@@ -11,7 +11,6 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using static POMS_API.Models.BaseClass;
 using static POMS_API.Models.BasicData;
-using static POMS_API.Models.BasicData.Role;
 using static POMS_API.Models.RequestClass;
 
 namespace POMS_API.Controllers
@@ -603,7 +602,7 @@ namespace POMS_API.Controllers
             role.role_id = roleid;
             try
             {
-                List<RoleProgram> programs = role.GetRoleProgram();
+                List<BasicData.Role.RoleProgram> programs = role.GetRoleProgram();
                 if (programs.Count > 0)
                 {
                     apiReturn.status = 0;
@@ -637,7 +636,7 @@ namespace POMS_API.Controllers
             role.role_id = roleid;
             try
             {
-                List<RoleProgram> programs = role.GetRoleNullProgram();
+                List<BasicData.Role.RoleProgram> programs = role.GetRoleNullProgram();
                 if (programs.Count > 0)
                 {
                     apiReturn.status = 0;
@@ -1771,6 +1770,133 @@ namespace POMS_API.Controllers
             {
                 apiReturn.status = 212;
                 apiReturn.msg = "获取排除时间段失败";
+            }
+            return apiReturn;
+        }
+        #endregion
+
+        #region 获取我的任务数量统计
+        /// <summary>
+        /// 获取我的任务数量统计
+        /// </summary>
+        /// <param name="timeRange"></param>
+        /// <returns></returns>
+        [HttpGet("GetMyTask",Name= "GetMyTask")]
+        public APIReturn GetMyTask(int empid,int timeRange)
+        {
+            APIReturn apiReturn = new APIReturn();
+            try
+            {
+                List<RequestClass.MyTask> mytasks = new List<RequestClass.MyTask>();
+                string sSql = "select  TO_CHAR(END_TIME,'MM') MM,TO_CHAR(END_TIME,'WW') WW,TO_CHAR(END_TIME,'DD') DD,case STATUS when 'Ongoing' then '进行中' when 'Complete' then '完成' when 'Refuse' then '拒绝' end as status,NVL(REVIEW, 0) REVIEW from poms.sys_task_derive where emp_id=:empid and END_TIME>sysdate-:timeRange and END_TIME<sysdate";
+                var paras = new Dictionary<string, Object>();
+                paras.Add("empid", empid);
+                paras.Add("timeRange", timeRange);
+                DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                if (dt.Rows.Count > 0)
+                {
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        RequestClass.MyTask mytask = new RequestClass.MyTask();
+                        mytask.mm = int.Parse(dt.Rows[i][0].ToString());
+                        mytask.ww = int.Parse(dt.Rows[i][1].ToString());
+                        mytask.dd = int.Parse(dt.Rows[i][2].ToString());
+                        mytask.status = dt.Rows[i][3].ToString();
+                        mytask.review = int.Parse(dt.Rows[i][4].ToString());
+                        mytasks.Add(mytask);
+                    }
+                    apiReturn.status = 0;
+                    apiReturn.msg = "OK";
+                    apiReturn.data.Add(mytasks);
+                }
+                else
+                {
+                    apiReturn.status = 0;
+                    apiReturn.msg = "OK";
+                }
+                return apiReturn;
+            }
+            catch(Exception ex)
+            {
+                apiReturn.status = 217;
+                apiReturn.msg = ex.Message;
+                return apiReturn;
+            }
+        }
+        #endregion
+
+        #region 获取我的发布统计
+        /// <summary>
+        /// 获取我的发布统计
+        /// </summary>
+        /// <param name="timeRange"></param>
+        /// <returns></returns>
+        [HttpGet("GetMyPublish",Name = "GetMyPublish")]
+        public APIReturn GetMyPublish(int empid,int timeRange)
+        {
+            APIReturn apiReturn = new APIReturn();
+            try
+            {
+                List<RequestClass.MyPublish> mypublishs = new List<RequestClass.MyPublish>();
+                string sSql = "select TO_CHAR(CREATE_TIME,'MM') MM,TO_CHAR(CREATE_TIME,'WW') WW,TO_CHAR(CREATE_TIME,'DD') DD,case STATUS when 'Create' then '创建' when 'Ongoing' then '进行' when 'Complete' then '完成' when 'Suapend' then '暂停' when 'End' then '终止' end as status,NVL(IMPORTANCE, 0) IMPORTANCE from poms.sys_task where create_emp=:empid and CREATE_TIME>sysdate-:timeRange and CREATE_TIME<sysdate";
+                var paras = new Dictionary<string, Object>();
+                paras.Add("empid", empid);
+                paras.Add("timeRange", timeRange);
+                DataTable dt = DBhelper.mesdbhelper.ExecuteSQLList(sSql, paras).Tables[0];
+                if (dt.Rows.Count > 0)
+                {
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        RequestClass.MyPublish mypublish = new RequestClass.MyPublish();
+                        mypublish.mm = int.Parse(dt.Rows[i][0].ToString());
+                        mypublish.ww = int.Parse(dt.Rows[i][1].ToString());
+                        mypublish.dd = int.Parse(dt.Rows[i][2].ToString());
+                        mypublish.status = dt.Rows[i][3].ToString();
+                        mypublish.importance = int.Parse(dt.Rows[i][4].ToString());
+                        mypublishs.Add(mypublish);
+                    }
+                    apiReturn.status = 0;
+                    apiReturn.msg = "OK";
+                    apiReturn.data.Add(mypublishs);
+                }
+                else
+                {
+                    apiReturn.status = 0;
+                    apiReturn.msg = "OK";
+                }
+                return apiReturn;
+            }
+            catch (Exception ex)
+            {
+                apiReturn.status = 217;
+                apiReturn.msg = ex.Message;
+                return apiReturn;
+            }
+        }
+        #endregion
+
+        #region 获取员工信息卡
+        /// <summary>
+        /// 获取员工信息卡
+        /// </summary>
+        /// <param name="empid"></param>
+        /// <returns></returns>
+        [HttpGet("GetUserCard",Name = "GetUserCard")]
+        public APIReturn GetUserCard(int empid)
+        {
+            APIReturn apiReturn = new APIReturn();
+            BasicData.User user = new BasicData.User();
+            RequestClass.UserCard userCard = user.GetUserCard(empid);
+            if(userCard.emp_no.Equals(""))
+            {
+                apiReturn.status = 208;
+                apiReturn.msg = "无员工信息";
+            }
+            else
+            {
+                apiReturn.status = 0;
+                apiReturn.msg = "OK";
+                apiReturn.data.Add(userCard);
             }
             return apiReturn;
         }

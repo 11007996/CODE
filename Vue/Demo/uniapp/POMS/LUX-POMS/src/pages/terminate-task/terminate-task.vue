@@ -1,5 +1,6 @@
 <template>
     <view class="terminate-task">
+        <view class="notask" v-if="taskList.length===0">-- 无任务 --</view>
         <uni-swipe-action>
             <uni-swipe-action-item class="swipe-item" v-for="item in taskList" :key="item.task_id">
                 <view class="taskList-item">
@@ -27,17 +28,20 @@
     import {GetTerminateTask,SuapendTask,EnableTask,EndTask} from '../../api/basedata'
     import { onLoad } from '@dcloudio/uni-app';
     const taskList = ref([
-        {task_id:1,title:"werhtyu",content:"srgre tjhrtsrgretjhrtsrgretjhrtsrgretjhrtsrgretjhrtsrgretjhrtsrgretjhrt",create_time:"2026-09-07",status:"Ongoing",frequencyType:"hour"},
-        {task_id:1,title:"werhtyu",content:"srgretjhrt",create_time:"2026-09-08",status:"Suapend",frequencyType:"once"},
+        // {task_id:1,title:"werhtyu",content:"srgre",create_time:"2026-09-07",status:"Ongoing",frequencyType:"hour"}
     ])
     onLoad(async ()=>{
         await CheckToken()
         try{
             const res = await GetTerminateTask(uni.getStorageSync('userId'))
-            if(res.data.status ===0)
+            if(res.data.status ===0 && res.data.data.length>0)
             {
                 taskList.value.length =0;
                 taskList.value = res.data.data[0];
+            }
+            else if(res.data.status ===0)
+            {
+                taskList.value.length =0;
             }
             else
             {
@@ -74,7 +78,6 @@
                         taskList.value[idx].status="Suapend"
                     }
                 })
-
             }
             else
             {
@@ -111,7 +114,6 @@
                         taskList.value[idx].status="Ongoing"
                     }
                 })
-
             }
             else
             {
@@ -148,7 +150,6 @@
                         taskList.value.splice(taskList.value.findIndex((x)=>x.task_id===taskid),1)
                     }
                 })
-
             }
             else
             {
@@ -226,6 +227,13 @@
         }
         .swipe-item:first-child{
             border-top: 1px solid $background-black-3;
+        }
+        .notask{
+            color: #ccc;
+            font-size: 30rpx;
+            display: flex;
+            justify-content: center;
+            margin-top: 300rpx;
         }
     }
 </style>

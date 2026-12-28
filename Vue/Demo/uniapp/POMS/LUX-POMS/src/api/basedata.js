@@ -282,7 +282,7 @@ export function transTaskStatus(status)
       return '创建'
       break
     case 'Ongoing':
-      return '进行中'
+      return '进行'
       break
     case 'Complete':
       return '完成'
@@ -294,7 +294,7 @@ export function transTaskStatus(status)
       return '终止'
       break
     case 'Refuse':
-      return '拒绝执行'
+      return '拒绝'
       break
     default:
         return '其它'
@@ -674,3 +674,36 @@ export function ReviewDeriveTask(taskid,review)
     });
 }
 
+
+
+
+
+//获取我的任务数量统计
+export function GetMyTask(empid,timeRange)
+{
+    return http({
+      url: "/api/BasicData/GetMyTask?empid="+empid+"&timeRange=" + timeRange,
+      method: 'GET'
+    });
+}
+
+
+
+//获取我的发布数量统计
+export function GetMyPublish(empid,timeRange)
+{
+    return http({
+      url: "/api/BasicData/GetMyPublish?empid="+empid+"&timeRange=" + timeRange,
+      method: 'GET'
+    });
+}
+
+
+//获取员工信息卡
+export function GetUserCard(empid)
+{
+    return http({
+      url: "/api/BasicData/GetUserCard?empid=" + empid,
+      method: 'GET'
+    });
+}

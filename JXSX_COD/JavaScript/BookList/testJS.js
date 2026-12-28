@@ -143,7 +143,7 @@ console.log(stringIterator.next());*/
 /*let message = "abcde";
 console.log([...message]);*/
 
-
+//替换字符串
 /*let text = "cat, bat, sat, fat";
 let result = text.replace("at", "ond");
 console.log(result); // "cond, bat, sat, fat"
