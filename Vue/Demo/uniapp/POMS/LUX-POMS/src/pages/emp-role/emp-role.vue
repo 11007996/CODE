@@ -1,7 +1,7 @@
 <template>
     <view class="emp-role">
         <view class="query-tab">
-            <uni-data-select class="querycondition" v-model="condition" :localdata="queryitem" hideRight="true" mode="none"></uni-data-select>
+            <view class="querycondition"><uni-data-select  v-model="condition" :localdata="queryitem" hideRight="true" mode="none"></uni-data-select></view>
             <input class="queryinput" focus v-model="conditionData" @blur="onGetRole(condition,conditionData)"/>
             <view class="query-btn" @click="onGetRole(condition,conditionData)">
                 <uni-icons type="search" color="white" size="30"></uni-icons>
@@ -10,7 +10,7 @@
 
 		<uni-grid class="emp-role-grid" :column="4" :highlight="false"  :showBorder=false>
 			<uni-grid-item v-for="(item, index) in dataList" :index="index" :key="item.roleid" @click="onNavigator(item.role_id)">
-                 <uni-icons v-if="!isDelete" class="grid-item-badge"  type="closeempty" size="15" color="white" @click.stop="onDeleteRole(item.role_id,item.emp_id)"></uni-icons>
+                 <uni-icons v-if="!isDelete" class="grid-item-badge"  type="closeempty" size="20" color="white" @click.stop="onDeleteRole(item.role_id,item.emp_id)"></uni-icons>
                 <view class="grid-item-box">
 				    <uni-icons type="auth" :size="30" color="#777"/>
 				    <view class="text">{{item.role_name}}</view>
@@ -269,24 +269,33 @@
             // overflow: hidden;
             display: flex;
             align-items: center;
-            justify-content: center;
-            width: 100%;
-            height:70rpx;
+            // justify-content: space-between;
+            width: 700rpx;
+            height:60rpx;
+			position: relative;
             .querycondition{
                 border:none;
+				width: 100rpx;
+				height: 60rpx;
+				display: flex;
+				align-items: center;
+				justify-content: center;
             }
             .queryinput{
                 height:100%;
+				flex:1;
             }
             .query-btn{
                 background:$lux-primary-l;
-                height:70rpx;
+                height:60rpx;
                 width:100rpx;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 color:$background-black-1;
                 border-radius:0rpx 10rpx 10rpx 0rpx;
+				position: absolute;
+				right: 0rpx;
             }
         }
         .emp-role-grid{
@@ -311,7 +320,6 @@
                 border-radius: 20rpx;
             }
             .drawer{
-                // height:90vh;
                 .scroll-view-box{
                     margin-top: 100rpx;
                     margin-bottom: 100rpx;

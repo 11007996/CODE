@@ -1,6 +1,7 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title="'线别设置'" :iconsize="23"  @onNavigator="onCancel">
+    </custom-nav-bar>
     <view class="line-details">
-        <uni-nav-bar left-icon="left" title="线别设置"  @clickLeft="onCancel"/>
         <uni-forms class="lineFrom" ref="lineFrom" :modelValue="lineData" :rules="rules">
             <uni-forms-item name="linename" required label="线体">
                 <uni-easyinput
@@ -283,21 +284,25 @@
 
 <style lang="scss" scoped>
     .line-details{
-
+		margin: 25rpx;
+		height:100vh;
         .lineFrom{
-            margin:50rpx 25rpx 25rpx 50rpx;
+            margin:50rpx 0rpx 25rpx 50rpx;
             .inputControl{
-                margin-left: -50rpx;
+                margin-left: -30rpx;
                 display: flex;
                 justify-content: center;
                 align-items: center;
             }
             .btn{
                 margin-top:50rpx;
+				// display: inline-flex;
+				// justify-content: space-around;
+				// align-items: center;
                 .lineBtn{
-                    width: 50%;
-                    display:inline-flex;
-                    justify-content: center;
+                    width: 48%;
+                    display:inline-block;
+                    justify-content: space-around;
                     align-items: center;
                 }
             }

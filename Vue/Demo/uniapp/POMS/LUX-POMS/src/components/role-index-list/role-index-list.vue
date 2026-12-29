@@ -29,8 +29,10 @@
     .role-index-list{
         .text-title{
             background-color: $background-black-3;
-            height: 50rpx;
+            height: 40rpx;
             padding-left:30rpx;
+			display: flex;
+			align-items: center;
         }
     }
 </style>

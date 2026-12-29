@@ -1,6 +1,6 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title=titlename :iconsize="23"  @onNavigator="onCancel"></custom-nav-bar>
     <view class="user-details">
-        <uni-nav-bar left-icon="left" :title=titlename  @clickLeft="onCancel"/>
         <uni-forms class="userFrom" ref="userFrom" :modelValue="userData" :rules="rules">
             <uni-forms-item name="emp_no" required label="工号">
                 <uni-easyinput
@@ -108,18 +108,25 @@
       ]}
     })
 
-    const instance = getCurrentInstance()
-    onLoad(async ()=>{
+    // const instance = getCurrentInstance()
+    onLoad(async (data)=>{
       await CheckToken();
-      const channel = instance.proxy.getOpenerEventChannel()
-      channel.on('sendData', data=>{
+      
+    //   const channel = instance.proxy.getOpenerEventChannel()
+    //   channel.on('sendData', data=>{
+    //     if(data.empid!==0)
+    //     {
+    //         empid.value = data.empid;
+    //         console.log(empid.value)
+    //     }
+    //     openTyle.value = data.opentyle;
+    //     })
         if(data.empid!==0)
         {
             empid.value = data.empid;
             console.log(empid.value)
         }
         openTyle.value = data.opentyle;
-        })
         
         const departRes =await GetDepartAll('Y')
         if(departRes.data.status===0)
@@ -325,6 +332,7 @@
 
 <style lang="scss" scoped>
     .user-details{
+		margin: 25rpx;
         .userFrom{
             margin: 25rpx;
             .btn{
@@ -338,12 +346,12 @@
             }
         }
         .resetpwd{
-                color:red;
-                Text-align:right;
-                margin-top: -40rpx;
-                margin-right: 25rpx;
-                text-decoration: underline;
-                font-size: 35rpx;
-            }
+            color:red;
+            Text-align:right;
+            margin-top: -20rpx;
+            margin-right: 25rpx;
+            text-decoration: underline;
+            font-size: 35rpx;
+        }
     }
 </style>

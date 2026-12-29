@@ -1,7 +1,10 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title="'修改公告'" :iconsize="23"  @onNavigator="onNavigator">
+        <template v-if="noticeText!==''" v-slot:right>
+            <uni-icons type="checkmarkempty" size="23"  @click="onModifyNotice"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="modify-notice-details">
-        <uni-nav-bar v-if="noticeText!==''" left-icon="left" right-icon="checkmarkempty" title="发布公告" @clickRight="onModifyNotice" @clickLeft="onNavigator"/>
-        <uni-nav-bar v-else left-icon="left" title="发布公告" @clickRight="onModifyNotice" @clickLeft="onNavigator"/>
         <textarea class="input-text" v-model=noticeText maxlength="200"></textarea>
     </view>
 </template>
@@ -15,13 +18,12 @@
     const noticeText = ref("")
 
     const instance = getCurrentInstance()
-    onLoad(async ()=>{
+    onLoad(async (data)=>{
         await CheckToken()
-        const channel = instance.proxy.getOpenerEventChannel()
-        channel.on('sendData',async data=>{
-            if(data.notice_id===0) return;
-            noticeId.value = data.notice_id
-        })
+
+		if(data.notice_id===0) return;
+		noticeId.value = data.notice_id
+
         try{
             const res =await GetNoticeById(noticeId.value)
             if(res.data.status===0)
@@ -58,17 +60,17 @@
             const res =await UpdateNotice(noticeText.value,noticeId.value,uni.getStorageSync('userId'))
             if(res.data.status===0)
             {
-                uni.navigateTo({
-                    url:'../../pages/workbenches/workbenches',
-                    success:async function ()
-                    {
-                        uni.showToast({
-                            title:"修改OK",
-                            icon:'success',
-                            duration:1000
-                        })
-                    }
+                uni.showToast({
+                    title:"修改OK",
+                    icon:'success',
+                    duration:1000
                 })
+
+                setTimeout(() => {
+                    uni.navigateTo({
+                        url:'../../pages/modify-notice/modify-notice'
+                    })
+                }, 1000);
             }
             else
             {

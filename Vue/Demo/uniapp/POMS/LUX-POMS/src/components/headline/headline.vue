@@ -1,6 +1,6 @@
 <template>
     <view class="headline">
-        <text>{{ props.head }}</text>
+        <text>{{ props.head }}<uni-icons type="notification" size="20"></uni-icons></text>
         <text class="more" @click="getMore">{{ props.annex }}</text>
     </view>
     <view>
@@ -43,6 +43,7 @@ function getMore()
         padding: 0 25rpx;
         box-sizing: border-box;
         color: $lux-primary-d;
+		font-size: 1rem;
         .more{
             text-decoration: underline;
             text-underline-offset: 3px;

@@ -6,12 +6,11 @@ let showToast = true
 // 添加请求拦截
 uni.addInterceptor('request', {
   invoke(req) {
-
 	  let BASE_URL=''
 	  if(process.env.NODE_ENV === 'development') {
 		  // #ifdef APP-PLUS
 			if(req.url.startsWith('/api')) {
-				BASE_URL = apiurl;
+				BASE_URL = 'http://10.0.2.2:5018';
 			}
 		  // #endif
 		  // #ifdef H5
@@ -19,12 +18,10 @@ uni.addInterceptor('request', {
 		  // #endif
 	  } else {
 		  if(req.url.startsWith('/api')) {
-		  		 BASE_URL = apiurl;
+		  		 BASE_URL = 'http://10.0.2.2:5018';
 		  }
 	  }
 	  req.url = BASE_URL + req.url;
-
-  //  console.log(req)
   },
   success(res) {
     if (!res || !res?.data) {

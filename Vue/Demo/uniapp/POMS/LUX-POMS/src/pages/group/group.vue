@@ -1,9 +1,13 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title="'群组导航'" :iconsize="23"  @onNavigator="onNavigator">
+        <template v-slot:right>
+            <uni-icons type="plus" size="23"  @click="onAddGroup"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="group">
-        <uni-nav-bar left-icon="left" right-icon="plus" title="群组" @clickRight="onAddGroup" @clickLeft="onNavigator"/>
         <view class="query-tab">
-            <uni-data-select class="querycondition" v-model="condition" :localdata="queryitem" hideRight="true" mode="none"></uni-data-select>
-            <input class="queryinput" focus v-model="conditionData" @blur="onGetGroupByName(condition,conditionData)"/>
+            <view class="querycondition"><uni-data-select  v-model="condition" :localdata="queryitem" hideRight="true" mode="none"></uni-data-select></view>
+			<input class="queryinput" focus v-model="conditionData" @blur="onGetGroupByName(condition,conditionData)"/>
             <view class="query-btn" @click="onGetGroupByName(condition,conditionData)">
                 <uni-icons type="search" color="white" size="30"></uni-icons>
             </view>
@@ -186,32 +190,41 @@
 @import '@/static/style/base-style.scss';
     .group{
         margin:25rpx;
-        .query-tab{
-            border:1px solid $lux-primary-l;
-            border-radius: 10rpx;
-            // overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height:70rpx;
-            .querycondition{
-                border:none;
-            }
-            .queryinput{
-                height:100%;
-            }
-            .query-btn{
-                background:$lux-primary-l;
-                height:70rpx;
-                width:100rpx;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color:$background-black-1;
-                border-radius:0rpx 10rpx 10rpx 0rpx;
-            }
-        }
+		.query-tab{
+		    border:1px solid $lux-primary-l;
+		    border-radius: 10rpx;
+		    // overflow: hidden;
+		    display: flex;
+		    align-items: center;
+		    // justify-content: space-between;
+		    width: 700rpx;
+		    height:60rpx;
+			position: relative;
+		    .querycondition{
+		        border:none;
+				width: 150rpx;
+				height: 60rpx;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+		    }
+		    .queryinput{
+		        height:100%;
+				flex:1;
+		    }
+		    .query-btn{
+		        background:$lux-primary-l;
+		        height:60rpx;
+		        width:100rpx;
+		        display: flex;
+		        align-items: center;
+		        justify-content: center;
+		        color:$background-black-1;
+		        border-radius:0rpx 10rpx 10rpx 0rpx;
+				position: absolute;
+				right: 0rpx;
+		    }
+		}
         .groupView{
             margin-top: 20rpx;
             border-radius: 10rpx;

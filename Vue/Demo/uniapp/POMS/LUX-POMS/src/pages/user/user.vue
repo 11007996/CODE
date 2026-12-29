@@ -1,7 +1,10 @@
 <template>
+	<custom-nav-bar class="nav-bar" :title="'用户管理'" :iconsize="23"  @onNavigator="onNavigator">
+        <template v-slot:right>
+            <uni-icons type="plus" size="23"  @click="onAddUser"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="user">
-        <uni-nav-bar left-icon="left" right-icon="plus" title="用户管理" @clickRight="onAddUser" @clickLeft="onNavigator"/>
-
         <view class="query-tab">
             <uni-data-select class="querycondition" v-model="condition" :localdata="queryitem" hideRight="true" mode="none" @change="change"></uni-data-select>
             <input class="queryinput" focus v-model="conditionData" />
@@ -89,28 +92,19 @@ import {onLoad} from '@dcloudio/uni-app'
     function onAddUser()
 	{
 		uni.navigateTo({
-			url:"../../pages/user-details/user-details",
-			success: (res) => {
-    			res.eventChannel.emit('sendData', { opentyle: 'Add' })
-  			}
+			url:"../../pages/user-details/user-details?opentyle=Add"
 		})
 	}
 	function onView(e)
 	{
 		uni.navigateTo({
-			url:"../../pages/user-details/user-details",
-			success: (res) => {
-    			res.eventChannel.emit('sendData', {empid:e, opentyle: 'View' })
-  			}
+			url:"../../pages/user-details/user-details?empid=" + e + "&opentyle=View"
 		})
 	}
     function onModify(e)
     {
         uni.navigateTo({
-			url:"../../pages/user-details/user-details",
-			success: (res) => {
-    			res.eventChannel.emit('sendData', {empid:e, opentyle: 'Modify' })
-  			},
+			url:"../../pages/user-details/user-details?empid=" + e + "&opentyle=Modify",
 			fail(err){
 				uni.showToast({
 					title: err,
@@ -165,12 +159,12 @@ import {onLoad} from '@dcloudio/uni-app'
         .query-tab{
             border:1px solid $lux-primary-l;
             border-radius: 10rpx;
-            // overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             width: 100%;
-            height:70rpx;
+            height:60rpx;
+			margin-top: 10rpx;
             .querycondition{
                 border:none;
             }
@@ -179,7 +173,7 @@ import {onLoad} from '@dcloudio/uni-app'
             }
             .query-btn{
                 background:$lux-primary-l;
-                height:70rpx;
+                height:60rpx;
                 width:100rpx;
                 display: flex;
                 align-items: center;

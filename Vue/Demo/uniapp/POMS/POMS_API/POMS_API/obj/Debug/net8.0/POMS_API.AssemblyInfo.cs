@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("POMS_API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+166e9f6bdc27dbe5c5fbf7eeae40bd319ddbae13")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54eb36dd34ee82c063f394e8d3ee4925e624ffa9")]
 [assembly: System.Reflection.AssemblyProductAttribute("POMS_API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("POMS_API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

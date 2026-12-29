@@ -19,9 +19,9 @@
     </view>
     </view>
     <view class="task">
-      <headline v-if="tasks.length>0" class="headline" :head="'任务列表'" :annex=tasks.length @onMore="showTask"></headline>
+      <headline v-if="tasks.length>0" class="headline" :head="'任务列表'" :annex=tasks.length></headline>
       <view class="task-contents">
-        <scroll-view :scroll-top="scrollTop" scroll-y="true" class="task-scroll-Y">
+        <scroll-view scroll-y="true" class="task-scroll-Y">
 					<index-tasks v-for="item in tasks" class="task-contents-item" :key=item.id :derive_task_id="item.derive_task_id" :title=item.title :content=item.content :end_time=item.end_time :emp_name=item.emp_name :importance=item.importance :interval=item.interval :status=item.status></index-tasks>
 				</scroll-view>
       </view>

@@ -12,7 +12,11 @@
 			"style": {
 				"navigationBarTitleText": "登陆",
 				"enablePullDownRefresh": false,
-				"navigationStyle":"custom"
+				"navigationStyle":"custom",
+				"disableScroll": true,
+    			"app-plus": {
+    			  "bounce": "none"
+    			}
 			}
 		},
 		{
@@ -96,7 +100,11 @@
 			"style": {
 				"navigationBarTitleText": "线别设置",
 				"enablePullDownRefresh": false,
-				"navigationStyle":"custom"
+				"navigationStyle":"custom",
+				"disableScroll": true,
+				"app-plus": {
+				  "bounce": "none"
+				}
 			}
 		},
 		{
@@ -208,7 +216,7 @@
 		"selectedColor": "#366bb3",
 		"borderStyle": "black",
 		"backgroundColor": "#ffffff",
-		"fontSize":"30rpx",
+		"fontSize":"15px",
 		"list": [{
 			"pagePath": "pages/index/index",
 			"text": "首页"

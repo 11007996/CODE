@@ -1,10 +1,12 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title=group_name :iconsize="23"  @onNavigator="onNavigator"/>
+    <!-- </custom-nav-bar> -->
     <view class="group-details-modify">
         <!-- <uni-nav-bar left-icon="left" right-icon="plus" :title=group_name @clickRight="onAddGroup" @clickLeft="onNavigator"/> -->
-        <uni-nav-bar left-icon="left"  :title=group_name  @clickLeft="onNavigator"/>
+        <!-- <uni-nav-bar left-icon="left"  :title=group_name  @clickLeft="onNavigator"/> -->
         <view class="query-tab">
-            <uni-data-select class="querycondition" v-model="condition" :localdata="queryitem" hideRight="true" mode="none"></uni-data-select>
-            <input class="queryinput" focus v-model="conditionData" @focus="onClearQueryEmp"/>
+            <view class="querycondition"><uni-data-select  v-model="condition" :localdata="queryitem" hideRight="true" mode="none"></uni-data-select></view>
+			<input class="queryinput" focus v-model="conditionData" @focus="onClearQueryEmp"/>
             <view class="query-btn" @click="onGetGroupEmp(condition,conditionData)" @tap="showPopup = true">
                 <uni-icons type="search" color="white" size="30"></uni-icons>
             </view>
@@ -48,12 +50,6 @@
 
     const empData = ref([
         // {group_id:1,emp_id:1,emp_name:"张三"},
-        // {group_id:1,emp_id:2,emp_name:"张三"},
-        // {group_id:1,emp_id:3,emp_name:"张三"},
-        // {group_id:1,emp_id:4,emp_name:"张三"},
-        // {group_id:1,emp_id:5,emp_name:"张三"},
-        // {group_id:1,emp_id:6,emp_name:"张三"},
-        // {group_id:1,emp_id:7,emp_name:"张三"}
     ])
 
     const showPopup = ref(false)
@@ -165,32 +161,41 @@
 @import '@/static/style/base-style.scss';
     .group-details-modify{
         margin:25rpx;
-        .query-tab{
-            border:1px solid $lux-primary-l;
-            border-radius: 10rpx;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height:70rpx;
-            
-            .querycondition{
-                border:none;
-            }
-            .queryinput{
-                height:100%;
-            }
-            .query-btn{
-                background:$lux-primary-l;
-                height:70rpx;
-                width:100rpx;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color:$background-black-1;
-                border-radius:0rpx 10rpx 10rpx 0rpx;
-            }
-        }
+		.query-tab{
+		    border:1px solid $lux-primary-l;
+		    border-radius: 10rpx;
+		    // overflow: hidden;
+		    display: flex;
+		    align-items: center;
+		    // justify-content: space-between;
+		    width: 700rpx;
+		    height:60rpx;
+			position: relative;
+		    .querycondition{
+		        border:none;
+				width: 100rpx;
+				height: 60rpx;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+		    }
+		    .queryinput{
+		        height:100%;
+				flex:1;
+		    }
+		    .query-btn{
+		        background:$lux-primary-l;
+		        height:60rpx;
+		        width:100rpx;
+		        display: flex;
+		        align-items: center;
+		        justify-content: center;
+		        color:$background-black-1;
+		        border-radius:0rpx 10rpx 10rpx 0rpx;
+				position: absolute;
+				right: 0rpx;
+		    }
+		}
 
         .query-emp{
             border: 1px solid $background-black-4;

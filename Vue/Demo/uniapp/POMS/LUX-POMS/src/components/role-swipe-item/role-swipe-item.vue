@@ -31,16 +31,17 @@
 <style lang="scss" scoped>
 @import '@/static/style/base-style.scss';
     .role-swipe-item{
-        height:100rpx;
+        height:80rpx;
         background-color: $background-black-1;
         border-bottom: 1px solid white;
+		font-size: 1rem;
         .swipe-text{
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-left: 60rpx;
+            margin-left: 30rpx;
             margin-right: 100rpx;
-            height:100rpx;
+            height:80rpx;
             .role-level{
                 color:$background-black-5;
             }
@@ -52,6 +53,7 @@
             display:flex;
             align-items: center;
             justify-content: center;
+			margin-right: 1rpx;
         }
     }
 </style>

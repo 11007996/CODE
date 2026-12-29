@@ -1,9 +1,10 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title=group_name :iconsize="23"  @onNavigator="onNavigator">
+        <template v-slot:right>
+            <uni-icons type="more-filled" size="23"  @click="onModifyGroupEmp"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="group-details">
-        <uni-nav-bar left-icon="left" :title=group_name @clickRight="onModifyGroupEmp" @clickLeft="onNavigator">
-            <template v-slot:right><uni-icons class="more-filled-icons" type="more-filled" color="black" size="25"></uni-icons></template>
-        </uni-nav-bar>
-
         <uni-grid class="empList" :column="4" :highlight="false"  :showBorder=false>
 			<uni-grid-item v-for="(item) in empData" :key="item.emp_id">
                 <view class="grid-item-box"  @click=onView(item.emp_id)>
@@ -100,10 +101,10 @@
     function onView(e)
 	{
 		uni.navigateTo({
-			url:"../../pages/user-details/user-details",
-			success: (res) => {
-    			res.eventChannel.emit('sendData', {empid:e, opentyle: 'View' })
-  			}
+			url:"../../pages/user-details/user-details?empid="+e+"&opentyle=View"
+			// success: (res) => {
+   //  			res.eventChannel.emit('sendData', {empid:e, opentyle: 'View' })
+  	// 		}
 		})
 	}
     

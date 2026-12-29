@@ -1,6 +1,11 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title="'部门'" :iconsize="23"  @onNavigator="onNavigator">
+        <template v-slot:right>
+            <uni-icons type="plus" size="23"  @click="onAddDepart"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="department">
-        <uni-nav-bar left-icon="left" right-icon="plus" title="部门" @clickRight="onAddDepart" @clickLeft="onNavigator"/>
+        <!-- <uni-nav-bar left-icon="left" right-icon="plus" title="部门" @clickRight="onAddDepart" @clickLeft="onNavigator"/> -->
 
         <uni-table class="depart-table" border stripe emptyText="暂无更多数据" >
 	        <uni-tr class="depart-tr">
@@ -248,6 +253,8 @@
 <style lang="scss" scoped>
 @import '@/static/style/base-style.scss';
     .department{
+		margin: 25rpx;
+		height:100vh;
         .depart-table{
             .depart-tr{
                 width: auto;

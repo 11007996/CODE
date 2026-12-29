@@ -49,7 +49,7 @@
 <style lang="scss" scoped>
 @import '@/static/style/base-style.scss';
     .role-index-list-item{
-        height: 80rpx;
+        height: 60rpx;
         padding-left:50rpx;
         background-color: $background-black-1;
         border-bottom:1rpx solid $background-black-3;
@@ -57,7 +57,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 80rpx;
+            height: 60rpx;
             padding-right:50rpx;
             .level-text{
                 color:$background-black-5;

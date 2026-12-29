@@ -1,7 +1,10 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title=group_name :iconsize="23"  @onNavigator="onNavigator">
+        <template  v-if="noticeText.length>0" v-slot:right>
+            <uni-icons type="checkmarkempty" size="23"  @click="onAddNotice"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="publish-notice">
-        <uni-nav-bar v-if="noticeText.length>0" left-icon="left" right-icon="checkmarkempty" title="发布公告" @clickRight="onAddNotice" @clickLeft="onNavigator"/>
-        <uni-nav-bar v-else left-icon="left" title="发布公告" @clickRight="onAddNotice" @clickLeft="onNavigator"/>
         <textarea class="input-text" v-model=noticeText placeholder="请输入公告内容，最大200字符" maxlength="200"></textarea>
     </view>
 </template>
@@ -71,6 +74,7 @@
             height:500rpx;
             width:auto;
             padding:10rpx;
+			font-size: 30rpx;
         }
     }
 </style>

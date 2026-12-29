@@ -3,7 +3,11 @@
         <uni-swipe-action>
 			<uni-swipe-action-item class="swipe-item" v-for="item in noticeData" :key="item.notice_id">
 				<view class="content-box">
-                    <uni-notice-bar class="content-text" show-icon scrollable speed=100 single  :text=item.notice  @click="onModify(item.notice_id,item.notice)"/>
+                    <view class="content-text" @click="onModify(item.notice_id,item.notice)">
+						<uni-icons type="notification" size="20"></uni-icons>
+						<view class="content-text-1">{{item.notice}}</view>
+					</view>
+					<!-- <uni-notice-bar class="content-text" show-icon scrollable speed=100 single  :text=item.notice  @click="onModify(item.notice_id,item.notice)"/> -->
 				</view>
 				<template v-slot:right>
 					<view class="slot-button" @click="onDeleteNotice(item.notice_id)">
@@ -60,10 +64,7 @@
     function onModify(notice_id,notice)
     {
         uni.navigateTo({
-			url:"../../pages/modify-notice-details/modify-notice-details",
-			success: (res) => {
-    			res.eventChannel.emit('sendData', { notice_id:notice_id,notice:notice})
-  			}
+			url:"../../pages/modify-notice-details/modify-notice-details?notice_id="+notice_id,
 		})
     }
 
@@ -104,17 +105,32 @@
     .modify-notice{
         margin: 25rpx;
         .swipe-item{
-            height: 90rpx;
-            // background-color: $background-black-1;
-            display:block;
-            align-items: center;
+            height: 70rpx;
             padding-left: 10rpx;
-            
-            margin-bottom:3rpx;
             .content-box{
                 width:100%;
-                height: 80rpx;
                 padding-right: 10rpx;
+				height: 70rpx;
+				display:flex;
+				align-items: center;
+				.content-text{
+					background-color: #FFF9EA;
+					height: 70rpx;
+					display:flex;
+					align-items: center;
+					padding: 20rpx 20rpx 20rpx 20rpx;
+					flex: 1;
+					min-width: 0;
+					width: 100%;
+					.content-text-1{
+						margin-left: 5rpx;
+						white-space: nowrap;
+						overflow: hidden;
+						text-overflow: ellipsis;
+						
+					}
+				}
+				
             }
             .slot-button{
                 display: flex;
@@ -122,6 +138,7 @@
                 justify-content: center;
                 background-color:$background-red-2 ;
                 width:100rpx;
+				height: 70rpx;
                 color: white;
             }
         }

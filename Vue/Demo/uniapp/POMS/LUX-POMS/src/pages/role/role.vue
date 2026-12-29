@@ -1,7 +1,11 @@
 <template>
+	<custom-nav-bar class="nav-bar" :title="'角色管理'" :iconsize="23"  @onNavigator="onNavigator">
+        <template v-slot:right>
+            <uni-icons type="plus" size="23"  @click="onAddRole"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="role">
-        <uni-nav-bar left-icon="left" right-icon="plus" title="角色管理" @clickRight="onAddRole" @clickLeft="onNavigator"/>
-        <role-swipe-item v-for="(item) in roleData" :key="item.role_id" :id=item.role_id :role=item.role @onDeleteRole="onDeleteRole" @click="onRoleInfo(item.role_id,item.role)"></role-swipe-item>
+        <role-swipe-item class="role-item" v-for="(item) in roleData" :key="item.role_id" :id=item.role_id :role=item.role @onDeleteRole="onDeleteRole" @click="onRoleInfo(item.role_id,item.role)"></role-swipe-item>
     </view>
 </template>
 
@@ -107,5 +111,10 @@
 </script>
 
 <style lang="scss" scoped>
-    
+    .role{
+		margin: 25rpx;
+		.role-item:first-child{
+			margin-top: 25rpx;
+		}
+	}
 </style>

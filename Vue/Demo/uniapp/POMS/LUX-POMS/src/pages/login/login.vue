@@ -22,7 +22,7 @@
           placeholder="请输入密码"
         ></uni-easyinput>
       </uni-forms-item>
-      <view class="modifypwd"><text  @click="onModifyPwd()">修改密码</text></view>
+      <!-- <view class="modifypwd"><text  @click="onModifyPwd()">修改密码</text></view> -->
       <uni-forms-item>
         <button class="loginBtn" type="primary" :loading="loading" @click="loginClick">登录</button>
       </uni-forms-item>
@@ -245,11 +245,14 @@
 <style lang="scss" scoped>
 @import '@/static/style/base-style.scss';
 .login{
+	height: 100vh;
+	box-sizing: border-box;
+	overflow: hidden;
   .logo{
     display:flex;
     align-items: center;
     justify-content: center;
-    margin-top: 250rpx;
+    margin-top: 200rpx;
     margin-bottom: 150rpx;
     .icon.iconfont{
       font-size: 50rpx;

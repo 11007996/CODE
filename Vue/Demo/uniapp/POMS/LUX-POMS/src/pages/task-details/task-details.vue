@@ -59,10 +59,10 @@
         "status":""
     })
     const pickerStyle = reactive({
-        "height": "200rpx",
-    	"width": "200rpx",
+        "height": "150rpx",
+    	"width": "150rpx",
     	"border":{
-    		"color":"#eee",		
+    		"color":"#ccc",		
     		"width":"1px",		
     		"style":"solid", 	
     		"radius":"10rpx"
@@ -244,15 +244,14 @@
     .task-details{
         margin:0rpx 25rpx 0rpx 25rpx;
         .title{
-            // margin-top: 30rpx;
             margin-bottom: 20rpx;
             // background-color: $background-black-1;
             border-bottom: 2rpx solid $lux-primary-l;
             display:flex;
-            align-items: end;
+            align-items: center;
             justify-content: space-between;
             .title-text{
-                font-size: 50rpx;
+                font-size: 40rpx;
                 padding:20rpx 25rpx 0rpx 25rpx;
                 color:$lux-primary-l;
             }
@@ -266,13 +265,12 @@
         .task-content{
             white-space: pre-line;
             max-height: 400rpx;
-            min-height: 200rpx;
+            min-height: 250rpx;
             padding:25rpx;
-            // border: 1rpx solid $lux-primary-l;
             border-radius: 10rpx;
             background-color: $background-black-1;
             box-shadow: 0px 0px 0px 1px $shadow-black-1;
-
+			line-height: 1.5;
         }
         .info{
             margin-top: 20rpx;
@@ -302,7 +300,7 @@
                 justify-content: center;
                 align-items: center;
                 background-color: $lux-primary;
-                height: 80rpx;
+                height: 60rpx;
                 border-radius: 10rpx;
                 color:white;
                 width: 33%;
@@ -313,7 +311,7 @@
                     justify-content: center;
                     align-items: center;
                     background-color: $lux-primary-d;
-                    height: 80rpx;
+                    height: 60rpx;
                     border-radius: 10rpx;
                     color:white;
                     width: 33%;
@@ -324,7 +322,7 @@
                     justify-content: center;
                     align-items: center;
                     background-color: $background-red-2;
-                    height: 80rpx;
+                    height: 60rpx;
                     border-radius: 10rpx;
                     color:white;
                     width: 33%;

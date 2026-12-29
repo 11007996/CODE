@@ -1,6 +1,6 @@
 <template>
     <view class="index-tasks" :style="{ backgroundColor: bgColor }" @click="onClickTask">
-        <p class="title">{{ props.title }}</p>
+		<p class="title">{{ props.title }}</p>
         <p class="content">{{props.content}}</p>
         <view class="annex">
             <view class="annex-left">
@@ -100,17 +100,18 @@ import { onLoad } from '@dcloudio/uni-app';
 <style lang="scss" scoped>
 @import '@/static/style/base-style.scss';
     .index-tasks{
-        height: 200rpx;
+        // height: 150rpx;
+		height: auto;
         border: 1rpx solid $lux-primary-l;
         background-color: $background-black-1;
         box-shadow: 0px 2px 5px 1px $shadow-black-1;
         border-radius: 10rpx;
-        margin-bottom: 20rpx;
+        margin-bottom: 10rpx;
         position:relative;
         .title{
             font-weight: 500;
-            font-size: large;
-            margin:0rpx 25rpx 0rpx 25rpx;
+            font-size: 0.8rem;
+            margin:10rpx 25rpx 0rpx 25rpx;
         }
         .content{
             word-break: break-all;
@@ -118,18 +119,17 @@ import { onLoad } from '@dcloudio/uni-app';
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
-            margin:0rpx 25rpx 25rpx 25rpx;
+            margin:10rpx 25rpx 10rpx 25rpx;
+			// margin-bottom: 10rpx;
         }
         .annex{
             display:flex;
             align-items: center;
             justify-content: space-between;
+			margin: 0rpx 25rpx 10rpx 25rpx;
             .annex-left{
                 display:flex;
                 align-items: center;
-                position:absolute;
-                bottom: 10rpx;
-                margin-left: 25rpx;
                 text{
                     margin-right:30rpx; 
                     font-size:25rpx;
@@ -139,10 +139,6 @@ import { onLoad } from '@dcloudio/uni-app';
             .annex-right{
                 display:flex;
                 align-items: center;
-                position:absolute;
-                right: 30rpx;
-                bottom: 10rpx;
-                margin-left: 25rpx;
                 color: gray;
                 font-size:25rpx;
             }

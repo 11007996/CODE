@@ -1,9 +1,14 @@
 <template>
+    <custom-nav-bar class="nav-bar" :title="'角色设置'" :iconsize="23"  @onNavigator="onNavigator">
+        <template v-if="roleModifyData.length>0" v-slot:right>
+            <uni-icons type="checkmarkempty" size="23"  @click="onModifyRoleProgram"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="role-setting">
-        <uni-nav-bar v-if="roleModifyData.length>0" left-icon="left" title="角色设置" @clickRight="onModifyRoleProgram" @clickLeft="onNavigator">
+        <!-- <uni-nav-bar v-if="roleModifyData.length>0" left-icon="left" title="角色设置" @clickRight="onModifyRoleProgram" @clickLeft="onNavigator">
             <template v-slot:right><uni-icons class="checkmarkempty-icons" type="checkmarkempty" color="#79a0d6" size="30"></uni-icons></template>
         </uni-nav-bar>
-        <uni-nav-bar v-else left-icon="left" title="角色设置"  @clickLeft="onNavigator"/>
+        <uni-nav-bar v-else left-icon="left" title="角色设置"  @clickLeft="onNavigator"/> -->
         
         <view v-if="roleData.length>0" class="useed">
             <view class="useed-text"><text>已开权限</text></view>
@@ -266,8 +271,7 @@
 <style lang="scss" scoped>
 @import '@/static/style/base-style.scss';
     .role-setting{
-        margin-left: 25rpx;
-        margin-right: 25rpx;
+        margin: 25rpx;
         .useed-text{
             // background-color: $background-black-3;
             margin-top: 50rpx;

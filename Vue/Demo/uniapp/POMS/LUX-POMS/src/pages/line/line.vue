@@ -1,7 +1,10 @@
 <template>
+	<custom-nav-bar class="nav-bar" :title="'线别'" :iconsize="23"  @onNavigator="onNavigator">
+        <template v-slot:right>
+            <uni-icons type="plus" size="23"  @click="onAddLine"></uni-icons>
+        </template>
+    </custom-nav-bar>
     <view class="line">
-        <uni-nav-bar left-icon="left" right-icon="plus" title="线别" @clickRight="onAddLine" @clickLeft="onNavigator"/>
-
         <uni-table class="line-table" border stripe emptyText="暂无更多数据" >
 	        <uni-tr class="line-tr">
 	        	<uni-th width="250rpx" class="line-th line-name" align="center">线别名称</uni-th>
@@ -70,7 +73,9 @@ import { onLoad } from '@dcloudio/uni-app';
 			})
 			return;
 		}
-
+		
+		
+		
 	})
 
 
@@ -155,19 +160,20 @@ import { onLoad } from '@dcloudio/uni-app';
 <style lang="scss" scoped>
 @import '@/static/style/base-style.scss';
 	.line{
+		margin: 25rpx;
 		.line-table{
             .line-tr{
 				.line-th.line-name{
-					max-width: 180rpx;
+					max-width: 50rpx;
 				}
 				.line-th.line-alias{
-					max-width: 100rpx;
+					max-width: 50rpx;
 				}
 				.line-th.line-desc{
-					max-width: 200rpx;
+					max-width: 100rpx;
 				}
 				.line-th.line-modify,.line-th.line-delete{
-					max-width: 80rpx;
+					max-width: 10px;
 				}
 				.line-th.line-underline
 				{
